@@ -1,4 +1,4 @@
-/* XML Formatter — browser-local, uses the strict DOM XML parser. No data leaves the page. */
+/* XML Formatter, browser-local, uses the strict DOM XML parser. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('xf-input');
@@ -68,7 +68,7 @@
     input.value = ''; hideError(); output.value = ''; input.focus();
   });
   document.getElementById('xf-copy').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to copy yet — format some XML first.'); return; }
+    if (!output.value) { showError('Nothing to copy yet, format some XML first.'); return; }
     hideError();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(output.value).then(function () {}, function () { showError('Copy failed in this browser.'); });

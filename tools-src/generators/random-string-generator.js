@@ -1,4 +1,4 @@
-/* Random String Generator — cryptographically secure selection from the chosen charset. No data leaves the page. */
+/* Random String Generator, cryptographically secure selection from the chosen charset. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('rs-output');

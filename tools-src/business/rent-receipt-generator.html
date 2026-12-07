@@ -1,4 +1,4 @@
-<p class="disclaimer"><strong>100% private.</strong> Your receipt is generated entirely in your browser — nothing is uploaded, stored, or sent anywhere.</p>
+<p class="disclaimer"><strong>100% private.</strong> Your receipt is generated entirely in your browser, nothing is uploaded, stored, or sent anywhere.</p>
 <style>
 .rr-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rr-form-grid .full{grid-column:1/-1}
@@ -33,8 +33,8 @@
 <div class="full"><label for="rr-address">Property address</label><input class="tv-field" id="rr-address" type="text" placeholder="e.g. 123 Main St, Apt 4B, Austin, TX 78701" autocomplete="off"></div>
 <div><label for="rr-amount">Rent amount ($)</label><input class="tv-field" id="rr-amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1500.00"></div>
 <div><label for="rr-method">Payment method</label><select class="tv-field" id="rr-method"><option value="Cash">Cash</option><option value="Check">Check</option><option value="Bank transfer">Bank transfer</option><option value="Money order">Money order</option></select></div>
-<div><label for="rr-month">Payment period — month</label><select class="tv-field" id="rr-month"><option value="January">January</option><option value="February">February</option><option value="March">March</option><option value="April">April</option><option value="May">May</option><option value="June">June</option><option value="July">July</option><option value="August">August</option><option value="September">September</option><option value="October">October</option><option value="November" selected>November</option><option value="December">December</option></select></div>
-<div><label for="rr-year">Payment period — year</label><select class="tv-field" id="rr-year"><option>2025</option><option selected>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+<div><label for="rr-month">Payment period, month</label><select class="tv-field" id="rr-month"><option value="January">January</option><option value="February">February</option><option value="March">March</option><option value="April">April</option><option value="May">May</option><option value="June">June</option><option value="July">July</option><option value="August">August</option><option value="September">September</option><option value="October">October</option><option value="November" selected>November</option><option value="December">December</option></select></div>
+<div><label for="rr-year">Payment period, year</label><select class="tv-field" id="rr-year"><option>2025</option><option selected>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
 <div><label for="rr-date">Payment date</label><input class="tv-field" id="rr-date" type="date" value="2026-11-03"></div>
 <div><label for="rr-number">Receipt number</label><input class="tv-field" id="rr-number" type="text" autocomplete="off"></div>
 </div>
@@ -46,17 +46,17 @@
 </div>
 <div class="tool-result" id="rr-result" aria-live="polite">
 <h2>Receipt preview</h2>
-<p class="result-lede">This is exactly what prints — only the receipt, nothing else.</p>
+<p class="result-lede">This is exactly what prints, only the receipt, nothing else.</p>
 <div class="rr-receipt" id="rr-receipt">
 <span class="rr-paid" aria-label="Paid">PAID</span>
 <h3>Rent Receipt</h3>
-<p class="rr-sub">Receipt <span id="rr-p-no">—</span> &nbsp;·&nbsp; <span id="rr-p-date">—</span></p>
+<p class="rr-sub">Receipt <span id="rr-p-no">-</span> &nbsp;·&nbsp; <span id="rr-p-date">-</span></p>
 <dl>
-<div><dt>Received from (tenant)</dt><dd id="rr-p-tenant">—</dd></div>
-<div><dt>Received by (landlord)</dt><dd id="rr-p-landlord">—</dd></div>
-<div><dt>Property</dt><dd id="rr-p-address">—</dd></div>
-<div><dt>Payment period</dt><dd id="rr-p-period">—</dd></div>
-<div><dt>Payment method</dt><dd id="rr-p-method">—</dd></div>
+<div><dt>Received from (tenant)</dt><dd id="rr-p-tenant">-</dd></div>
+<div><dt>Received by (landlord)</dt><dd id="rr-p-landlord">-</dd></div>
+<div><dt>Property</dt><dd id="rr-p-address">-</dd></div>
+<div><dt>Payment period</dt><dd id="rr-p-period">-</dd></div>
+<div><dt>Payment method</dt><dd id="rr-p-method">-</dd></div>
 <div><dt>Amount received</dt><dd class="rr-amount" id="rr-p-amount">$0.00</dd></div>
 </dl>
 <div class="rr-sig">

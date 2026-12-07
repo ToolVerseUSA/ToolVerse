@@ -1,9 +1,9 @@
-/* World Clock — live ticking clocks via Intl.DateTimeFormat. Pure JS,
+/* World Clock, live ticking clocks via Intl.DateTimeFormat. Pure JS,
    no fetch, no data leaves the page. */
 (function () {
   'use strict';
   var grid = document.getElementById('wc-grid');
-  if (!grid) return; // not on this page — safe global include
+  if (!grid) return; // not on this page, safe global include
 
   var CITIES = [
     ['new-york', 'New York', 'America/New_York'],

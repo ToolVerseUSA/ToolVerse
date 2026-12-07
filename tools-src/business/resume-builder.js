@@ -1,8 +1,8 @@
-/* Resume Builder — browser-local resume preview. No data leaves the page. */
+/* Resume Builder, browser-local resume preview. No data leaves the page. */
 (function () {
   'use strict';
   var nameEl = document.getElementById('rb-name');
-  if (!nameEl) return; // not on this page — safe global include
+  if (!nameEl) return; // not on this page, safe global include
   var preview = document.getElementById('rb-preview');
   var errorEl = document.getElementById('rb-error');
   var tracked = false;
@@ -45,7 +45,7 @@
       var b2 = val('rb-exp' + i + '-b2');
       if (!jt && !co && !b1 && !b2) continue;
       jobs += '<div class="rb-pv-job">';
-      if (jt || co) jobs += '<b>' + esc(jt || 'Job title') + '</b>' + (co ? ' — ' + esc(co) : '');
+      if (jt || co) jobs += '<b>' + esc(jt || 'Job title') + '</b>' + (co ? ', ' + esc(co) : '');
       if (dt) jobs += ' <span class="rb-pv-dates">' + esc(dt) + '</span>';
       var bullets = [b1, b2].filter(Boolean);
       if (bullets.length) jobs += '<ul>' + bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
@@ -53,7 +53,7 @@
     }
     if (jobs) html += '<p class="rb-pv-sec">Work Experience</p>' + jobs;
     if (degree || school || year) {
-      html += '<p class="rb-pv-sec">Education</p><p>' + esc([degree, school].filter(Boolean).join(', ')) + (year ? ' — ' + esc(year) : '') + '</p>';
+      html += '<p class="rb-pv-sec">Education</p><p>' + esc([degree, school].filter(Boolean).join(', ')) + (year ? ', ' + esc(year) : '') + '</p>';
     }
     if (skills.length) html += '<p class="rb-pv-sec">Skills</p><p>' + esc(skills.join(' · ')) + '</p>';
     preview.innerHTML = html;

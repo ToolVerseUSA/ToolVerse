@@ -1,4 +1,4 @@
-/* 401(k) Contribution Calculator — IRS limits:
+/* 401(k) Contribution Calculator, IRS limits:
    2026 CONFIRMED by IRS Notice 2025-67: $24,500 standard, $8,000 catch-up
    age 50+, $11,250 super catch-up ages 60-63.
    2027 PROJECTED (not yet IRS-confirmed; notice expected Nov 2026):
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var form = document.getElementById('401k-contribution-calculator-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var LIMITS = {
     '2026': { base: 24500, catchup: 8000, super: 11250, confirmed: true },
@@ -64,7 +64,7 @@
     var lim = LIMITS[yearKey];
     if (age >= 60 && age <= 63) return { limit: lim.base + lim.super, catchupLabel: 'Super catch-up (ages 60–63): ' + fmtMoney(lim.super) };
     if (age >= 50) return { limit: lim.base + lim.catchup, catchupLabel: 'Catch-up (age 50+): ' + fmtMoney(lim.catchup) };
-    return { limit: lim.base, catchupLabel: 'None — catch-up starts at age 50' };
+    return { limit: lim.base, catchupLabel: 'None, catch-up starts at age 50' };
   }
 
   function calculate() {
@@ -166,7 +166,7 @@
         fmtMoney(row.contributed) + '</td><td>' + fmtMoney(row.growth) + '</td></tr>';
     });
     if (years > 6) {
-      html += '<tr><td>…</td><td colspan="3">Years 6 to ' + (years - 1) + ' not shown — same monthly contributions and return assumed.</td></tr>';
+      html += '<tr><td>…</td><td colspan="3">Years 6 to ' + (years - 1) + ' not shown, same monthly contributions and return assumed.</td></tr>';
     }
     tableBodyEl.innerHTML = html;
 

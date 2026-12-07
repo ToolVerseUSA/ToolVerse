@@ -1,9 +1,9 @@
-/* Budget Planner — browser-local monthly budget with 50/30/20 breakdown.
+/* Budget Planner, browser-local monthly budget with 50/30/20 breakdown.
    No data leaves the page. 50/30/20 is a planning guideline, not financial advice. */
 (function () {
   'use strict';
   var payEl = document.getElementById('bp-pay');
-  if (!payEl) return; // not on this page — safe global include
+  if (!payEl) return; // not on this page, safe global include
 
   var ids = ['bp-housing', 'bp-utilities', 'bp-food', 'bp-transport', 'bp-debt', 'bp-entertainment', 'bp-other'];
   var goalEl = document.getElementById('bp-goal');
@@ -71,7 +71,7 @@
     [payEl, goalEl].concat(ids.map(function (id) { return document.getElementById(id); })).forEach(function (el) {
       if (el && el.value !== '' && parseFloat(el.value) < 0) negative = true;
     });
-    if (negative) showError('Amounts cannot be negative — negative values are counted as $0.');
+    if (negative) showError('Amounts cannot be negative, negative values are counted as $0.');
     else hideError();
 
     setText('bp-total', money(total));
@@ -91,14 +91,14 @@
     var goal = num('bp-goal');
     var noteEl = document.getElementById('bp-goal-note');
     if (goal <= 0) {
-      setText('bp-goal-out', '—');
-      setText('bp-goal-monthly', '—');
+      setText('bp-goal-out', '-');
+      setText('bp-goal-monthly', '-');
       if (noteEl) noteEl.textContent = 'Add a goal amount and target date to see your monthly saving target.';
     } else {
       setText('bp-goal-out', money(goal));
       var dateVal = goalDateEl ? goalDateEl.value : '';
       if (!dateVal) {
-        setText('bp-goal-monthly', '—');
+        setText('bp-goal-monthly', '-');
         if (noteEl) noteEl.textContent = 'Add a target date to work out how much to save each month.';
       } else {
         var parts = dateVal.split('-');
@@ -107,8 +107,8 @@
         today.setHours(0, 0, 0, 0);
         var days = Math.ceil((target.getTime() - today.getTime()) / 86400000);
         if (days <= 0) {
-          setText('bp-goal-monthly', '—');
-          if (noteEl) noteEl.textContent = 'That target date is in the past — pick a future date.';
+          setText('bp-goal-monthly', '-');
+          if (noteEl) noteEl.textContent = 'That target date is in the past, pick a future date.';
         } else {
           var months = Math.max(1, Math.ceil(days / 30.4375));
           setText('bp-goal-monthly', money(goal / months) + ' / mo');

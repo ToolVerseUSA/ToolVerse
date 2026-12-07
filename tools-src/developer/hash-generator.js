@@ -1,4 +1,4 @@
-/* Hash Generator — browser-local via Web Crypto (crypto.subtle). No data leaves the page. */
+/* Hash Generator, browser-local via Web Crypto (crypto.subtle). No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('hg-input');
@@ -31,7 +31,7 @@
     var id = ++runId;
     var text = input.value;
     if (!text) {
-      Object.keys(els).forEach(function (k) { els[k].textContent = '—'; });
+      Object.keys(els).forEach(function (k) { els[k].textContent = '-'; });
       hideError();
       return;
     }

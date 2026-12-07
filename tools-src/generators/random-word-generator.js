@@ -1,4 +1,4 @@
-/* Random Word Generator — crypto RNG over a curated built-in word list. No data leaves the page. */
+/* Random Word Generator, crypto RNG over a curated built-in word list. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('rw-output');
@@ -36,7 +36,7 @@
     if (count > 50) { count = 50; countEl.value = '50'; }
     if (max > 0 && min > max) { showError('Minimum length cannot exceed maximum length.'); return; }
     var pool = WORDS.filter(function (w) { return w.length >= min && (max === 0 || w.length <= max); });
-    if (!pool.length) { showError('No words in the list match that length range — widen it.'); return; }
+    if (!pool.length) { showError('No words in the list match that length range, widen it.'); return; }
     hideError();
     var out = [];
     for (var i = 0; i < count; i++) out.push(pool[randBelow(pool.length)]);

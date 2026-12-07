@@ -1,4 +1,4 @@
-/* Username Generator — crypto RNG over built-in word lists. No data leaves the page. */
+/* Username Generator, crypto RNG over built-in word lists. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('un-output');

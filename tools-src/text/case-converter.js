@@ -1,4 +1,4 @@
-/* Case Converter — pure string transforms, browser-local. */
+/* Case Converter, pure string transforms, browser-local. */
 (function () {
   'use strict';
   var input = document.getElementById('cc-input');
@@ -25,7 +25,7 @@
     upper: function (s) { return s.toUpperCase(); },
     lower: function (s) { return s.toLowerCase(); },
     title: function (s) {
-      return s.toLowerCase().replace(/(^|[\s\-–—(])(\S)/g, function (m, p1, p2) {
+      return s.toLowerCase().replace(/(^|[\s\-–\u2014(])(\S)/g, function (m, p1, p2) {
         return p1 + p2.toUpperCase();
       });
     },

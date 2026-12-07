@@ -1,8 +1,8 @@
-/* Unit Converter — browser-local. No data leaves the page. */
+/* Unit Converter, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var form = document.getElementById('uc-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var CATEGORIES = {
     length: {
@@ -101,7 +101,7 @@
   }
 
   function fmt(n) {
-    if (!isFinite(n)) return '—';
+    if (!isFinite(n)) return '-';
     var abs = Math.abs(n);
     if (abs !== 0 && (abs >= 1e12 || abs < 1e-6)) return n.toExponential(6);
     return parseFloat(n.toPrecision(10)).toLocaleString('en-US', { maximumFractionDigits: 10 });

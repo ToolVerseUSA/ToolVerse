@@ -1,4 +1,4 @@
-/* Random Name Generator — crypto RNG over curated US name lists. No data leaves the page. */
+/* Random Name Generator, crypto RNG over curated US name lists. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('rna-output');

@@ -1,4 +1,4 @@
-/* Coin Flipper — crypto RNG. No data leaves the page. */
+/* Coin Flipper, crypto RNG. No data leaves the page. */
 (function () {
   'use strict';
   var coin = document.getElementById('cf-coin');
@@ -38,10 +38,10 @@
     headsEl.textContent = String(state.heads);
     tailsEl.textContent = String(state.tails);
     totalEl.textContent = String(state.total);
-    streakEl.textContent = state.streak ? state.streakSide + ' ×' + state.streak : '—';
-    bestEl.textContent = state.best ? state.bestSide + ' ×' + state.best : '—';
+    streakEl.textContent = state.streak ? state.streakSide + ' ×' + state.streak : '-';
+    bestEl.textContent = state.best ? state.bestSide + ' ×' + state.best : '-';
     if (modeEl.value === 'single') {
-      seriesEl.textContent = '—';
+      seriesEl.textContent = '-';
     } else {
       var need = Math.floor(parseInt(modeEl.value, 10) / 2) + 1;
       seriesEl.textContent = 'First to ' + need + ' (Heads ' + state.heads + ' – ' + state.tails + ' Tails)';

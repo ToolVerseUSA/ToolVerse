@@ -1,4 +1,4 @@
-/* Lottery Number Generator — crypto RNG quick picks. Presets verified against current official rules (Oct 2026):
+/* Lottery Number Generator, crypto RNG quick picks. Presets verified against current official rules (Oct 2026):
    Powerball 5/69 + 1/26; Mega Millions 5/70 + Mega Ball 1/24 (April 2025 rules). No data leaves the page. */
 (function () {
   'use strict';

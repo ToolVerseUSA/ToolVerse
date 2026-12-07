@@ -4,7 +4,7 @@
   "asideLinkUrl": "/ToolVerse/tools/",
   "asideNextText": "Converting times too? Try the time zone converter next.",
   "asideNextTitle": "Your next step",
-  "asideText": "Amounts are converted in your browser. Only the exchange-rate lookup contacts the public Frankfurter rates API — your amounts are never uploaded or stored.",
+  "asideText": "Amounts are converted in your browser. Only the exchange-rate lookup contacts the public Frankfurter rates API, your amounts are never uploaded or stored.",
   "asideTitle": "Your amounts stay private",
   "category": "calculators",
   "categoryLabel": "Calculators",
@@ -15,16 +15,16 @@
       "q": "Where do the exchange rates come from?"
     },
     {
-      "a": "Yes — USD, EUR, GBP, JPY, INR, PKR, CAD, AUD, CHF, CNY, AED, SAR, HKD, SGD, NZD, SEK, NOK, DKK, MXN, BRL, ZAR, KRW, TRY and THB. Rates for PKR, AED and SAR are not published by the Frankfurter source, so those use last-known rates recorded 2026-11-03 and are always labelled as approximate.",
+      "a": "Yes, USD, EUR, GBP, JPY, INR, PKR, CAD, AUD, CHF, CNY, AED, SAR, HKD, SGD, NZD, SEK, NOK, DKK, MXN, BRL, ZAR, KRW, TRY and THB. Rates for PKR, AED and SAR are not published by the Frankfurter source, so those use last-known rates recorded 2026-11-03 and are always labelled as approximate.",
       "q": "Which currencies are supported?"
     },
     {
-      "a": "No. The conversion math runs entirely in your browser. Only the rate lookup contacts the public rates API, and it sends no personal data — just the currency codes.",
+      "a": "No. The conversion math runs entirely in your browser. Only the rate lookup contacts the public rates API, and it sends no personal data, just the currency codes.",
       "q": "Is my amount sent to a server?"
     }
   ],
   "heroBadge": "Free browser tool",
-  "heroSubtitle": "Convert between 24 major world currencies with live exchange rates — free, instantly, in your browser.",
+  "heroSubtitle": "Convert between 24 major world currencies with live exchange rates, free, instantly, in your browser.",
   "heroTitle": "Currency Converter",
   "id": "currency-converter",
   "inputs": [
@@ -62,10 +62,10 @@
     "time-zone-converter"
   ],
   "slug": "currency-converter",
-  "title": "Currency Converter — Live Exchange Rates | ToolVerse",
+  "title": "Currency Converter, Live Exchange Rates | ToolVerse",
   "version": "1.0.0",
   "whenNotToUse": [
-    "Rates are reference rates for planning — banks and money-transfer services add their own spread and fees, so the amount you actually receive will differ.",
-    "Never treat a fallback (possibly outdated) rate as a live quote for a real payment or trade — check a live source first when the warning is shown."
+    "Rates are reference rates for planning, banks and money-transfer services add their own spread and fees, so the amount you actually receive will differ.",
+    "Never treat a fallback (possibly outdated) rate as a live quote for a real payment or trade, check a live source first when the warning is shown."
   ]
 }

@@ -1,4 +1,4 @@
-/* List Randomizer — cryptographic Fisher–Yates shuffle. No data leaves the page. */
+/* List Randomizer, cryptographic Fisher–Yates shuffle. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('lr-input');

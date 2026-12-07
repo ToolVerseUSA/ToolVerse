@@ -1,8 +1,8 @@
-/* Contract Templates — browser-local contract drafts. No data leaves the page. */
+/* Contract Templates, browser-local contract drafts. No data leaves the page. */
 (function () {
   'use strict';
   var templateEl = document.getElementById('ct-template');
-  if (!templateEl) return; // not on this page — safe global include
+  if (!templateEl) return; // not on this page, safe global include
   var preview = document.getElementById('ct-preview');
   var errorEl = document.getElementById('ct-error');
   var tracked = false;
@@ -39,7 +39,7 @@
     var start = val('ct-start') || '[start date]';
     var end = val('ct-end') || '[end date / duration]';
     var state = val('ct-state') || '[state]';
-    var html = '<p class="ct-note"><strong>Template — not legal advice.</strong> This is a general-purpose draft in plain English. It is not legal advice and may not fit your situation or your state\u2019s rules. Have a licensed attorney review it before you sign.</p>';
+    var html = '<p class="ct-note"><strong>Template, not legal advice.</strong> This is a general-purpose draft in plain English. It is not legal advice and may not fit your situation or your state\u2019s rules. Have a licensed attorney review it before you sign.</p>';
     html += '<h3>' + esc(TITLES[kind] || 'Contract') + '</h3>';
     html += '<p>This agreement is between <b>' + esc(a) + '</b> (\u201cParty A\u201d) and <b>' + esc(b) + '</b> (\u201cParty B\u201d), effective <b>' + esc(start) + '</b>.</p>';
     if (kind === 'freelance') {

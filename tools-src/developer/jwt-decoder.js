@@ -1,4 +1,4 @@
-/* JWT Decoder — browser-local decode only (no signature verification). No data leaves the page. */
+/* JWT Decoder, browser-local decode only (no signature verification). No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('jw-input');
@@ -40,7 +40,7 @@
     if (!token) { hideError(); return; }
     var parts = token.split('.');
     if (parts.length !== 3) {
-      showError('That does not look like a JWT — a signed JWT has exactly 3 segments separated by dots (found ' + parts.length + '). Encrypted JWEs (5 segments) cannot be decoded.');
+      showError('That does not look like a JWT, a signed JWT has exactly 3 segments separated by dots (found ' + parts.length + '). Encrypted JWEs (5 segments) cannot be decoded.');
       return;
     }
     try {
@@ -53,13 +53,13 @@
       if (payload.exp) {
         var now = Math.floor(Date.now() / 1000);
         notes.push(payload.exp > now
-          ? 'Expiry (exp): ' + fmtTime(payload.exp) + ' — still valid by the clock.'
-          : 'Expiry (exp): ' + fmtTime(payload.exp) + ' — EXPIRED.');
+          ? 'Expiry (exp): ' + fmtTime(payload.exp) + ', still valid by the clock.'
+          : 'Expiry (exp): ' + fmtTime(payload.exp) + ', EXPIRED.');
       } else {
-        notes.push('No exp claim — this token does not expire by its own claims.');
+        notes.push('No exp claim, this token does not expire by its own claims.');
       }
       if (payload.iat) notes.push('Issued at (iat): ' + fmtTime(payload.iat) + '.');
-      if (payload.nbf && payload.nbf > Math.floor(Date.now() / 1000)) notes.push('Not valid before (nbf): ' + fmtTime(payload.nbf) + ' — not yet active.');
+      if (payload.nbf && payload.nbf > Math.floor(Date.now() / 1000)) notes.push('Not valid before (nbf): ' + fmtTime(payload.nbf) + ', not yet active.');
       status.textContent = notes.join(' ');
       trackUse();
     } catch (e) {

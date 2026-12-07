@@ -1,4 +1,4 @@
-/* Password Generator — crypto.getRandomValues, browser-local. Nothing stored. */
+/* Password Generator, crypto.getRandomValues, browser-local. Nothing stored. */
 (function () {
   'use strict';
   var lenEl = document.getElementById('pg-length');

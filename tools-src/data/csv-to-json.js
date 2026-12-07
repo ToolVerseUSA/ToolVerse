@@ -1,4 +1,4 @@
-/* CSV to JSON — native parser, browser-local. No data leaves the page. */
+/* CSV to JSON, native parser, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('cj-input');

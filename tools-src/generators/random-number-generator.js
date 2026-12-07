@@ -1,4 +1,4 @@
-/* Random Number Generator — crypto RNG with rejection sampling (no modulo bias). No data leaves the page. */
+/* Random Number Generator, crypto RNG with rejection sampling (no modulo bias). No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('rn-output');
@@ -48,7 +48,7 @@
     if (qty > 100) { qty = 100; qtyEl.value = '100'; }
     var minB = BigInt(min), maxB = BigInt(max);
     var span = maxB - minB + 1n;
-    if (span > 1000000000000000n) { showError('That range is too wide — keep max − min under 1,000,000,000,000,000.'); return; }
+    if (span > 1000000000000000n) { showError('That range is too wide, keep max − min under 1,000,000,000,000,000.'); return; }
     hideError();
     var results = [];
     if (uniqueEl.checked) {
@@ -64,7 +64,7 @@
         var k1 = v1.toString();
         if (!seen.has(k1)) { seen.add(k1); results.push(v1); }
       }
-      if (results.length < qty) { showError('Could not draw enough unique values — try a wider range.'); return; }
+      if (results.length < qty) { showError('Could not draw enough unique values, try a wider range.'); return; }
     } else {
       for (var i = 0; i < qty; i++) results.push(minB + randBelowBig(span));
     }

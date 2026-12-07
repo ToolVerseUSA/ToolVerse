@@ -1,4 +1,4 @@
-/* Retirement Savings Calculator — nest-egg target uses the 25x rule
+/* Retirement Savings Calculator, nest-egg target uses the 25x rule
    (target = desired annual spending in retirement x 25, from the 4% rule).
    All results are estimates. Growth uses monthly compounding.
    All math runs in the browser; no network, no storage, no input values
@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var form = document.getElementById('retirement-savings-calculator-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var currentAgeEl = document.getElementById('ret-current-age');
   var retirementAgeEl = document.getElementById('ret-retirement-age');
@@ -102,7 +102,7 @@
     setText('ret-gap', gap > 0
       ? 'Short by ' + fmtMoney(gap)
       : 'Surplus of ' + fmtMoney(-gap));
-    setText('ret-needed', needed > 0 ? fmtMoney(needed) + ' / month' : '$0 / month — target reached');
+    setText('ret-needed', needed > 0 ? fmtMoney(needed) + ' / month' : '$0 / month, target reached');
     setText('ret-current-monthly', fmtMoney(monthly) + ' / month');
 
     if (gap > 0) {
@@ -113,7 +113,7 @@
     } else {
       ledeEl.textContent = 'Your target is ' + fmtMoney(target) + ' (25 x ' + fmtMoney(spending) +
         ' a year). At your current pace you would reach about ' + fmtMoney(projected) +
-        ', which is ' + fmtMoney(-gap) + ' above your target — you are on track.';
+        ', which is ' + fmtMoney(-gap) + ' above your target, you are on track.';
     }
 
     trackUse();

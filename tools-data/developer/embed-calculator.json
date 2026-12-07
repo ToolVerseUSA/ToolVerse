@@ -4,7 +4,7 @@
   "asideLinkUrl": "/ToolVerse/tools/",
   "asideNextText": "Need a converter on your site? Start with the currency converter.",
   "asideNextTitle": "Your next step",
-  "asideText": "The embed code is generated entirely in your browser. The tool list is loaded from ToolVerse's own public search index — nothing is uploaded or stored.",
+  "asideText": "The embed code is generated entirely in your browser. The tool list is loaded from ToolVerse's own public search index, nothing is uploaded or stored.",
   "asideTitle": "Generated locally",
   "category": "developer",
   "categoryLabel": "Developer / Code",
@@ -15,7 +15,7 @@
       "q": "How do I embed a ToolVerse tool on my website?"
     },
     {
-      "a": "Yes. The dropdown is built at runtime from ToolVerse's public tools search index, so it always lists every published tool — including tools added after this page was built.",
+      "a": "Yes. The dropdown is built at runtime from ToolVerse's public tools search index, so it always lists every published tool, including tools added after this page was built.",
       "q": "Does the list include every ToolVerse tool?"
     },
     {
@@ -24,7 +24,7 @@
     }
   ],
   "heroBadge": "Free browser tool",
-  "heroSubtitle": "Pick any ToolVerse calculator or tool and copy a ready iframe embed snippet for your own website — free, no sign-up.",
+  "heroSubtitle": "Pick any ToolVerse calculator or tool and copy a ready iframe embed snippet for your own website, free, no sign-up.",
   "heroTitle": "Embed Calculator",
   "id": "embed-calculator",
   "inputs": [
@@ -62,10 +62,10 @@
     "currency-converter"
   ],
   "slug": "embed-calculator",
-  "title": "Embed Calculator — Free Embed Code Generator | ToolVerse",
+  "title": "Embed Calculator, Free Embed Code Generator | ToolVerse",
   "version": "1.0.0",
   "whenNotToUse": [
-    "Some sites and platforms (for example, strict Content Security Policies or builders that strip iframes) block embedded frames — test the embed on your live page before relying on it.",
+    "Some sites and platforms (for example, strict Content Security Policies or builders that strip iframes) block embedded frames, test the embed on your live page before relying on it.",
     "An iframe needs an internet connection to load the tool; it will not work offline or if ToolVerse is unreachable."
   ]
 }

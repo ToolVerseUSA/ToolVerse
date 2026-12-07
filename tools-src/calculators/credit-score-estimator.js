@@ -1,4 +1,4 @@
-/* Credit Score Estimator — EDUCATIONAL ONLY. This tool has no connection
+/* Credit Score Estimator, EDUCATIONAL ONLY. This tool has no connection
    to Equifax, Experian or TransUnion and cannot see a real credit score.
    It maps five answers to a 300-850 range using a simple model that
    approximates FICO weights, and always shows a range, never one exact
@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var form = document.getElementById('cse-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var tracked = false;
 
@@ -46,11 +46,11 @@
   ];
 
   var TIPS = {
-    'cse-payment': 'Pay every bill on time — set up autopay for at least the minimum payment.',
+    'cse-payment': 'Pay every bill on time, set up autopay for at least the minimum payment.',
     'cse-utilization': 'Pay card balances down below 30% of your limits, and under 10% if you can.',
-    'cse-oldest': 'Keep your oldest card open, even if you rarely use it — closing it shortens your history.',
-    'cse-inquiries': 'Apply for new credit only when you need it — each hard inquiry can lower your score for a while.',
-    'cse-mix': 'Do not open accounts just for variety — on-time payments and low balances matter far more.'
+    'cse-oldest': 'Keep your oldest card open, even if you rarely use it, closing it shortens your history.',
+    'cse-inquiries': 'Apply for new credit only when you need it, each hard inquiry can lower your score for a while.',
+    'cse-mix': 'Do not open accounts just for variety, on-time payments and low balances matter far more.'
   };
 
   function describe(value) {
@@ -106,11 +106,11 @@
     var low = round5(Math.max(300, midpoint - 20));
     var high = round5(Math.min(850, midpoint + 20));
 
-    setText('cse-lede', 'Estimate only — this is not your real credit score. Check your real score free at AnnualCreditReport.com.');
+    setText('cse-lede', 'Estimate only, this is not your real credit score. Check your real score free at AnnualCreditReport.com.');
     setText('cse-range', 'About ' + low + '-' + high);
     setText('cse-label', category(midpoint));
-    setText('cse-strongest', FACTORS[strongest].name + ' — ' + describe(values[strongest]));
-    setText('cse-weakest', FACTORS[weakest].name + ' — ' + describe(values[weakest]));
+    setText('cse-strongest', FACTORS[strongest].name + ', ' + describe(values[strongest]));
+    setText('cse-weakest', FACTORS[weakest].name + ', ' + describe(values[weakest]));
 
     // One improvement tip per factor, weakest first.
     var tipsEl = document.getElementById('cse-tips');

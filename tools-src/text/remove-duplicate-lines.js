@@ -1,4 +1,4 @@
-/* Remove Duplicate Lines — browser-local. No data leaves the page. */
+/* Remove Duplicate Lines, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('rd-input');
@@ -44,7 +44,7 @@
     input.value = ''; hideError(); process(); input.focus();
   });
   document.getElementById('rd-copy').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to copy yet — add some text first.'); return; }
+    if (!output.value) { showError('Nothing to copy yet, add some text first.'); return; }
     hideError();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(output.value).then(function () {}, function () { showError('Copy failed in this browser.'); });

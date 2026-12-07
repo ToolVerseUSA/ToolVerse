@@ -1,4 +1,4 @@
-/* Number Base Converter — browser-local, BigInt precision. No data leaves the page. */
+/* Number Base Converter, browser-local, BigInt precision. No data leaves the page. */
 (function () {
   'use strict';
   var fields = {

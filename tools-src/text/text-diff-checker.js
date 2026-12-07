@@ -1,4 +1,4 @@
-/* Text Diff Checker — browser-local line diff (LCS). No data leaves the page. */
+/* Text Diff Checker, browser-local line diff (LCS). No data leaves the page. */
 (function () {
   'use strict';
   var aEl = document.getElementById('td-a');

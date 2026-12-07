@@ -1,4 +1,4 @@
-/* Timestamp Converter — browser-local. No data leaves the page. */
+/* Timestamp Converter, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('ts-input');
@@ -26,7 +26,7 @@
 
   function tick() {
     var now = new Date();
-    nowEl.textContent = 'Current timestamp: ' + Math.floor(now.getTime() / 1000) + ' s · ' + now.getTime() + ' ms — ' + now.toLocaleString('en-US');
+    nowEl.textContent = 'Current timestamp: ' + Math.floor(now.getTime() / 1000) + ' s · ' + now.getTime() + ' ms, ' + now.toLocaleString('en-US');
   }
   setInterval(tick, 1000);
   tick();
@@ -45,11 +45,11 @@
   function convert() {
     var raw = input.value.trim();
     if (!raw) {
-      unitEl.textContent = '—'; localEl.textContent = '—'; utcEl.textContent = '—'; relEl.textContent = '—';
+      unitEl.textContent = '-'; localEl.textContent = '-'; utcEl.textContent = '-'; relEl.textContent = '-';
       hideError();
       return;
     }
-    if (!/^-?\d+$/.test(raw)) { showError('Enter digits only — a whole-number timestamp.'); return; }
+    if (!/^-?\d+$/.test(raw)) { showError('Enter digits only, a whole-number timestamp.'); return; }
     var value = BigInt(raw);
     var isMs = raw.replace('-', '').length >= 12;
     var ms = isMs ? Number(value) : Number(value) * 1000;
@@ -64,9 +64,9 @@
   }
 
   function dateToTs() {
-    if (!dateEl.value) { secEl.textContent = '—'; msEl.textContent = '—'; return; }
+    if (!dateEl.value) { secEl.textContent = '-'; msEl.textContent = '-'; return; }
     var d = new Date(dateEl.value);
-    if (isNaN(d.getTime())) { secEl.textContent = '—'; msEl.textContent = '—'; return; }
+    if (isNaN(d.getTime())) { secEl.textContent = '-'; msEl.textContent = '-'; return; }
     secEl.textContent = String(Math.floor(d.getTime() / 1000));
     msEl.textContent = String(d.getTime());
     trackUse();

@@ -1,8 +1,8 @@
-/* JSON Formatter & Validator — browser-local. No data leaves the page. */
+/* JSON Formatter & Validator, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('jf-input');
-  if (!input) return; // not on this page — safe global include
+  if (!input) return; // not on this page, safe global include
 
   var errorEl = document.getElementById('jf-error');
   var outputEl = document.getElementById('jf-output');
@@ -51,8 +51,8 @@
       parsed = JSON.parse(raw);
     } catch (e) {
       statusEl.textContent = 'Invalid';
-      sizeEl.textContent = '—';
-      typeEl.textContent = '—';
+      sizeEl.textContent = '-';
+      typeEl.textContent = '-';
       outputEl.textContent = '';
       ledeEl.textContent = 'This JSON is not valid.';
       showError('Invalid JSON: ' + e.message);
@@ -64,7 +64,7 @@
     sizeEl.textContent = byteSize(out).toLocaleString('en-US') + ' bytes';
     typeEl.textContent = describe(parsed);
     ledeEl.textContent = mode === 'minify'
-      ? 'Minified JSON — smallest possible size.'
+      ? 'Minified JSON, smallest possible size.'
       : 'Pretty-printed JSON with 2-space indentation.';
     trackUse();
   }
@@ -93,9 +93,9 @@
     input.value = '';
     outputEl.textContent = '';
     hideError();
-    statusEl.textContent = '—';
-    sizeEl.textContent = '—';
-    typeEl.textContent = '—';
+    statusEl.textContent = '-';
+    sizeEl.textContent = '-';
+    typeEl.textContent = '-';
     ledeEl.textContent = 'Your formatted or validated JSON will appear here.';
     input.focus();
   });

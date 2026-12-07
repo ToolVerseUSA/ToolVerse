@@ -1,4 +1,4 @@
-/* Image Compressor — canvas-based, browser-local. No data leaves the page. */
+/* Image Compressor, canvas-based, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var fileInput = document.getElementById('ic-file');

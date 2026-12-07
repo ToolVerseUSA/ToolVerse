@@ -1,10 +1,10 @@
-/* Student Loan Payoff Calculator — standard amortization math, all in
+/* Student Loan Payoff Calculator, standard amortization math, all in
    the browser. Nothing is uploaded or stored. Estimate only: confirm your
    balance and rate with your loan servicer. */
 (function () {
   'use strict';
   var form = document.getElementById('slp-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var tracked = false;
 
@@ -148,11 +148,11 @@
     if (extra > 0) {
       var monthsExtra = payoffMonths(balance, r, payment + extra);
       if (monthsExtra === null) {
-        setText('slp-extra-months', '—');
-        setText('slp-extra-date', '—');
-        setText('slp-extra-interest', '—');
-        setText('slp-months-saved', '—');
-        setText('slp-interest-saved', '—');
+        setText('slp-extra-months', '-');
+        setText('slp-extra-date', '-');
+        setText('slp-extra-interest', '-');
+        setText('slp-months-saved', '-');
+        setText('slp-interest-saved', '-');
       } else {
         var totalPaidExtra = monthsExtra * (payment + extra);
         var totalInterestExtra = totalPaidExtra - balance;
@@ -164,13 +164,13 @@
       }
     } else {
       setText('slp-extra-months', 'Add an extra payment above to compare.');
-      setText('slp-extra-date', '—');
-      setText('slp-extra-interest', '—');
-      setText('slp-months-saved', '—');
-      setText('slp-interest-saved', '—');
+      setText('slp-extra-date', '-');
+      setText('slp-extra-interest', '-');
+      setText('slp-months-saved', '-');
+      setText('slp-interest-saved', '-');
     }
 
-    // Avalanche vs snowball — only when a second loan and a total payment are given.
+    // Avalanche vs snowball, only when a second loan and a total payment are given.
     var balance2 = num('slp-balance2');
     var apr2 = num('slp-apr2');
     var totalPayment = num('slp-total-payment');
@@ -200,11 +200,11 @@
       setText('slp-sn-interest', fmtMoney(sn.interest));
       var diff = sn.interest - av.interest;
       if (diff > 0.01) {
-        setText('slp-compare-verdict', 'Avalanche wins by ' + fmtMoney(diff) + ' in interest — and pays both loans off ' + Math.max(0, sn.months - av.months) + ' month(s) sooner. Snowball can still be the better choice if clearing a small loan first keeps you motivated.');
+        setText('slp-compare-verdict', 'Avalanche wins by ' + fmtMoney(diff) + ' in interest, and pays both loans off ' + Math.max(0, sn.months - av.months) + ' month(s) sooner. Snowball can still be the better choice if clearing a small loan first keeps you motivated.');
       } else if (diff < -0.01) {
         setText('slp-compare-verdict', 'Snowball wins by ' + fmtMoney(-diff) + ' in interest here. When rates are close, the order matters less than paying consistently.');
       } else {
-        setText('slp-compare-verdict', 'Both methods cost about the same in interest here — pick the one that keeps you motivated.');
+        setText('slp-compare-verdict', 'Both methods cost about the same in interest here, pick the one that keeps you motivated.');
       }
       if (compareEl) compareEl.hidden = false;
     } else if (compareEl) {

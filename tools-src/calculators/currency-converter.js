@@ -1,11 +1,11 @@
-/* Currency Converter — live rates from the free no-key Frankfurter API
+/* Currency Converter, live rates from the free no-key Frankfurter API
    (ECB reference rates). Amounts never leave the browser; only the rate
    lookup contacts the API. If the lookup fails, last-known rates recorded
    2026-11-03 are used and clearly labelled as possibly outdated. */
 (function () {
   'use strict';
   var form = document.getElementById('cc-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var CURRENCIES = [
     ['USD', 'US Dollar (USD)'], ['EUR', 'Euro (EUR)'], ['GBP', 'British Pound (GBP)'],
@@ -21,7 +21,7 @@
   // Last-known rates per 1 USD, recorded 2026-11-03. Frankfurter rates are
   // dated 2026-11-02; PKR/AED/SAR are not published by Frankfurter, so their
   // values here come from the open exchange-rate source on 2026-11-03.
-  // NEVER presented as live — only used with the visible outdated warning.
+  // NEVER presented as live, only used with the visible outdated warning.
   var FALLBACK_DATE = '2026-11-03';
   var FALLBACK_RATES = {
     USD: 1, EUR: 0.89158, GBP: 0.74519, JPY: 157.9, INR: 94.91, PKR: 276.692206,
@@ -102,7 +102,7 @@
     fetchedEl.textContent = fetchedLabel;
     statusEl.textContent = live
       ? 'Live rate from Frankfurter (ECB reference rates). Rates as of ' + rateDate + ', fetched ' + fetchedLabel + '.'
-      : 'Approximate rate — live rates unavailable. Last-known rates recorded ' + FALLBACK_DATE + '.';
+      : 'Approximate rate, live rates unavailable. Last-known rates recorded ' + FALLBACK_DATE + '.';
     outdatedEl.hidden = live;
     if (amount > 0) trackUse();
   }
@@ -119,7 +119,7 @@
     if (from === to) {
       var sameLive = !usingFallback && !!liveRates;
       render(amount, from, to, 1, sameLive ? liveRates.date : FALLBACK_DATE,
-        sameLive ? 'just now' : 'not fetched — fallback in use', sameLive);
+        sameLive ? 'just now' : 'not fetched, fallback in use', sameLive);
       outdatedEl.hidden = true; // same-currency rate is exactly 1, never stale
       return;
     }
@@ -130,9 +130,9 @@
       return;
     }
     // No live rate for this pair (API down, or currency outside Frankfurter
-    // coverage such as PKR/AED/SAR) — fall back to last-known rates, labelled.
+    // coverage such as PKR/AED/SAR), fall back to last-known rates, labelled.
     usingFallback = true;
-    render(amount, from, to, fallbackRate(from, to), FALLBACK_DATE, 'not fetched — fallback in use', false);
+    render(amount, from, to, fallbackRate(from, to), FALLBACK_DATE, 'not fetched, fallback in use', false);
   }
 
   function fetchRates() {

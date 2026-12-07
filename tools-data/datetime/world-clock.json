@@ -11,11 +11,11 @@
   "contentRef": "tools-src/datetime/world-clock.html",
   "faq": [
     {
-      "a": "Yes — every clock ticks once per second and uses your browser's built-in time-zone database, so daylight saving time is applied automatically for each city.",
+      "a": "Yes, every clock ticks once per second and uses your browser's built-in time-zone database, so daylight saving time is applied automatically for each city.",
       "q": "Do the clocks update live and handle daylight saving?"
     },
     {
-      "a": "New York, Los Angeles, Toronto, London, Paris, Berlin, Dubai, Karachi, Mumbai, Singapore, Tokyo and Sydney — plus your own local time at the top.",
+      "a": "New York, Los Angeles, Toronto, London, Paris, Berlin, Dubai, Karachi, Mumbai, Singapore, Tokyo and Sydney, plus your own local time at the top.",
       "q": "Which cities are shown?"
     },
     {
@@ -24,7 +24,7 @@
     }
   ],
   "heroBadge": "Free browser tool",
-  "heroSubtitle": "Live ticking clocks for 12 major world cities, with local date and UTC offset — plus your own local time.",
+  "heroSubtitle": "Live ticking clocks for 12 major world cities, with local date and UTC offset, plus your own local time.",
   "heroTitle": "World Clock",
   "id": "world-clock",
   "inputs": [
@@ -44,16 +44,16 @@
     "what time is it in Tokyo"
   ],
   "logicRef": "tools-src/datetime/world-clock.js",
-  "metaDescription": "Free live world clock. See the current time, date and UTC offset in 12 major cities — New York, London, Dubai, Karachi, Tokyo and more.",
+  "metaDescription": "Free live world clock. See the current time, date and UTC offset in 12 major cities, New York, London, Dubai, Karachi, Tokyo and more.",
   "relatedTools": [
     "time-zone-converter",
     "date-duration"
   ],
   "slug": "world-clock",
-  "title": "World Clock — Live Time in Major Cities | ToolVerse",
+  "title": "World Clock, Live Time in Major Cities | ToolVerse",
   "version": "1.0.0",
   "whenNotToUse": [
-    "Times come from your device clock — if your device clock is wrong, every city clock will be off by the same amount.",
+    "Times come from your device clock, if your device clock is wrong, every city clock will be off by the same amount.",
     "Don't rely on it for legal or aviation deadlines without confirming against an authoritative time source."
   ]
 }

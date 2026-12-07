@@ -1,4 +1,4 @@
-/* SERP Preview — renders locally. No data leaves the page. */
+/* SERP Preview, renders locally. No data leaves the page. */
 (function () {
   'use strict';
   var titleEl = document.getElementById('sp-title');
@@ -35,10 +35,10 @@
     var dCheck = document.getElementById('sp-check-desc');
     tCheck.textContent = tLen === 0 ? 'Title: empty'
       : tLen <= 60 ? 'Title: good (' + tLen + '/60 chars)'
-      : 'Title: too long (' + tLen + ' chars — may be truncated)';
+      : 'Title: too long (' + tLen + ' chars, may be truncated)';
     dCheck.textContent = dLen === 0 ? 'Description: empty'
       : dLen <= 160 ? 'Description: good (' + dLen + '/160 chars)'
-      : 'Description: too long (' + dLen + ' chars — may be truncated)';
+      : 'Description: too long (' + dLen + ' chars, may be truncated)';
     if (tLen > 0 || dLen > 0) trackUse();
   }
 

@@ -1,4 +1,4 @@
-/* Remove HTML Tags — browser-local. No data leaves the page. */
+/* Remove HTML Tags, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('rht-input');
@@ -54,7 +54,7 @@
     input.value = ''; hideError(); process(); input.focus();
   });
   document.getElementById('rht-copy').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to copy yet — add some HTML first.'); return; }
+    if (!output.value) { showError('Nothing to copy yet, add some HTML first.'); return; }
     hideError();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(output.value).then(function () {}, function () { showError('Copy failed in this browser.'); });

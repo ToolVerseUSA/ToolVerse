@@ -1,4 +1,4 @@
-/* Random Picker — cryptographic Fisher–Yates shuffle. No data leaves the page. */
+/* Random Picker, cryptographic Fisher–Yates shuffle. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('rp-input');
@@ -57,8 +57,8 @@
     if (removeEl.checked) {
       if (pool === null) pool = entries();
       source = pool;
-      if (!source.length) { showError('The pool is empty — every entry has been picked. Clear and start again for a fresh pool.'); return; }
-      if (count > source.length) { showError('Only ' + source.length + ' entries remain in the pool — pick fewer or reset.'); return; }
+      if (!source.length) { showError('The pool is empty, every entry has been picked. Clear and start again for a fresh pool.'); return; }
+      if (count > source.length) { showError('Only ' + source.length + ' entries remain in the pool, pick fewer or reset.'); return; }
       var idx = shuffle(source.map(function (_, i) { return i; }));
       var drawnIdx = idx.slice(0, count);
       var drawn = drawnIdx.map(function (i) { return source[i]; });
@@ -69,7 +69,7 @@
     } else {
       source = entries();
       if (!source.length) { showError('Add at least one entry first.'); return; }
-      if (count > source.length) { showError('You asked for ' + count + ' picks from only ' + source.length + ' entries — lower the pick count.'); return; }
+      if (count > source.length) { showError('You asked for ' + count + ' picks from only ' + source.length + ' entries, lower the pick count.'); return; }
       winners = shuffle(source.slice()).slice(0, count);
       stats.textContent = winners.length + ' picked from ' + source.length + ' entries.';
     }

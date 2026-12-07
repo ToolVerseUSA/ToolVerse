@@ -1,10 +1,10 @@
-/* High-Yield Savings Calculator — monthly compounding, all in the browser.
+/* High-Yield Savings Calculator, monthly compounding, all in the browser.
    The APY is entered by the user; this tool never fetches or shows any
    bank's rate and never names or recommends a bank. */
 (function () {
   'use strict';
   var form = document.getElementById('high-yield-savings-calculator-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var depositEl = document.getElementById('high-yield-savings-calculator-deposit');
   var monthlyEl = document.getElementById('high-yield-savings-calculator-monthly');

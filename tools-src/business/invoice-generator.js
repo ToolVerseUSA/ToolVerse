@@ -1,8 +1,8 @@
-/* Invoice Generator — browser-local invoice math. No data leaves the page. */
+/* Invoice Generator, browser-local invoice math. No data leaves the page. */
 (function () {
   'use strict';
   var sellerEl = document.getElementById('inv-seller-name');
-  if (!sellerEl) return; // not on this page — safe global include
+  if (!sellerEl) return; // not on this page, safe global include
   var itemsEl = document.getElementById('inv-items');
   var preview = document.getElementById('inv-preview');
   var errorEl = document.getElementById('inv-error');

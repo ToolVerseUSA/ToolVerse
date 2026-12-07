@@ -1,4 +1,4 @@
-/* Find and Replace — browser-local. No data leaves the page. */
+/* Find and Replace, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var textEl = document.getElementById('fr-text');
@@ -56,7 +56,7 @@
     hideError(); updateCount(); findEl.focus();
   });
   document.getElementById('fr-copy').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to copy yet — run a replacement first.'); return; }
+    if (!output.value) { showError('Nothing to copy yet, run a replacement first.'); return; }
     hideError();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(output.value).then(function () {}, function () { showError('Copy failed in this browser.'); });

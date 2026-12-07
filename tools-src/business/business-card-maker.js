@@ -1,9 +1,9 @@
-/* Business Card Maker — browser-local card designer. No data leaves the page.
+/* Business Card Maker, browser-local card designer. No data leaves the page.
    PNG export draws the same card data on a 1050x600 canvas (3.5x2 in @ 300 DPI). */
 (function () {
   'use strict';
   var nameEl = document.getElementById('bc-name');
-  if (!nameEl) return; // not on this page — safe global include
+  if (!nameEl) return; // not on this page, safe global include
 
   var titleEl = document.getElementById('bc-title');
   var companyEl = document.getElementById('bc-company');

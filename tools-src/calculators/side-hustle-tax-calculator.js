@@ -1,15 +1,15 @@
-/* Side Hustle Tax Calculator — self-employment tax estimate (IRS Schedule SE).
+/* Side Hustle Tax Calculator, self-employment tax estimate (IRS Schedule SE).
    SE tax is 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net
    self-employment earnings. The 12.4% part stops at the wage base ($184,500
    for 2026, $176,100 for 2025); the 2.9% part has no cap. No SE tax is owed
    when net earnings are under $400. One-half of SE tax is deductible from
    income tax. The extra 0.9% Medicare tax is only flagged, not calculated
    (no full Form 8959 logic). Federal income tax is separate and is not
-   calculated here. Estimate only — not tax advice. */
+   calculated here. Estimate only, not tax advice. */
 (function () {
   'use strict';
   var form = document.getElementById('side-hustle-tax-calculator-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var WAGE_BASE = { 2025: 176100, 2026: 184500 };
   var ADDITIONAL_MEDICARE_THRESHOLD = { single: 200000, mfj: 250000 };
@@ -92,7 +92,7 @@
       quarterlyEl.textContent = fmtMoney(0);
       additionalEl.hidden = true;
       ledeEl.textContent = 'Your net profit is ' + fmtMoney(net) +
-        ', which is under $400 — no self-employment tax is owed on it. ' +
+        ', which is under $400, no self-employment tax is owed on it. ' +
         'Federal income tax rules still apply; see the note below.';
       trackUse();
       return;
@@ -119,7 +119,7 @@
 
     ledeEl.textContent = 'On ' + fmtMoney(net) + ' of net profit in ' + year +
       ', your estimated self-employment tax is ' + fmtMoney(total) +
-      ' — about ' + fmtMoney(quarterly) + ' per quarter.';
+      ', about ' + fmtMoney(quarterly) + ' per quarter.';
     trackUse();
   }
 

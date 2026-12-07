@@ -1,6 +1,6 @@
 /* ============================================================================
- * VENDORED LIBRARY — qrcode-generator 1.4.4 — MIT License
- * Copyright (c) 2009 Kazuhiko Arase — http://www.d-project.com/
+ * VENDORED LIBRARY, qrcode-generator 1.4.4, MIT License
+ * Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/
  * ('QR Code' is a registered trademark of DENSO WAVE INCORPORATED.)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -18,7 +18,7 @@
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
  *
  * Vendored locally (unmodified, including its UTF-8 support file) because
- * ToolVerse tools never load third-party CDNs or APIs — all generation
+ * ToolVerse tools never load third-party CDNs or APIs, all generation
  * happens 100% in the visitor's browser.
  * ========================================================================== */
 //---------------------------------------------------------------------
@@ -2347,7 +2347,7 @@ var qrcode = function() {
 }(qrcode);
 
 
-/* QR Code Generator — ToolVerse logic (the vendored qrcode-generator library is prepended above in the built file).
+/* QR Code Generator, ToolVerse logic (the vendored qrcode-generator library is prepended above in the built file).
    100% local generation; no data leaves the page. */
 (function () {
   'use strict';
@@ -2448,7 +2448,7 @@ var qrcode = function() {
       cvs = renderQr(c.value, size);
     } catch (e) {
       generated = false;
-      showError('That content is too long for a single QR code — shorten it and try again.');
+      showError('That content is too long for a single QR code, shorten it and try again.');
       return;
     }
     canvas.innerHTML = '';
@@ -2461,7 +2461,7 @@ var qrcode = function() {
   function download() {
     if (!generated) { showError('Generate a QR code first.'); return; }
     var cvs = canvas.querySelector('canvas');
-    if (!cvs) { showError('The QR image is not ready yet — try Generate again.'); return; }
+    if (!cvs) { showError('The QR image is not ready yet, try Generate again.'); return; }
     hideError();
     var finish = function (href) {
       var a = document.createElement('a');

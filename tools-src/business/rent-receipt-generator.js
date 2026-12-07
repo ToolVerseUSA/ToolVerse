@@ -1,8 +1,8 @@
-/* Rent Receipt Generator — browser-local receipt builder. No data leaves the page. */
+/* Rent Receipt Generator, browser-local receipt builder. No data leaves the page. */
 (function () {
   'use strict';
   var landlordEl = document.getElementById('rr-landlord');
-  if (!landlordEl) return; // not on this page — safe global include
+  if (!landlordEl) return; // not on this page, safe global include
 
   var tenantEl = document.getElementById('rr-tenant');
   var addressEl = document.getElementById('rr-address');
@@ -28,7 +28,7 @@
   }
 
   function autoNumber(dateVal) {
-    // RR-YYYY-MM-001 — derived from the payment date, editable by the user.
+    // RR-YYYY-MM-001, derived from the payment date, editable by the user.
     var parts = (dateVal || '').split('-');
     if (parts.length === 3 && parts[0].length === 4) return 'RR-' + parts[0] + '-' + parts[1] + '-001';
     var now = new Date();
@@ -37,9 +37,9 @@
 
   function prettyDate(dateVal) {
     var parts = (dateVal || '').split('-');
-    if (parts.length !== 3) return '—';
+    if (parts.length !== 3) return '-';
     var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    if (isNaN(d.getTime())) return '—';
+    if (isNaN(d.getTime())) return '-';
     return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
@@ -67,13 +67,13 @@
 
     if (!numberTouched && numberEl) numberEl.value = autoNumber(dateEl.value);
 
-    setText('rr-p-no', numberEl && numberEl.value ? numberEl.value : '—');
+    setText('rr-p-no', numberEl && numberEl.value ? numberEl.value : '-');
     setText('rr-p-date', prettyDate(dateEl.value));
-    setText('rr-p-tenant', tenantEl.value.trim() || '—');
-    setText('rr-p-landlord', landlordEl.value.trim() || '—');
-    setText('rr-p-address', addressEl.value.trim() || '—');
-    setText('rr-p-period', (monthEl.value || '—') + ' ' + (yearEl.value || ''));
-    setText('rr-p-method', methodEl.value || '—');
+    setText('rr-p-tenant', tenantEl.value.trim() || '-');
+    setText('rr-p-landlord', landlordEl.value.trim() || '-');
+    setText('rr-p-address', addressEl.value.trim() || '-');
+    setText('rr-p-period', (monthEl.value || '-') + ' ' + (yearEl.value || ''));
+    setText('rr-p-method', methodEl.value || '-');
     setText('rr-p-amount', !isNaN(amount) && amount >= 0 ? money(amount) : '$0.00');
 
     if (landlordEl.value.trim() || tenantEl.value.trim() || addressEl.value.trim() || amountEl.value) trackUse();

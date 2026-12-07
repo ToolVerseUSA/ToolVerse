@@ -1,4 +1,4 @@
-/* Dice Roller — crypto RNG. No data leaves the page. */
+/* Dice Roller, crypto RNG. No data leaves the page. */
 (function () {
   'use strict';
   var diceEl = document.getElementById('dr-dice');

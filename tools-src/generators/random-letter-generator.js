@@ -1,4 +1,4 @@
-/* Random Letter Generator — crypto RNG over the chosen alphabet. No data leaves the page. */
+/* Random Letter Generator, crypto RNG over the chosen alphabet. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('rl-output');

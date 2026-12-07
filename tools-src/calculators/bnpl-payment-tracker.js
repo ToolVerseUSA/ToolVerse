@@ -1,10 +1,10 @@
-/* BNPL Payment Tracker — ToolVerse.
+/* BNPL Payment Tracker, ToolVerse.
    Loans are stored only in this browser (localStorage). Nothing is
    uploaded. Schedule math is date-based; no random numbers are used. */
 (function () {
   'use strict';
   var form = document.getElementById('bnpl-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var STORE_KEY = 'tv-bnpl-loans-v1';
   var DAY = 24 * 60 * 60 * 1000;
@@ -60,7 +60,7 @@
     } catch (e) { return []; }
   }
   function save(loans) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(loans)); } catch (e) { /* storage full/blocked — tracker still works for this visit */ }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(loans)); } catch (e) { /* storage full/blocked, tracker still works for this visit */ }
   }
 
   function loanSchedule(loan) {
@@ -102,9 +102,9 @@
 
     if (loans.length === 0) {
       ledeEl.textContent = 'No loans added yet. Add your first loan above.';
-      totalEl.textContent = '—'; weekEl.textContent = '—'; monthEl.textContent = '—';
+      totalEl.textContent = '-'; weekEl.textContent = '-'; monthEl.textContent = '-';
       loansEl.textContent = '0';
-      nextDateEl.textContent = '—'; nextProviderEl.textContent = '—'; nextAmountEl.textContent = '—';
+      nextDateEl.textContent = '-'; nextProviderEl.textContent = '-'; nextAmountEl.textContent = '-';
       warnEl.hidden = true;
       scheduleEl.innerHTML = '';
       listEl.innerHTML = '';
@@ -131,13 +131,13 @@
 
     var schedHtml = '';
     all.slice(0, 12).forEach(function (p) {
-      schedHtml += '<li>' + dateStr(p.date) + ' — ' + p.provider + ' — ' + money(p.amount) + '</li>';
+      schedHtml += '<li>' + dateStr(p.date) + ', ' + p.provider + ', ' + money(p.amount) + '</li>';
     });
     scheduleEl.innerHTML = schedHtml;
 
     var listHtml = '';
     loans.forEach(function (loan) {
-      listHtml += '<li>' + loan.provider + ' — ' + money(loan.amount) + ' left, ' + money(loan.installment) + ' x ' + loan.count + ' — next due ' + dateStr(parseDate(loan.due)) +
+      listHtml += '<li>' + loan.provider + ', ' + money(loan.amount) + ' left, ' + money(loan.installment) + ' x ' + loan.count + ', next due ' + dateStr(parseDate(loan.due)) +
         ' <button type="button" data-remove="' + loan.id + '">Remove</button></li>';
     });
     listEl.innerHTML = listHtml;

@@ -1,10 +1,10 @@
-/* Embed Calculator — builds its tool list at runtime from ToolVerse's own
+/* Embed Calculator, builds its tool list at runtime from ToolVerse's own
    public search index (/tools/search-index.json), so it always lists every
    published tool. No hardcoded tool list. Snippet is generated locally. */
 (function () {
   'use strict';
   var toolEl = document.getElementById('ec-tool');
-  if (!toolEl) return; // not on this page — safe global include
+  if (!toolEl) return; // not on this page, safe global include
 
   var SITE = 'https://toolverseusa.github.io/ToolVerse';
   var INDEX_URLS = ['../search-index.json', '/ToolVerse/tools/search-index.json'];
@@ -44,7 +44,7 @@
   }
 
   function toolLabel(entry) {
-    return entry.title + ' — ' + entry.categoryLabel;
+    return entry.title + ' - ' + entry.categoryLabel;
   }
 
   function buildSnippet() {
@@ -54,11 +54,11 @@
       return '';
     }
     var url = opt.value;
-    var title = opt.textContent.split(' — ')[0];
+    var title = opt.textContent.split(' - ')[0];
     var width = widthEl.value;
     var height = heightEl.value;
     var snippet = '<iframe src="' + url + '" width="' + width + '" height="' + height +
-      '" style="border:0" loading="lazy" title="' + title + ' — ToolVerse"></iframe>';
+      '" style="border:0" loading="lazy" title="' + title + ' - ToolVerse"></iframe>';
     snippetEl.value = snippet;
     return snippet;
   }
@@ -115,7 +115,7 @@
   document.getElementById('ec-copy').addEventListener('click', function () {
     var snippet = buildSnippet();
     if (!snippet) {
-      showError('Pick a tool first — the tool list may still be loading.');
+      showError('Pick a tool first, the tool list may still be loading.');
       return;
     }
     hideError();
@@ -124,7 +124,7 @@
       trackUse();
     }
     function failed() {
-      showError('Copy failed in this browser — select the code and copy it manually.');
+      showError('Copy failed in this browser, select the code and copy it manually.');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(snippet).then(done, failed);
@@ -143,7 +143,7 @@
   document.getElementById('ec-preview-btn').addEventListener('click', function () {
     var opt = toolEl.options[toolEl.selectedIndex];
     if (!opt || !opt.value) {
-      showError('Pick a tool first — the tool list may still be loading.');
+      showError('Pick a tool first, the tool list may still be loading.');
       return;
     }
     hideError();

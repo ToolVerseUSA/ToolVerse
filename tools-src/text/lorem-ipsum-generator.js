@@ -1,4 +1,4 @@
-/* Lorem Ipsum Generator — browser-local. No data leaves the page. */
+/* Lorem Ipsum Generator, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('li-output');

@@ -1,12 +1,12 @@
-/* Time Zone Converter — pure JS via Intl.DateTimeFormat. No data leaves
+/* Time Zone Converter, pure JS via Intl.DateTimeFormat. No data leaves
    the page. Daylight saving is handled by the browser's IANA database. */
 (function () {
   'use strict';
   var form = document.getElementById('tz-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   var ZONES = [
-    ['UTC', 'UTC — Coordinated Universal Time'],
+    ['UTC', 'UTC, Coordinated Universal Time'],
     ['America/New_York', 'New York, USA (Eastern)'],
     ['America/Chicago', 'Chicago, USA (Central)'],
     ['America/Denver', 'Denver, USA (Mountain)'],
@@ -91,7 +91,7 @@
 
   // Wall-clock time in `tz` -> absolute UTC instant (two passes converge
   // except across a DST transition, where the result is the browser's best
-  // interpretation — noted in the FAQ).
+  // interpretation, noted in the FAQ).
   function wallToUtcMs(y, mo, d, h, mi, tz) {
     var guess = Date.UTC(y, mo - 1, d, h, mi, 0);
     var off1 = tzOffsetMs(guess, tz);
@@ -151,11 +151,11 @@
       var offFrom = tzOffsetMs(utcMs, from);
       var offTo = tzOffsetMs(utcMs, to);
       var diffHours = (offTo - offFrom) / 3600000;
-      var diffText = diffHours === 0 ? 'Same time — no difference'
+      var diffText = diffHours === 0 ? 'Same time, no difference'
         : (diffHours > 0 ? '+' : '') + diffHours + ' hours';
       ledeEl.textContent = inputStr + ' (' + zoneShort(from) + ') = ' + outputStr + ' (' + zoneShort(to) + ')';
-      inputEchoEl.textContent = inputStr + ' — ' + zoneShort(from);
-      outputEl.textContent = outputStr + ' — ' + zoneShort(to);
+      inputEchoEl.textContent = inputStr + ', ' + zoneShort(from);
+      outputEl.textContent = outputStr + ', ' + zoneShort(to);
       diffEl.textContent = diffText;
       utcEl.textContent = new Date(utcMs).toUTCString();
       fromOffsetEl.textContent = offsetLabel(utcMs, from);

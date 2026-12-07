@@ -1,4 +1,4 @@
-/* JSON to CSV — browser-local. No data leaves the page. */
+/* JSON to CSV, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('jc-input');
@@ -34,7 +34,7 @@
     if (Array.isArray(data)) rows = data;
     else if (data && typeof data === 'object') rows = [data];
     else { output.value = ''; showError('Expected a JSON array of objects (or a single object).'); return; }
-    if (rows.length === 0) { output.value = ''; showError('The array is empty — nothing to convert.'); return; }
+    if (rows.length === 0) { output.value = ''; showError('The array is empty, nothing to convert.'); return; }
     var headers = [];
     var seen = new Set();
     rows.forEach(function (row) {
@@ -58,7 +58,7 @@
     input.value = ''; convert(); input.focus();
   });
   document.getElementById('jc-copy').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to copy yet — convert some JSON first.'); return; }
+    if (!output.value) { showError('Nothing to copy yet, convert some JSON first.'); return; }
     hideError();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(output.value).then(function () {}, function () { showError('Copy failed in this browser.'); });
@@ -68,7 +68,7 @@
     }
   });
   document.getElementById('jc-download').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to download yet — convert some JSON first.'); return; }
+    if (!output.value) { showError('Nothing to download yet, convert some JSON first.'); return; }
     hideError();
     var blob = new Blob([output.value], { type: 'text/csv' });
     var a = document.createElement('a');

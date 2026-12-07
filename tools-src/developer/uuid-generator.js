@@ -1,4 +1,4 @@
-/* UUID Generator — browser-local, crypto-random v4. No data leaves the page. */
+/* UUID Generator, browser-local, crypto-random v4. No data leaves the page. */
 (function () {
   'use strict';
   var output = document.getElementById('uu-output');

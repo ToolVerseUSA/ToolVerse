@@ -1,4 +1,4 @@
-/* Team Generator — cryptographic Fisher–Yates shuffle + round-robin deal (sizes differ by ≤1). No data leaves the page. */
+/* Team Generator, cryptographic Fisher–Yates shuffle + round-robin deal (sizes differ by ≤1). No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('tg-input');

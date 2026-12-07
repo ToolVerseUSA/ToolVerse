@@ -1,8 +1,8 @@
-/* Word Counter — browser-local text analysis. No data leaves the page. */
+/* Word Counter, browser-local text analysis. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('wc-input');
-  if (!input) return; // not on this page — safe global include
+  if (!input) return; // not on this page, safe global include
 
   var wordsEl = document.getElementById('wc-words');
   var charsEl = document.getElementById('wc-chars');

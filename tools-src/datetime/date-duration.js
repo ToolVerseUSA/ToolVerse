@@ -1,4 +1,4 @@
-/* Date Duration Calculator — calendar math, browser-local. */
+/* Date Duration Calculator, calendar math, browser-local. */
 (function () {
   'use strict';
   var form = document.getElementById('dd-form');
@@ -54,7 +54,7 @@
       (totalDays % 7 ? ' + ' + (totalDays % 7) + ' days' : '');
     document.getElementById('dd-hours').textContent = (totalDays * 24).toLocaleString('en-US');
     document.getElementById('dd-lede').textContent =
-      (flip ? 'Note: dates were swapped — showing the absolute duration. ' : '') +
+      (flip ? 'Note: dates were swapped, showing the absolute duration. ' : '') +
       'From ' + start.toLocaleDateString('en-US') + ' to ' + end.toLocaleDateString('en-US') + '.';
     var res = document.getElementById('dd-result');
     res.hidden = false;

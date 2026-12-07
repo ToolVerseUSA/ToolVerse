@@ -1,4 +1,4 @@
-/* CSS Minifier & Beautifier — browser-local. No data leaves the page. */
+/* CSS Minifier & Beautifier, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('cm-input');
@@ -103,7 +103,7 @@
     input.value = ''; run(); input.focus();
   });
   document.getElementById('cm-copy').addEventListener('click', function () {
-    if (!output.value) { showError('Nothing to copy yet — process some CSS first.'); return; }
+    if (!output.value) { showError('Nothing to copy yet, process some CSS first.'); return; }
     hideError();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(output.value).then(function () {}, function () { showError('Copy failed in this browser.'); });

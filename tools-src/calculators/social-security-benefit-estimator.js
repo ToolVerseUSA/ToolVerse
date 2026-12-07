@@ -1,4 +1,4 @@
-/* Social Security Benefit Estimator — standard SSA rules only.
+/* Social Security Benefit Estimator, standard SSA rules only.
    Early claiming: 5/9 of 1% per month for the first 36 months early, then
    5/12 of 1% per month beyond 36 months (claiming at 62 with FRA 67 = 30%
    reduction). Delayed retirement credits: +8% per year after FRA up to
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var form = document.getElementById('social-security-benefit-estimator-form');
-  if (!form) return; // not on this page — safe global include
+  if (!form) return; // not on this page, safe global include
 
   if (window.ToolVerseTools && typeof window.ToolVerseTools.track === 'function') {
     window.ToolVerseTools.track('social-security-benefit-estimator', 'calculators', 'tool_use');
@@ -115,7 +115,7 @@
       }
     }
     if (pia > 20000) {
-      showError('That benefit looks too high — check the amount and try again.');
+      showError('That benefit looks too high, check the amount and try again.');
       return;
     }
 

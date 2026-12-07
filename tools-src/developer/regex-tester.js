@@ -1,4 +1,4 @@
-/* Regex Tester — browser-local. No data leaves the page. */
+/* Regex Tester, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var patternEl = document.getElementById('rx-pattern');
@@ -65,7 +65,7 @@
     matches.forEach(function (mm, i) {
       var groups = mm.length > 1
         ? mm.slice(1).map(function (g, gi) { return ' $' + (gi + 1) + ': ' + esc(g === undefined ? '∅' : g); }).join(' ·')
-        : '—';
+        : '-';
       html += '<tr><td>' + (i + 1) + '</td><td>' + esc(mm[0]) + '</td><td>' + mm.index + '</td><td>' + groups + '</td></tr>';
     });
     html += '</tbody></table>';

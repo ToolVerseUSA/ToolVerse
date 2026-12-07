@@ -1,4 +1,4 @@
-/* Word Frequency Counter — browser-local. No data leaves the page. */
+/* Word Frequency Counter, browser-local. No data leaves the page. */
 (function () {
   'use strict';
   var input = document.getElementById('wf-input');

@@ -1,4 +1,4 @@
-/* Base64 Encoder/Decoder — UTF-8 aware, browser-local. */
+/* Base64 Encoder/Decoder, UTF-8 aware, browser-local. */
 (function () {
   'use strict';
   var input = document.getElementById('b64-input');

@@ -1,8 +1,8 @@
-/* Logo Maker — browser-local SVG logo. No data leaves the page. */
+/* Logo Maker, browser-local SVG logo. No data leaves the page. */
 (function () {
   'use strict';
   var nameEl = document.getElementById('lg-name');
-  if (!nameEl) return; // not on this page — safe global include
+  if (!nameEl) return; // not on this page, safe global include
   var preview = document.getElementById('lg-preview');
   var errorEl = document.getElementById('lg-error');
   var tracked = false;
