@@ -1,4 +1,4 @@
-/* ToolVerse shared finance planning engine — 2026-planning-v1
+/* ToolVerse shared finance planning engine, 2026-planning-v1
    Educational estimates only. This module intentionally performs all calculations in-browser. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* ToolVerse home-buying decision tools — educational planning only.
+/* ToolVerse home-buying decision tools, educational planning only.
    All inputs and results stay in the browser. This file sends no analytics events or values. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* ToolVerse global navigation and footer — shared, namespaced, and independent of calculator logic. */
+/* ToolVerse global navigation and footer, shared, namespaced, and independent of calculator logic. */
 :root { --tv-nav-bg: #07111f; --tv-nav-panel: #0d1b2d; --tv-nav-panel-strong: #10243a; --tv-nav-line: rgba(148,163,184,.20); --tv-nav-text: #dbeafe; --tv-nav-muted: #9fb2c9; --tv-nav-cyan: #67e8f9; --tv-nav-violet: #c4b5fd; }
 .tv-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .tv-global-header{position:relative;z-index:70;border-bottom:1px solid var(--tv-nav-line);background:rgba(7,17,31,.94);box-shadow:0 12px 28px rgba(0,0,0,.10)}

@@ -1,4 +1,4 @@
-/* ToolVerse financial decision tools — client-side only; no calculator values are sent to analytics. */
+/* ToolVerse financial decision tools, client-side only; no calculator values are sent to analytics. */
 (function(){
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -7,9 +7,9 @@
     const value = Number(el.value);
     return Number.isFinite(value) ? value : NaN;
   };
-  const money = (v) => Number.isFinite(v) ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v) : '—';
-  const money2 = (v) => Number.isFinite(v) ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(v) : '—';
-  const pct = (v) => Number.isFinite(v) ? `${(v*100).toFixed(1)}%` : '—';
+  const money = (v) => Number.isFinite(v) ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v) : '-';
+  const money2 = (v) => Number.isFinite(v) ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(v) : '-';
+  const pct = (v) => Number.isFinite(v) ? `${(v*100).toFixed(1)}%` : '-';
   const finiteNonNegative = (v, max=100000000) => Number.isFinite(v) && v >= 0 && v <= max;
   const showError = (id, message) => { const el=$(id); if (!el) return; el.textContent=message; el.hidden=!message; };
   const setText = (id, value) => { const el=$(id); if (el) el.textContent=value; };
