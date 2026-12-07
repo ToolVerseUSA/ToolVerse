@@ -154,6 +154,7 @@
       .tv-pwa-install-dismiss{border:0;padding:.45rem;background:transparent;color:#94a3b8;cursor:pointer}
       .tv-pwa-install-close{position:absolute;top:.55rem;right:.65rem;border:0;background:transparent;color:#94a3b8;font-size:1.2rem;line-height:1;cursor:pointer}
       @media (max-width:640px){.tv-pwa-install-card{right:.75rem;bottom:.75rem;width:calc(100vw - 1.5rem)}}
+      body.tv-pwa-install-visible{padding-bottom:12rem}
     `;
     document.head.appendChild(style);
   };
@@ -161,6 +162,7 @@
   const removeCard = () => {
     if (promptCard) promptCard.remove();
     promptCard = null;
+    document.body.classList.remove('tv-pwa-install-visible');
   };
 
   const rememberDismissal = () => {
@@ -184,6 +186,7 @@
       ? '<button class="tv-pwa-install-close" type="button" aria-label="Dismiss install instructions">×</button><strong>Install ToolVerse</strong><p>Open ToolVerse faster from your home screen. In Safari, tap Share → Add to Home Screen. If available, choose Open as Web App.</p><div class="tv-pwa-install-actions"><button class="tv-pwa-install-dismiss" type="button">Not now</button></div>'
       : '<button class="tv-pwa-install-close" type="button" aria-label="Dismiss install prompt">×</button><strong>Install ToolVerse</strong><p>Open ToolVerse faster from your home screen.</p><div class="tv-pwa-install-actions"><button class="tv-pwa-install-action" type="button">Install</button><button class="tv-pwa-install-dismiss" type="button">Not now</button></div>';
     document.body.appendChild(promptCard);
+    document.body.classList.add('tv-pwa-install-visible');
     promptCard.querySelector('.tv-pwa-install-close').addEventListener('click', () => { rememberDismissal(); removeCard(); });
     promptCard.querySelector('.tv-pwa-install-dismiss').addEventListener('click', () => { rememberDismissal(); removeCard(); });
     if (!ios) {

@@ -10,5 +10,5 @@
 
 .seo-support,.hub-roadmap{margin-top:28px;padding:22px;border:1px solid rgba(103,232,249,.18);border-radius:16px;background:linear-gradient(135deg,rgba(34,211,238,.06),rgba(167,139,250,.06));}.seo-support h2,.hub-roadmap h2{margin:0 0 10px;color:#f4fbff}.seo-support h3{margin:14px 0 5px;color:#dff7ff;font-size:16px}.seo-support p,.hub-roadmap p{color:#b8c9df}.seo-support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.seo-support-links{display:flex;flex-wrap:wrap;gap:10px 18px}.seo-support-links a,.hub-roadmap a{color:#9eeeff;font-weight:750}.hub-table-wrap{overflow-x:auto;margin-top:16px}.hub-table{width:100%;border-collapse:collapse;min-width:680px}.hub-table th,.hub-table td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.18);text-align:left;vertical-align:top}.hub-table th{color:#dff7ff;font-size:13px}.hub-table td{color:#b8c9df;font-size:14px}.hub-next-step{margin-bottom:0}@media(max-width:800px){.seo-support-grid{grid-template-columns:1fr}.seo-support,.hub-roadmap{padding:17px}.hub-table{min-width:620px}}
 
-/* Narrow screens: let wide tables scroll inside the card instead of overflowing it. */
-.prose table:not(.compare):not(.hub-table){display:block;width:max-content;max-width:100%;overflow-x:auto}
+/* Narrow screens: let wide tables scroll inside the card instead of overflowing it. min-width:0 defeats the base table min-width, which otherwise forces page-level overflow. */
+.prose table:not(.compare):not(.hub-table){display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto}
