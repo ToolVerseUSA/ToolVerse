@@ -1,4 +1,4 @@
-/* ToolVerse browser-tools — shared branded form fields.
+/* ToolVerse browser-tools, shared branded form fields.
  * Isolated to the /tools/ pilot collection. Loaded after guides.css so
  * .tv-field wins over generic .tool-grid input rules. No global styles here.
  */
@@ -57,7 +57,7 @@ select.tv-field:disabled {
   }
 }
 
-/* Tools hub — "Find a tool" search field.
+/* Tools hub, "Find a tool" search field.
  * Pill shape with an inline search icon, scoped to the hub search input
  * only (#tools-search-input). Does not affect .tv-field or tool pages.
  */
@@ -113,7 +113,7 @@ input.tools-search-field:focus {
 }
 
 /* ------------------------------------------------------------------ *
- * Phase 4 — card system, category grid, hub sections (ToolVerse theme).
+ * Phase 4, card system, category grid, hub sections (ToolVerse theme).
  * All classes are tv-* scoped and only used on generator-built tools
  * pages. .tv-field and the hub search pill above are untouched.
  * ------------------------------------------------------------------ */
@@ -353,7 +353,7 @@ a.tv-cat-card:focus-visible {
 .tv-why-tile h3 { margin: 0 0 6px; color: #f1f5f9; font-size: 15.5px; }
 .tv-why-tile p { margin: 0; color: #a9bcd4; font-size: 13.5px; line-height: 1.55; }
 
-/* Financial Tools zone on the hub — visually separate (emerald accent),
+/* Financial Tools zone on the hub, visually separate (emerald accent),
  * never blended into the browser-tools grids. */
 .tv-fin-panel {
   border: 1px solid rgba(52, 211, 153, 0.35);
@@ -447,7 +447,7 @@ a.tv-cat-card:focus-visible {
   }
 }
 
-/* Phase B — Word Frequency table + Text Diff rows (tools pages only). */
+/* Phase B, Word Frequency table + Text Diff rows (tools pages only). */
 .wf-table {
   width: 100%;
   border-collapse: collapse;
@@ -491,7 +491,7 @@ a.tv-cat-card:focus-visible {
 .diff-del { background: rgba(239, 68, 68, 0.13); }
 .diff-same { opacity: 0.72; }
 
-/* Phase B batch 3 — Generators: dice + coin visuals (tools pages only). */
+/* Phase B batch 3, Generators: dice + coin visuals (tools pages only). */
 .dice-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
 
 .die {
@@ -528,7 +528,7 @@ a.tv-cat-card:focus-visible {
 
 @keyframes tv-coinflip { from { transform: rotateY(0); } to { transform: rotateY(720deg); } }
 
-/* UX refinement — All Tools A–Z: category filter chips + live count. */
+/* UX refinement, All Tools A–Z: category filter chips + live count. */
 .tv-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -567,7 +567,7 @@ a.tv-cat-card:focus-visible {
 
 .tv-filter-none { color: #fbbf24; font-size: 14.5px; margin: 10px 0 0; }
 
-/* UX refinement — denser, calmer cards on small screens. */
+/* UX refinement, denser, calmer cards on small screens. */
 @media (max-width: 640px) {
   .tv-tool-card { padding: 12px 14px; gap: 10px; }
   .tv-tool-card-icon { width: 40px; height: 40px; border-radius: 10px; }

@@ -1,4 +1,4 @@
-/* ToolVerse tools hub — client-side search over tools/search-index.json.
+/* ToolVerse tools hub, client-side search over tools/search-index.json.
  * Scalable to 1,000+ entries: the index stays a single small JSON file and
  * filtering is a plain in-memory scan (no dependencies).
  * Phase 4: results render as a compact card dropdown under the field.

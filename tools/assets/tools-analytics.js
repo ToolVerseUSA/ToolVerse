@@ -1,7 +1,7 @@
 /* ToolVerse browser-tools analytics helper (Phase 1).
- * Uses the site's EXISTING GA4 setup (window.gtag) when present — it does not
+ * Uses the site's EXISTING GA4 setup (window.gtag) when present, it does not
  * replace or duplicate the GA4 snippet. Analytics must never break tools,
- * and tool INPUT VALUES are never sent — only tool_id / tool_category.
+ * and tool INPUT VALUES are never sent, only tool_id / tool_category.
  */
 (function () {
   'use strict';
