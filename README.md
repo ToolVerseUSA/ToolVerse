@@ -8,20 +8,20 @@
 
 [Open ToolVerse](https://toolverseusa.github.io/ToolVerse/) · [Browse the tools](https://toolverseusa.github.io/ToolVerse/all-categories.html) · [Review the methodology](https://toolverseusa.github.io/ToolVerse/whitepaper.html)
 
-ToolVerse helps people turn a financial question into a clearer planning scenario. The calculators cover affordability, rent, take-home pay, housing, debt, insurance, moving, and related household decisions. The site is designed for quick estimates and transparent trade-offs—not for presenting an estimate as a guarantee or professional advice.
+ToolVerse helps people turn a financial question into a clearer planning scenario. The calculators cover affordability, rent, take-home pay, housing, debt, insurance, moving, and related household decisions. The site is designed for quick estimates and transparent trade-offs, not for presenting an estimate as a guarantee or professional advice.
 
 ## What ToolVerse helps you explore
 
 | Decision area | Start here |
 | --- | --- |
-| **Affordability** | [Can I Afford This?](https://toolverseusa.github.io/ToolVerse/) — combine income, rent, debt, expenses, and estimated take-home pay. |
+| **Affordability** | [Can I Afford This?](https://toolverseusa.github.io/ToolVerse/), combine income, rent, debt, expenses, and estimated take-home pay. |
 | **Rent and housing** | [True Cost of Renting](https://toolverseusa.github.io/ToolVerse/true-cost-of-renting-calculator.html), [Rent Affordability](https://toolverseusa.github.io/ToolVerse/rent-affordability-calculator.html), and [First Apartment Budget](https://toolverseusa.github.io/ToolVerse/first-apartment-budget-calculator.html). |
 | **Salary and take-home pay** | [Salary After Rent](https://toolverseusa.github.io/ToolVerse/salary-after-rent-calculator.html), [Salary Needed for Rent](https://toolverseusa.github.io/ToolVerse/salary-needed-for-rent-calculator.html), and [Paycheck Withholding Checkup](https://toolverseusa.github.io/ToolVerse/paycheck-withholding-take-home-checkup.html). |
 | **Home buying** | [Mortgage Payment](https://toolverseusa.github.io/ToolVerse/mortgage-payment-calculator.html), [Home Affordability](https://toolverseusa.github.io/ToolVerse/home-affordability-calculator.html), [Down Payment Plan](https://toolverseusa.github.io/ToolVerse/down-payment-calculator.html), and [Closing Costs](https://toolverseusa.github.io/ToolVerse/closing-costs-calculator.html). |
 | **Debt and budgeting** | [Debt-to-Income Capacity](https://toolverseusa.github.io/ToolVerse/debt-to-income-monthly-payment-capacity-calculator.html), [Emergency Fund Income Shock](https://toolverseusa.github.io/ToolVerse/emergency-fund-income-shock-calculator.html), and [Roommate Rent Split](https://toolverseusa.github.io/ToolVerse/roommate-rent-split-calculator.html). |
 | **Insurance planning** | [Car Insurance Cost Estimator](https://toolverseusa.github.io/ToolVerse/car-insurance-cost-estimator.html), [Renters Insurance Coverage](https://toolverseusa.github.io/ToolVerse/renters-insurance-coverage-calculator.html), and [Home Insurance Estimate](https://toolverseusa.github.io/ToolVerse/home-insurance-estimate-calculator.html). |
 | **Moving and career decisions** | [Job Offer Comparison](https://toolverseusa.github.io/ToolVerse/job-offer-take-home-rent-comparison.html) and [Relocation Break-Even](https://toolverseusa.github.io/ToolVerse/relocation-break-even-calculator.html). |
-| **UK pilot tools** | [UK Tools](https://toolverseusa.github.io/ToolVerse/uk/) — a separate regional area beginning with [Student Loan Repayment](https://toolverseusa.github.io/ToolVerse/uk/student-loan-repayment-calculator.html). |
+| **UK pilot tools** | [UK Tools](https://toolverseusa.github.io/ToolVerse/uk/), a separate regional area beginning with [Student Loan Repayment](https://toolverseusa.github.io/ToolVerse/uk/student-loan-repayment-calculator.html). |
 
 [See all calculators and guides →](https://toolverseusa.github.io/ToolVerse/all-categories.html)
 
@@ -73,7 +73,7 @@ ToolVerse is distributed under the license in [`LICENSE`](LICENSE). The website 
 - [Privacy](https://toolverseusa.github.io/ToolVerse/privacy.html)
 - [Contact](https://toolverseusa.github.io/ToolVerse/contact.html)
 
-> ToolVerse is for planning clarity—not certainty. Use the estimate as a starting point, then verify the decision with current official information.
+> ToolVerse is for planning clarity, not certainty. Use the estimate as a starting point, then verify the decision with current official information.
 
 <!--
 Maintenance note: keep the README aligned with the live product. Do not add unsupported
