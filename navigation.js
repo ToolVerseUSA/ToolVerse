@@ -26,6 +26,22 @@
   };
   enhanceFinancialCenterFooters();
   enhanceFinancialCenterMobile();
+
+  // Calculator number fields: keep typed values intact. Selecting a field on
+  // focus means typing replaces the old value instead of inserting digits
+  // into the middle of it, and nothing rewrites the field while typing.
+  const selectCalculatorNumbersOnFocus = () => {
+    document.querySelectorAll('input[type="number"]').forEach((input) => {
+      if (input.dataset.tvSelectOnFocus === 'true') return;
+      input.dataset.tvSelectOnFocus = 'true';
+      input.addEventListener('focus', () => {
+        try { input.select(); } catch (error) { /* selection unsupported; keep the caret */ }
+      });
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selectCalculatorNumbersOnFocus, { once: true });
+  else selectCalculatorNumbersOnFocus();
+
   const menus = Array.from(document.querySelectorAll('[data-tv-menu]'));
   const categoryToggles = Array.from(document.querySelectorAll('[data-mobile-accordion-toggle]'));
   const footerToggles = Array.from(document.querySelectorAll('[data-footer-accordion-toggle]'));
