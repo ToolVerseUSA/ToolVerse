@@ -5,7 +5,7 @@
  * Phase 3: category landing pages + the marked "Free Online Tools"
  * section on the homepage.
  * Phase 4 (system upgrade, structure modelled on the reference tools-site
- * architecture — taxonomy, card system, hub layout — in the ToolVerse theme):
+ * architecture, taxonomy, card system, hub layout, in the ToolVerse theme):
  * category display registry, compact tool cards, hub restructure (category
  * grid with counts, popular row, why tiles, FAQ, separate Financial Tools
  * zone), an A–Z all-tools page at tools/all/, related-tools card grids,
@@ -21,7 +21,7 @@
  *                              markers is regenerated; nothing else is touched)
  *
  * SAFETY: apart from that one marked homepage section, this script only
- * writes inside tools/ — it never touches other existing site files.
+ * writes inside tools/, it never touches other existing site files.
  * Run: node scripts/build-tools.mjs   (from the repo root)
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://toolverseusa.github.io/ToolVerse';
 // Identical to the GA4 snippet already present on every existing page
-// (public — copied verbatim from the site's own HTML into the template).
+// (public, copied verbatim from the site's own HTML into the template).
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
 const REQUIRED_FIELDS = {
@@ -163,7 +163,7 @@ function sourcesSectionHtml(def) {
 }
 
 function relatedSectionHtml(def, registry) {
-  // Explicit relatedTools first, then same-category tools, capped at 4 —
+  // Explicit relatedTools first, then same-category tools, capped at 4,
   // rendered as compact cards (Phase 4 card system).
   const seen = new Set([def.id]);
   const picked = [];
@@ -197,18 +197,18 @@ function shareSectionHtml() {
 // Display taxonomy for the hub / category grid / all-tools page, modelled on
 // the reference architecture's 12 categories. Slugs for categories that
 // already exist are UNCHANGED (their URLs must not move); display labels
-// live here only — tool pages keep each definition's own categoryLabel.
+// live here only, tool pages keep each definition's own categoryLabel.
 // Categories with no tools yet appear as "coming soon" chips, never as
 // empty landing pages.
 const CATEGORY_DISPLAY = [
-  { slug: 'pdf', label: 'PDF Tools', blurb: 'Merge, split, compress and convert PDF files — entirely in your browser.', icon: 'file' },
+  { slug: 'pdf', label: 'PDF Tools', blurb: 'Merge, split, compress and convert PDF files, entirely in your browser.', icon: 'file' },
   { slug: 'image', label: 'Image Tools', blurb: 'Compress, resize and convert images. Processed on your device, never uploaded.', icon: 'image' },
   { slug: 'text', label: 'Text & Writing Tools', blurb: 'Word counters, case converters and text cleaners for writers, students and marketers.', icon: 'text' },
   { slug: 'file-converters', label: 'File & Format Converters', blurb: 'Convert documents, data and media formats without installing software.', icon: 'convert' },
   { slug: 'developer', label: 'Developer Tools', blurb: 'JSON and Base64 formatters, encoders and validators for everyday coding tasks.', icon: 'code' },
-  { slug: 'seo', label: 'SEO & Website Tools', blurb: 'SERP previews and on-page checks — fix titles and descriptions before you publish.', icon: 'chart' },
+  { slug: 'seo', label: 'SEO & Website Tools', blurb: 'SERP previews and on-page checks, fix titles and descriptions before you publish.', icon: 'chart' },
   { slug: 'social-media', label: 'Social Media Tools', blurb: 'Character counters, caption and hashtag helpers for every platform.', icon: 'share' },
-  { slug: 'generators', label: 'Generators', blurb: 'Passwords, names, UUIDs, QR codes and more — generated locally, instantly.', icon: 'sparkles' },
+  { slug: 'generators', label: 'Generators', blurb: 'Passwords, names, UUIDs, QR codes and more, generated locally, instantly.', icon: 'sparkles' },
   { slug: 'ai', label: 'AI Tools', blurb: 'Smart writing helpers for summarizing, rephrasing and drafting content faster.', icon: 'bot' },
   { slug: 'video-audio', label: 'Video & Audio Tools', blurb: 'Trim, convert and compress media files right in your browser.', icon: 'video' },
   { slug: 'color-design', label: 'Color & Design Tools', blurb: 'Palettes, contrast checkers and gradient makers for designers.', icon: 'palette' },
@@ -216,7 +216,7 @@ const CATEGORY_DISPLAY = [
   { slug: 'data', label: 'Data Tools', blurb: 'Convert CSV to JSON and reshape structured data in seconds.', icon: 'data' },
   { slug: 'datetime', label: 'Date & Time Tools', blurb: 'Durations, deadlines and days between dates, calculated instantly.', icon: 'clock' },
   { slug: 'calculators', label: 'Converters & Calculators', blurb: 'Quick unit conversions and calculations with instant local results.', icon: 'calc' },
-  { slug: 'business', label: 'Business & Documents', blurb: 'Free resume, invoice, logo, contract and business tools — everything runs in your browser.', icon: 'briefcase' }
+  { slug: 'business', label: 'Business & Documents', blurb: 'Free resume, invoice, logo, contract and business tools, everything runs in your browser.', icon: 'briefcase' }
 ];
 const DISPLAY_BY_SLUG = Object.fromEntries(CATEGORY_DISPLAY.map((c) => [c.slug, c]));
 
@@ -362,12 +362,12 @@ const POPULAR_IDS = ['word-counter', 'json-formatter', 'image-compressor', 'pass
 // matter how many tools exist). Update NEWEST_IDS with each Phase B batch.
 const NEWEST_IDS = ['bnpl-payment-tracker', 'resume-builder', 'invoice-generator', 'logo-maker', 'contract-templates', 'rent-receipt-generator'];
 
-// Compact tool card (Phase 4 card system — ToolVerse theme). Whole card is
+// Compact tool card (Phase 4 card system, ToolVerse theme). Whole card is
 // the link: name + category label, optional one-line description variant,
 // optional Popular badge.
 function toolCard(t, opts = {}) {
   // Card display name: the def's short hero title (e.g. "Word Counter"),
-  // not the long SEO <title> — presentation only; page titles/H1s unchanged.
+  // not the long SEO <title>, presentation only; page titles/H1s unchanged.
   const short = t.heroTitle || t.title.replace(/\s*\|\s*ToolVerse\s*$/, '');
   const url = `/ToolVerse/tools/${t.category}/${t.slug}.html`;
   const badge = POPULAR_IDS.includes(t.id) ? '<span class="tv-badge tv-badge-popular">Popular</span>' : '';
@@ -383,18 +383,18 @@ function categoryCard(disp, count) {
 
 // ------------------------------------------------------- category pages
 // SEO copy for category landing pages. Tool lists themselves always come
-// from the tool definitions — this map only holds per-category wording.
+// from the tool definitions, this map only holds per-category wording.
 // A category without an entry still gets a page (generic copy + warning).
 const CATEGORY_META = {
   text: {
     title: 'Free Text & Writing Tools Online | ToolVerse',
-    description: 'Free text and writing tools that run in your browser: count words and characters, change text case, and more — no uploads, no sign-up.',
+    description: 'Free text and writing tools that run in your browser: count words and characters, change text case, and more, no uploads, no sign-up.',
     intro: 'Count, convert and clean up text instantly. Everything runs locally in your browser, so your writing never leaves your device.'
   },
   developer: {
     title: 'Free Developer Tools Online | ToolVerse',
-    description: 'Free developer tools that run in your browser: format and validate JSON, encode and decode Base64, and more — your code never leaves your device.',
-    intro: 'Small, fast utilities for everyday coding tasks. Paste, convert and validate locally — nothing is sent to a server.'
+    description: 'Free developer tools that run in your browser: format and validate JSON, encode and decode Base64, and more, your code never leaves your device.',
+    intro: 'Small, fast utilities for everyday coding tasks. Paste, convert and validate locally, nothing is sent to a server.'
   },
   calculators: {
     title: 'Free Online Calculators & Converters | ToolVerse',
@@ -403,8 +403,8 @@ const CATEGORY_META = {
   },
   image: {
     title: 'Free Image Tools Online | ToolVerse',
-    description: 'Free image tools that run in your browser: compress and resize images to reduce file size — your images never leave your device.',
-    intro: 'Shrink image file sizes for the web, email and uploads — processed entirely on your device, never uploaded.'
+    description: 'Free image tools that run in your browser: compress and resize images to reduce file size, your images never leave your device.',
+    intro: 'Shrink image file sizes for the web, email and uploads, processed entirely on your device, never uploaded.'
   },
   seo: {
     title: 'Free SEO Tools Online | ToolVerse',
@@ -413,12 +413,12 @@ const CATEGORY_META = {
   },
   data: {
     title: 'Free Data Tools Online | ToolVerse',
-    description: 'Free data tools that run in your browser: convert CSV to JSON and work with structured data — your files never leave your device.',
+    description: 'Free data tools that run in your browser: convert CSV to JSON and work with structured data, your files never leave your device.',
     intro: 'Convert and reshape structured data in seconds, entirely in your browser.'
   },
   privacy: {
     title: 'Free Privacy & Security Tools Online | ToolVerse',
-    description: 'Free privacy and security tools that run in your browser: generate strong random passwords locally — nothing is sent or stored.',
+    description: 'Free privacy and security tools that run in your browser: generate strong random passwords locally, nothing is sent or stored.',
     intro: 'Security tools that work locally by design. Generated values are created on your device and never transmitted or logged.'
   },
   datetime: {
@@ -428,22 +428,22 @@ const CATEGORY_META = {
   },
   generators: {
     title: 'Free Random Generators Online | ToolVerse',
-    description: 'Free generators that run in your browser with cryptographic randomness: random numbers, dice, coin flips, lottery quick picks, names, usernames, QR codes and more — nothing is uploaded or stored.',
-    intro: 'Every generator below uses your browser\u2019s cryptographic RNG for fair, unbiased results — generated locally on your device, never sent anywhere.'
+    description: 'Free generators that run in your browser with cryptographic randomness: random numbers, dice, coin flips, lottery quick picks, names, usernames, QR codes and more, nothing is uploaded or stored.',
+    intro: 'Every generator below uses your browser\u2019s cryptographic RNG for fair, unbiased results, generated locally on your device, never sent anywhere.'
   },
   business: {
     title: 'Free Business & Document Tools Online | ToolVerse',
-    description: 'Free business tools that run in your browser: build a resume, create an invoice, design a logo, generate contracts, rent receipts and business cards — no uploads, no sign-up.',
-    intro: 'Professional documents in minutes, free. Everything runs locally in your browser — your business details never leave your device.'
+    description: 'Free business tools that run in your browser: build a resume, create an invoice, design a logo, generate contracts, rent receipts and business cards, no uploads, no sign-up.',
+    intro: 'Professional documents in minutes, free. Everything runs locally in your browser, your business details never leave your device.'
   }
 };
 
 function categoryMeta(slug, label) {
   if (CATEGORY_META[slug]) return CATEGORY_META[slug];
-  warn(`category "${slug}" has no CATEGORY_META entry — using generic copy`);
+  warn(`category "${slug}" has no CATEGORY_META entry, using generic copy`);
   return {
     title: `Free ${label} Tools Online | ToolVerse`,
-    description: `Free ${label} tools that run 100% in your browser — no uploads, no accounts, no sign-up.`,
+    description: `Free ${label} tools that run 100% in your browser, no uploads, no accounts, no sign-up.`,
     intro: `Every ${label} tool below runs entirely in your browser. Nothing is uploaded, stored, or sent anywhere.`
   };
 }
@@ -495,7 +495,7 @@ function renderCategoryPage(slug, cat, allCats, template) {
     .join('\n');
 
   const content = `
-<p class="disclaimer"><strong>100% private.</strong> Every ${escHtml(label)} tool below runs entirely in your browser — nothing is uploaded, stored, or sent anywhere.</p>
+<p class="disclaimer"><strong>100% private.</strong> Every ${escHtml(label)} tool below runs entirely in your browser, nothing is uploaded, stored, or sent anywhere.</p>
 <section class="tool-card calculator-card">
 <p class="section-label">${escHtml(label)}</p>
 <h2>${escHtml(label)} tools</h2>
@@ -574,10 +574,10 @@ function renderHomepageSection(defs) {
   // the 12 tool cards, and NOT counted in the tools total). Same card size
   // and style as the tool cards, but cyan-highlighted with a Hire Me badge
   // so it stands out without breaking the grid.
-  const hireMeCard = `<a class="focus-ring rounded-2xl border border-cyan-300/40 bg-cyan-300/[.06] p-5 transition hover:border-cyan-300/70 hover:bg-cyan-300/[.12]" href="/ToolVerse/hire-me.html"><span class="mb-3 flex items-center justify-between"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/15 text-cyan-200">${iconSvg('user', 'width="24" height="24"')}</span><span class="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[.12em] text-cyan-200">Hire Me</span></span><span class="mt-2 block text-base font-bold text-white">Hire Me</span><span class="mt-2 block text-sm leading-6 text-slate-400">I build websites &mdash; WordPress, coding &amp; critical fixes. Preview first, pay when happy.</span><span class="mt-3 block text-sm font-semibold text-cyan-200">Hire Me <span aria-hidden="true">&rarr;</span></span></a>`;
-  const viewAllCard = `<a class="focus-ring mt-4 block rounded-2xl border border-dashed border-cyan-300/40 bg-cyan-300/[.04] p-5 text-center transition hover:border-cyan-300/70 hover:bg-cyan-300/[.08]" href="/ToolVerse/tools/all/"><span class="text-base font-bold text-white">View All ${defs.length} Tools <span aria-hidden="true">&rarr;</span></span><span class="mt-1 block text-sm text-slate-400">Every browser tool, A&ndash;Z &mdash; plus the full hub with live search.</span></a>`;
+  const hireMeCard = `<a class="focus-ring rounded-2xl border border-cyan-300/40 bg-cyan-300/[.06] p-5 transition hover:border-cyan-300/70 hover:bg-cyan-300/[.12]" href="/ToolVerse/hire-me.html"><span class="mb-3 flex items-center justify-between"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/15 text-cyan-200">${iconSvg('user', 'width="24" height="24"')}</span><span class="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[.12em] text-cyan-200">Hire Me</span></span><span class="mt-2 block text-base font-bold text-white">Hire Me</span><span class="mt-2 block text-sm leading-6 text-slate-400">I build websites, WordPress, coding &amp; critical fixes. Preview first, pay when happy.</span><span class="mt-3 block text-sm font-semibold text-cyan-200">Hire Me <span aria-hidden="true">&rarr;</span></span></a>`;
+  const viewAllCard = `<a class="focus-ring mt-4 block rounded-2xl border border-dashed border-cyan-300/40 bg-cyan-300/[.04] p-5 text-center transition hover:border-cyan-300/70 hover:bg-cyan-300/[.08]" href="/ToolVerse/tools/all/"><span class="text-base font-bold text-white">View All ${defs.length} Tools <span aria-hidden="true">&rarr;</span></span><span class="mt-1 block text-sm text-slate-400">Every browser tool, A&ndash;Z, plus the full hub with live search.</span></a>`;
   const toolsSection = `<section id="free-online-tools" class="mx-auto mt-6 max-w-6xl rounded-3xl border border-white/10 bg-white/[.025] p-6 sm:p-8" aria-labelledby="free-online-tools-title"><p class="text-xs font-semibold uppercase tracking-[.18em] text-violet-300">Browser tools</p><h2 id="free-online-tools-title" class="mt-3 text-2xl font-bold text-white">Free Online Tools</h2><p class="mt-2 max-w-3xl text-sm leading-6 text-slate-400">Fast, private browser-based tools for text, developer, data, image, SEO, calculations and more. No sign-up required.</p><div class="mt-5 flex flex-wrap gap-2">${catChips}</div><div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}${hireMeCard}</div>${viewAllCard}<p class="mt-6 text-sm"><a class="font-semibold text-cyan-200 underline" href="/ToolVerse/tools/">Browse all browser tools <span aria-hidden="true">&rarr;</span></a> <span class="text-slate-500">&middot;</span> <a class="font-semibold text-cyan-200 underline" href="/ToolVerse/tools/all/">All tools A&ndash;Z <span aria-hidden="true">&rarr;</span></a></p></section>`;
-  // Financial Tools is a SEPARATE section of ToolVerse USA — it is rendered
+  // Financial Tools is a SEPARATE section of ToolVerse USA, it is rendered
   // as its own panel inside the generated block and never merged with the
   // browser-tools grid above.
   const finLinks = [
@@ -586,7 +586,7 @@ function renderHomepageSection(defs) {
     ['Mortgage Payment', 'Estimate principal, interest, taxes and insurance.', '/ToolVerse/mortgage-payment-calculator.html'],
     ['Rent vs Buy', 'Compare entered renting and buying assumptions.', '/ToolVerse/rent-vs-buy-calculator.html']
   ].map(([name, sub, url]) => `<a class="focus-ring rounded-2xl border border-emerald-300/20 bg-slate-950/25 p-5 transition hover:border-emerald-300/50 hover:bg-emerald-300/[.05]" href="${url}"><span class="block text-base font-bold text-white">${name}</span><span class="mt-2 block text-sm leading-6 text-slate-400">${sub}</span><span class="mt-3 block text-sm font-semibold text-emerald-200">Open Calculator <span aria-hidden="true">&rarr;</span></span></a>`).join('');
-  const finSection = `<section id="financial-tools" class="mx-auto mt-6 max-w-6xl rounded-3xl border border-emerald-300/20 bg-white/[.025] p-6 sm:p-8" aria-labelledby="financial-tools-title"><p class="text-xs font-semibold uppercase tracking-[.18em] text-emerald-300">Financial Tools</p><h2 id="financial-tools-title" class="mt-3 text-2xl font-bold text-white">Financial Tools &amp; Calculators</h2><p class="mt-2 max-w-3xl text-sm leading-6 text-slate-400">ToolVerse USA&rsquo;s money calculators live in their own section — separate from the browser tools above. Rent affordability, salary, mortgage and everyday U.S. money decisions, always free planning estimates.</p><div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${finLinks}</div><p class="mt-6 text-sm"><a class="font-semibold text-emerald-200 underline" href="/ToolVerse/all-categories.html">Explore all financial calculators <span aria-hidden="true">&rarr;</span></a></p></section>`;
+  const finSection = `<section id="financial-tools" class="mx-auto mt-6 max-w-6xl rounded-3xl border border-emerald-300/20 bg-white/[.025] p-6 sm:p-8" aria-labelledby="financial-tools-title"><p class="text-xs font-semibold uppercase tracking-[.18em] text-emerald-300">Financial Tools</p><h2 id="financial-tools-title" class="mt-3 text-2xl font-bold text-white">Financial Tools &amp; Calculators</h2><p class="mt-2 max-w-3xl text-sm leading-6 text-slate-400">ToolVerse USA&rsquo;s money calculators live in their own section, separate from the browser tools above. Rent affordability, salary, mortgage and everyday U.S. money decisions, always free planning estimates.</p><div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${finLinks}</div><p class="mt-6 text-sm"><a class="font-semibold text-emerald-200 underline" href="/ToolVerse/all-categories.html">Explore all financial calculators <span aria-hidden="true">&rarr;</span></a></p></section>`;
   return toolsSection + '\n' + finSection;
 }
 
@@ -594,7 +594,7 @@ function updateHomepageSection(defs, written) {
   const path = join(ROOT, 'index.html');
   let html = readFileSync(path, 'utf8');
   const block =
-    `<!-- TV-TOOLS-SECTION:START — generated by scripts/build-tools.mjs from tools-data/; do not hand-edit -->\n` +
+    `<!-- TV-TOOLS-SECTION:START, generated by scripts/build-tools.mjs from tools-data/; do not hand-edit -->\n` +
     `      ${renderHomepageSection(defs)}\n` +
     `      <!-- TV-TOOLS-SECTION:END -->`;
   if (html.includes('TV-TOOLS-SECTION:START')) {
@@ -602,7 +602,7 @@ function updateHomepageSection(defs, written) {
   } else if (html.includes(HOME_ANCHOR)) {
     html = html.replace(HOME_ANCHOR, () => `${block}\n      ${HOME_ANCHOR}`);
   } else {
-    fail('index.html: TV-TOOLS-SECTION markers and decision-paths anchor both missing — homepage section NOT inserted');
+    fail('index.html: TV-TOOLS-SECTION markers and decision-paths anchor both missing, homepage section NOT inserted');
     return;
   }
   writeFileSync(path, html);
@@ -657,7 +657,7 @@ function renderToolPage(def, template, registry) {
 
 // ---------------------------------------------------------------------- main
 function main() {
-  console.log('ToolVerse tools build — reading definitions…');
+  console.log('ToolVerse tools build, reading definitions…');
   const template = readFileSync(join(ROOT, 'templates', 'tool-shell.html'), 'utf8');
   const files = collectJson(join(ROOT, 'tools-data')).sort();
   if (files.length === 0) fail('no tool definitions found in tools-data/');
@@ -676,7 +676,7 @@ function main() {
     defs.push(def);
   }
 
-  // duplicate detection — build FAILS on duplicates
+  // duplicate detection, build FAILS on duplicates
   for (const key of ['id', 'slug']) {
     const seen = new Map();
     for (const d of defs) {
@@ -768,9 +768,9 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`\nBUILD OK — ${defs.length} tool(s), ${written.length} file(s) written:`);
+  console.log(`\nBUILD OK, ${defs.length} tool(s), ${written.length} file(s) written:`);
   for (const w of written) console.log('  + ' + w);
-  if (warnings.length > 0) console.log(`\n${warnings.length} warning(s) — see above.`);
+  if (warnings.length > 0) console.log(`\n${warnings.length} warning(s), see above.`);
 }
 
 // ------------------------------------------------------------- all-tools page
@@ -781,7 +781,7 @@ function jsonLdAllTools(defs) {
       '@type': 'WebPage',
       name: 'All Browser Tools A–Z | ToolVerse',
       url,
-      description: 'Every ToolVerse browser tool in one A–Z list, grouped by category. All tools run 100% in your browser — free, no sign-up.',
+      description: 'Every ToolVerse browser tool in one A–Z list, grouped by category. All tools run 100% in your browser, free, no sign-up.',
       isPartOf: { '@type': 'WebSite', name: 'ToolVerse', url: SITE_URL + '/' }
     },
     {
@@ -827,7 +827,7 @@ function renderAllToolsPage(defs, template) {
     .join('');
 
   const content = `
-<p class="disclaimer"><strong>100% private.</strong> Every tool below runs entirely in your browser — nothing is uploaded, stored, or sent anywhere.</p>
+<p class="disclaimer"><strong>100% private.</strong> Every tool below runs entirely in your browser, nothing is uploaded, stored, or sent anywhere.</p>
 <section class="tool-card calculator-card">
 <p class="section-label">ToolVerse Tools</p>
 <h2>All tools, grouped by category</h2>
@@ -888,7 +888,7 @@ ${groups}
 
   const url = `${SITE_URL}/tools/all/`;
   const title = 'All Browser Tools A–Z | ToolVerse';
-  const desc = 'Every ToolVerse browser tool in one list, grouped by category: text, developer, image, SEO, data, privacy, date and converter tools — free, private, no sign-up.';
+  const desc = 'Every ToolVerse browser tool in one list, grouped by category: text, developer, image, SEO, data, privacy, date and converter tools, free, private, no sign-up.';
   const pageDef = { id: '__all__', title, metaDescription: desc, categoryLabel: 'Tools', category: 'all' };
   const replacements = {
     '{{PAGE_TITLE}}': `<title>${escHtml(title)}</title>`,
@@ -959,7 +959,7 @@ function renderHub(defs, template) {
     .join('\n');
 
   const content = `
-<p class="disclaimer"><strong>100% private.</strong> Every tool below runs entirely in your browser — nothing is uploaded, stored, or sent anywhere.</p>
+<p class="disclaimer"><strong>100% private.</strong> Every tool below runs entirely in your browser, nothing is uploaded, stored, or sent anywhere.</p>
 <section class="tool-card calculator-card">
 <p class="section-label">ToolVerse Tools</p>
 <h2>Find a tool</h2>
@@ -972,7 +972,7 @@ function renderHub(defs, template) {
 <section>
 <p class="section-label">Categories</p>
 <h2>Browse by category</h2>
-<p class="section-intro">${liveDisplays.length} categories, ${defs.length} tools — all free.</p>
+<p class="section-intro">${liveDisplays.length} categories, ${defs.length} tools, all free.</p>
 <div class="tv-cat-grid">
 ${catCards}
 ${soonCard}
@@ -991,8 +991,8 @@ ${sections}
 <p class="section-label">Why ToolVerse tools</p>
 <h2>Built to respect your data</h2>
 <div class="tv-why-grid">
-<div class="tv-why-tile"><h3>Privacy-first</h3><p>Every tool processes everything in your browser, so your text and files never leave your device — and are never stored.</p></div>
-<div class="tv-why-tile"><h3>No sign-up, ever</h3><p>No accounts, no emails, no trials. Open a tool and use it — that is the whole process.</p></div>
+<div class="tv-why-tile"><h3>Privacy-first</h3><p>Every tool processes everything in your browser, so your text and files never leave your device, and are never stored.</p></div>
+<div class="tv-why-tile"><h3>No sign-up, ever</h3><p>No accounts, no emails, no trials. Open a tool and use it, that is the whole process.</p></div>
 <div class="tv-why-tile"><h3>Fast by design</h3><p>Lightweight static pages with no uploads and no waiting on a server. Results appear as you type.</p></div>
 <div class="tv-why-tile"><h3>Works on any device</h3><p>Every tool works on phones, tablets and desktops. No app to install.</p></div>
 </div>
@@ -1000,20 +1000,20 @@ ${sections}
 <section class="tv-fin-panel">
 <p class="section-label">Financial Tools</p>
 <h2>Financial Tools &amp; Calculators</h2>
-<p class="section-intro">ToolVerse USA&rsquo;s money calculators live in their own separate section — they are not part of the browser-tools library above.</p>
+<p class="section-intro">ToolVerse USA&rsquo;s money calculators live in their own separate section, they are not part of the browser-tools library above.</p>
 <ul class="link-list">
-<li><a href="/ToolVerse/index.html#calculator">Affordability Calculator</a> — start with income, rent, debt, and expenses</li>
-<li><a href="/ToolVerse/salary-needed-for-rent-calculator.html">Salary Needed for Rent</a> — work backward from a rent target</li>
-<li><a href="/ToolVerse/mortgage-payment-calculator.html">Mortgage Payment</a> — principal, interest, taxes and insurance</li>
-<li><a href="/ToolVerse/rent-vs-buy-calculator.html">Rent vs Buy</a> — compare renting and buying assumptions</li>
+<li><a href="/ToolVerse/index.html#calculator">Affordability Calculator</a>, start with income, rent, debt, and expenses</li>
+<li><a href="/ToolVerse/salary-needed-for-rent-calculator.html">Salary Needed for Rent</a>, work backward from a rent target</li>
+<li><a href="/ToolVerse/mortgage-payment-calculator.html">Mortgage Payment</a>, principal, interest, taxes and insurance</li>
+<li><a href="/ToolVerse/rent-vs-buy-calculator.html">Rent vs Buy</a>, compare renting and buying assumptions</li>
 <li><a href="/ToolVerse/all-categories.html">All financial calculators &amp; categories</a></li>
 </ul>
 </section>
 <section class="faq-section"><h2>Questions people ask</h2>
-<details><summary>Are the tools really free?</summary><p>Yes — every browser tool is free to use, with no trials, watermarks, or feature locks.</p></details>
+<details><summary>Are the tools really free?</summary><p>Yes, every browser tool is free to use, with no trials, watermarks, or feature locks.</p></details>
 <details><summary>Do I need to create an account?</summary><p>No. There are no accounts on ToolVerse. Open a tool and use it straight away.</p></details>
 <details><summary>Are my files or text uploaded to your servers?</summary><p>No. The tools run entirely in your browser using JavaScript, so what you enter never leaves your device.</p></details>
-<details><summary>Do the tools work on my phone?</summary><p>Yes — every tool is responsive and works on phones, tablets, and desktops.</p></details>
+<details><summary>Do the tools work on my phone?</summary><p>Yes, every tool is responsive and works on phones, tablets, and desktops.</p></details>
 </section>
 <section>
 <h2>Browse everything at once</h2>
@@ -1021,8 +1021,8 @@ ${sections}
 </section>`;
 
   const url = `${SITE_URL}/tools/`;
-  const title = 'Browser Tools — Free Online Utilities | ToolVerse';
-  const desc = 'Browse ToolVerse browser tools: free utilities that run 100% in your browser. Text, developer, calculator tools and more — no uploads, no accounts.';
+  const title = 'Browser Tools, Free Online Utilities | ToolVerse';
+  const desc = 'Browse ToolVerse browser tools: free utilities that run 100% in your browser. Text, developer, calculator tools and more, no uploads, no accounts.';
   const hubDef = {
     id: '__hub__', title, metaDescription: desc, categoryLabel: 'Tools', category: ''
   };
@@ -1049,7 +1049,7 @@ ${sections}
     '{{TOOL_SCRIPT}}': ''
   };
   let out = template;
-  // hub has no category breadcrumb — drop the breadcrumb nav
+  // hub has no category breadcrumb, drop the breadcrumb nav
   out = out.replace(/<nav class="tool-breadcrumb"[\s\S]*?<\/nav>/, '');
   for (const [token, value] of Object.entries(replacements)) {
     out = out.split(token).join(value);
