@@ -696,6 +696,20 @@ function main() {
   }
 
   const written = [];
+  // Snapshot existing generated pages before writing, so the sitemap can
+  // keep a truthful per-page lastmod: unchanged pages keep their previous
+  // date, only new or actually changed pages get the build date.
+  const prevContent = new Map();
+  const snapshotPaths = [
+    'tools/index.html',
+    'tools/all/index.html',
+    ...[...new Set(defs.map((d) => d.category))].map((c) => `tools/${c}/index.html`),
+    ...defs.map((d) => `tools/${d.category}/${d.slug}.html`)
+  ];
+  for (const rel of snapshotPaths) {
+    const abs = join(ROOT, rel);
+    prevContent.set(rel, existsSync(abs) ? readFileSync(abs, 'utf8') : null);
+  }
   // tool pages
   for (const d of defs) {
     const html = renderToolPage(d, template, registry);
@@ -753,9 +767,25 @@ function main() {
     ...[...byCat.keys()].map((slug) => `${SITE_URL}/tools/${slug}/`),
     ...defs.map((d) => `${SITE_URL}/tools/${d.category}/${d.slug}.html`)
   ];
+  const prevDates = new Map();
+  const prevSitemapPath = join(ROOT, 'tools', 'sitemap-tools.xml');
+  if (existsSync(prevSitemapPath)) {
+    const prevXml = readFileSync(prevSitemapPath, 'utf8');
+    for (const m of prevXml.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)) {
+      prevDates.set(m[1], m[2]);
+    }
+  }
+  const lastmodFor = (u) => {
+    let rel = u.slice(SITE_URL.length + 1);
+    if (rel.endsWith('/')) rel += 'index.html';
+    const abs = join(ROOT, rel);
+    const now = existsSync(abs) ? readFileSync(abs, 'utf8') : null;
+    const unchanged = prevContent.has(rel) && prevContent.get(rel) !== null && prevContent.get(rel) === now;
+    return unchanged && prevDates.has(u) ? prevDates.get(u) : BUILD_DATE;
+  };
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join('\n') +
+    urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmodFor(u)}</lastmod></url>`).join('\n') +
     `\n</urlset>\n`;
   writeFileSync(join(ROOT, 'tools', 'sitemap-tools.xml'), sitemap);
   written.push('tools/sitemap-tools.xml');
