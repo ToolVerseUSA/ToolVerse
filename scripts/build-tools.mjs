@@ -79,6 +79,18 @@ function validateTool(def, file) {
   for (const field of PRESENTATION_FIELDS) {
     if (!(field in def) || !String(def[field]).trim()) fail(`${file}: missing presentation field "${field}"`);
   }
+  if ('heroNote' in def) {
+    if (!Array.isArray(def.heroNote) || def.heroNote.length === 0) {
+      fail(`${file}: field "heroNote" must be a non-empty array when present`);
+    } else {
+      for (const item of def.heroNote) {
+        if (!item || typeof item.label !== 'string' || !item.label.trim() ||
+            typeof item.text !== 'string' || !item.text.trim()) {
+          fail(`${file}: heroNote entries need non-empty "label" and "text" strings`);
+        }
+      }
+    }
+  }
   if (def.slug && !SLUG_RE.test(def.slug)) fail(`${file}: slug "${def.slug}" is not URL-safe`);
   if (def.keywords && def.keywords.length === 0) fail(`${file}: keywords must be non-empty`);
   if (def.title && def.title.length > 70) warn(`${file}: title is ${def.title.length} chars (>70)`);
@@ -155,6 +167,14 @@ function faqSectionHtml(def) {
     .map((f) => `<details><summary>${escHtml(f.q)}</summary><p>${escHtml(f.a)}</p></details>`)
     .join('\n');
   return `<section class="faq-section"><h2>Questions people ask</h2>\n${items}\n</section>`;
+}
+
+function heroNoteHtml(def) {
+  if (!Array.isArray(def.heroNote) || def.heroNote.length === 0) return '';
+  const lines = def.heroNote
+    .map((item) => `<strong>${escHtml(item.label)}</strong> ${escHtml(item.text)}`)
+    .join('<br>');
+  return `<div class="disclaimer">${lines}</div>`;
 }
 
 function sourcesSectionHtml(def) {
@@ -522,6 +542,7 @@ ${otherCats}
     '{{HERO_BADGE}}': 'Free browser tools',
     '{{HERO_H1}}': `${escHtml(label)} Tools`,
     '{{HERO_SUB}}': escHtml(meta.intro),
+    '{{HERO_NOTE}}': '',
     '{{TOOL_CONTENT}}': content,
     '{{ASIDE_BADGE}}': 'Private by design',
     '{{ASIDE_TITLE}}': 'Your data stays on your device',
@@ -632,6 +653,7 @@ function renderToolPage(def, template, registry) {
     '{{HERO_BADGE}}': escHtml(def.heroBadge),
     '{{HERO_H1}}': escHtml(def.heroTitle),
     '{{HERO_SUB}}': escHtml(def.heroSubtitle),
+    '{{HERO_NOTE}}': heroNoteHtml(def),
     '{{CATEGORY_SLUG}}': escAttr(def.category),
     '{{CATEGORY_LABEL}}': escHtml(def.categoryLabel),
     '{{TOOL_SHORT_TITLE}}': escHtml(shortTitle),
@@ -931,6 +953,7 @@ ${groups}
     '{{HERO_BADGE}}': 'ToolVerse Tools',
     '{{HERO_H1}}': 'All Tools A–Z',
     '{{HERO_SUB}}': 'The complete ToolVerse browser-tools library in one place, grouped by category.',
+    '{{HERO_NOTE}}': '',
     '{{TOOL_CONTENT}}': content,
     '{{ASIDE_BADGE}}': 'Private by design',
     '{{ASIDE_TITLE}}': 'Your data stays on your device',
@@ -1067,6 +1090,7 @@ ${sections}
     '{{HERO_BADGE}}': 'ToolVerse',
     '{{HERO_H1}}': 'Browser Tools',
     '{{HERO_SUB}}': 'Free utilities that run entirely in your browser. No uploads, no accounts, no tracking of your input.',
+    '{{HERO_NOTE}}': '',
     '{{TOOL_CONTENT}}': content,
     '{{ASIDE_BADGE}}': 'Growing library',
     '{{ASIDE_TITLE}}': 'More tools on the way',
