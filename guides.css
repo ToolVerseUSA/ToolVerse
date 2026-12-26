@@ -12,3 +12,10 @@
 
 /* Narrow screens: let wide tables scroll inside the card instead of overflowing it. min-width:0 defeats the base table min-width, which otherwise forces page-level overflow. */
 .prose table:not(.compare):not(.hub-table){display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto}
+/* Mortgage result: monthly total first, PMI note, and 16px tool inputs to prevent iPhone focus zoom. */
+.tool-grid input,.tool-grid select{font-size:16px}
+.result-total-first{margin:16px 0 4px;padding:18px;border:1px solid rgba(134,239,172,.35);border-radius:14px;background:rgba(22,101,52,.22)}
+.result-total-first .label{color:#b7f7ca;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.result-total-first .amount{color:#fff;font-size:42px;line-height:1.1;font-weight:900;letter-spacing:-.03em}
+.result-total-first .per{color:#d9f9ff;font-size:15px}
+.pmi-note{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(253,230,138,.35);border-left:3px solid var(--warning);border-radius:10px;background:rgba(84,65,15,.28);color:#fff2ba;font-size:14px;line-height:1.55}
