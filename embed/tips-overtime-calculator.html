@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Tax on Tips and Overtime Calculator Widget | ToolVerse</title><meta name="robots" content="noindex,follow">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#07111f;color:#e2e8f0;margin:0;padding:16px}h1{font-size:20px;color:#fff}label{display:block;margin:10px 0;font-size:14px}input,select{width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid #164e63;background:#0b1e33;color:#fff;box-sizing:border-box}button{background:#22d3ee;border:0;padding:11px 18px;border-radius:8px;font-weight:700;cursor:pointer}.total{font-size:36px;font-weight:800;color:#67e8f9;margin:14px 0 4px}.credit{font-size:13px;margin-top:16px}.credit a{color:#67e8f9}</style></head><body>
+<h1>No Tax on Tips and Overtime Calculator</h1>
+<label>Qualified tips ($)<input id="tips" type="number" value="12000"></label>
+<label>Qualified overtime premium ($)<input id="ot" type="number" value="4000"></label>
+<label>Modified adjusted gross income ($)<input id="magi" type="number" value="65000"></label>
+<button id="go" type="button">Calculate</button>
+<div class="total" id="total">-</div><p id="lede"></p>
+<p>Single filer estimate. Tips deduction cap $25,000, overtime cap $12,500, phase-out above $150,000 MAGI. IRS Schedule 1-A. Estimate only.</p>
+<p class="credit">Powered by <a href="https://toolverseusa.github.io/ToolVerse/tools/calculators/no-tax-on-tips-and-overtime-calculator.html" rel="nofollow" target="_blank">ToolVerse free calculators</a>. Formula shown on the full calculator page.</p>
+<script>function fmt(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}
+function calc(){var red=Math.floor(Math.max(0,(+magi.value)-150000)/1000)*100;
+var t=Math.max(0,Math.min(+tips.value,25000)-red),o=Math.max(0,Math.min(+ot.value,12500)-red);
+document.getElementById('total').textContent=fmt(t+o)+' deduction';
+document.getElementById('lede').textContent='Tips deduction '+fmt(t)+', overtime deduction '+fmt(o)+'.';}
+document.getElementById('go').addEventListener('click',calc);
+['tips','ot','magi'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});calc();</script>
+</body></html>

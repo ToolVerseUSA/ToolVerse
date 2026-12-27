@@ -1,0 +1,27 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>Illinois Paycheck Calculator</h2>
+<p class="section-intro">Estimate take-home pay per paycheck after federal income tax, Social Security, Medicare and Illinois state income tax. Formula shown. No sign-up.</p>
+<form id="illinois-paycheck-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Annual salary ($)<input class="tv-field" id="illinois-paycheck-calculator-salary" name="salary" type="number" inputmode="decimal" step="any" value="75000" aria-label="Annual salary"></label>
+<label>Pay frequency<select class="tv-field" id="illinois-paycheck-calculator-freq" name="freq" aria-label="Pay frequency"><option value="52">Weekly, 52 paychecks</option><option value="26" selected>Every 2 weeks, 26 paychecks</option><option value="24">Twice a month, 24 paychecks</option><option value="12">Monthly, 12 paychecks</option></select></label>
+<label>Filing status<select class="tv-field" id="illinois-paycheck-calculator-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+<label>State<select class="tv-field" id="illinois-paycheck-calculator-state" name="state" aria-label="State"><option value="CA">California</option><option value="TX">Texas</option><option value="NY">New York</option><option value="FL">Florida</option><option value="PA">Pennsylvania</option><option value="OH">Ohio</option><option value="IL" selected>Illinois</option><option value="GA">Georgia</option><option value="NC">North Carolina</option><option value="MI">Michigan</option></select></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="illinois-paycheck-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="illinois-paycheck-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Take-home pay per paycheck</div><div class="amount" id="illinois-paycheck-calculator-total">-</div><div class="per">after federal, payroll and state tax estimate</div></div>
+<p class="result-lede" id="illinois-paycheck-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown per year</h3><dl>
+<div><dt>Gross salary</dt><dd id="illinois-paycheck-calculator-out-gross">-</dd></div><div><dt>Federal income tax estimate</dt><dd id="illinois-paycheck-calculator-out-federal">-</dd></div><div><dt>Social Security and Medicare</dt><dd id="illinois-paycheck-calculator-out-fica">-</dd></div><div><dt>State income tax estimate</dt><dd id="illinois-paycheck-calculator-out-state">-</dd></div><div><dt>Take-home pay per year</dt><dd id="illinois-paycheck-calculator-out-takeYear">-</dd></div><div><dt>Take-home pay per month</dt><dd id="illinois-paycheck-calculator-out-takeMonth">-</dd></div><div><dt>Effective tax rate</dt><dd id="illinois-paycheck-calculator-out-effective">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> Take-home pay equals gross salary minus federal income tax, minus Social Security tax at 6.2% up to the wage cap used here, minus Medicare tax at 1.45% plus 0.9% above $200,000, minus state income tax. Federal tax uses the 2026 standard deduction and brackets. Illinois state tax in this estimate: flat 4.95%.</p>
+<p><strong>What is not included:</strong> Local city tax, pre-tax 401(k) and health premiums, credits, and W-4 withholding choices. Your real paycheck can differ. This is an estimate, not tax advice.</p>
+
+</div>
+</section>

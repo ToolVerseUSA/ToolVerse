@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Payment Calculator Widget | ToolVerse</title><meta name="robots" content="noindex,follow">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#07111f;color:#e2e8f0;margin:0;padding:16px}h1{font-size:20px;color:#fff}label{display:block;margin:10px 0;font-size:14px}input,select{width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid #164e63;background:#0b1e33;color:#fff;box-sizing:border-box}button{background:#22d3ee;border:0;padding:11px 18px;border-radius:8px;font-weight:700;cursor:pointer}.total{font-size:36px;font-weight:800;color:#67e8f9;margin:14px 0 4px}.credit{font-size:13px;margin-top:16px}.credit a{color:#67e8f9}</style></head><body>
+<h1>Mortgage Payment Calculator</h1>
+<label>Home price ($)<input id="price" type="number" value="350000"></label>
+<label>Down payment ($)<input id="down" type="number" value="35000"></label>
+<label>Interest rate (%)<input id="rate" type="number" step="any" value="6.5"></label>
+<label>Term (years)<input id="years" type="number" value="30"></label>
+<label>Property tax per year ($)<input id="tax" type="number" value="4800"></label>
+<label>Home insurance per year ($)<input id="ins" type="number" value="1800"></label>
+<button id="go" type="button">Calculate</button>
+<div class="total" id="total">-</div><p id="lede"></p>
+<p>Formula: monthly principal and interest uses the standard loan payment formula, plus tax and insurance divided by 12. Estimate only.</p>
+<p class="credit">Powered by <a href="https://toolverseusa.github.io/ToolVerse/mortgage-payment-calculator.html" rel="nofollow" target="_blank">ToolVerse free calculators</a>. Formula shown on the full calculator page.</p>
+<script>function fmt(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}
+function calc(){var loan=(+price.value)-(+down.value),r=(+rate.value)/100/12,n=(+years.value)*12;
+var pi=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;var total=pi+(+tax.value)/12+(+ins.value)/12;
+document.getElementById('total').textContent=fmt(total)+' / month';
+document.getElementById('lede').textContent='Principal and interest '+fmt(pi)+', tax '+fmt(tax.value/12)+', insurance '+fmt(ins.value/12)+'.';}
+document.getElementById('go').addEventListener('click',calc);
+['price','down','rate','years','tax','ins'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});calc();</script>
+</body></html>

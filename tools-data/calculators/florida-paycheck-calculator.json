@@ -1,0 +1,87 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/florida-paycheck-calculator.html",
+  "faq": [
+    {
+      "q": "How much is take-home pay on $75,000 in Florida?",
+      "a": "Use the calculator above with your filing status and pay frequency. It subtracts federal tax, Social Security, Medicare and state tax estimate from gross salary."
+    },
+    {
+      "q": "Does this include local city tax?",
+      "a": "No. City and local income taxes, pre-tax benefits and credits are not included, so treat the result as an estimate."
+    },
+    {
+      "q": "Why can my real paycheck differ?",
+      "a": "W-4 withholding, 401(k) contributions, health premiums and local tax change each paycheck."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "IRS Revenue Procedure 2025-32 for 2026 federal brackets, Tax Foundation 2026 state income tax rates, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate Florida take-home pay per paycheck after federal income tax, Social Security, Medicare and Florida state tax. Formula shown. No sign-up.",
+  "heroTitle": "Florida Paycheck Calculator",
+  "id": "florida-paycheck-calculator",
+  "inputs": [
+    {
+      "label": "Annual salary ($)",
+      "name": "salary",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Pay frequency",
+      "name": "freq",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Filing status",
+      "name": "status",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "State",
+      "name": "state",
+      "required": true,
+      "type": "select"
+    }
+  ],
+  "keywords": [
+    "florida paycheck calculator",
+    "paycheck calculator",
+    "take home pay calculator"
+  ],
+  "logicRef": "tools-src/calculators/florida-paycheck-calculator.js",
+  "metaDescription": "Free florida paycheck calculator. Estimate take-home pay after federal tax, Social Security, Medicare and state tax, with formula shown and no sign-up.",
+  "relatedTools": [
+    "hourly-to-salary-after-tax-calculator",
+    "federal-income-tax-estimator",
+    "tax-brackets-2027-take-home-calculator"
+  ],
+  "slug": "florida-paycheck-calculator",
+  "sources": "IRS Revenue Procedure 2025-32 for 2026 federal brackets and standard deduction. Tax Foundation, State Individual Income Tax Rates and Brackets 2026, for state rates. Social Security and Medicare employee rates from IRS payroll tax guidance. Checked December 2026.",
+  "title": "Florida Paycheck Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing."
+  ]
+}

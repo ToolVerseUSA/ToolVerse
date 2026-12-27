@@ -1,0 +1,68 @@
+{
+  "asideBadge": "Free for your website",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Pick a calculator, copy the code, paste it on your page.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Embeds run in the visitor browser. No account, no tracking of calculator values.",
+  "asideTitle": "Free embed widgets",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/embed-calculators.html",
+  "faq": [
+    {
+      "q": "Is the embed really free?",
+      "a": "Yes. Copy the iframe code and paste it on your page. The small Powered by ToolVerse credit link helps other people find the free calculators."
+    },
+    {
+      "q": "Can I remove the credit link?",
+      "a": "The credit is part of the free embed code. Please keep it visible so visitors know the source."
+    },
+    {
+      "q": "Do embeds collect visitor data?",
+      "a": "Calculator values stay in the visitor browser and are not uploaded."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "ToolVerse calculators, formulas shown on each full calculator page"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Add a free mortgage, paycheck or tips and overtime calculator to your website with one copy and paste embed code. No sign-up.",
+  "heroTitle": "Embed Free Calculators on Your Website",
+  "id": "embed-calculators",
+  "inputs": [
+    {
+      "label": "Calculator",
+      "name": "widget",
+      "required": true,
+      "type": "select"
+    }
+  ],
+  "keywords": [
+    "embed calculator widget",
+    "free mortgage calculator widget",
+    "paycheck calculator widget"
+  ],
+  "logicRef": "tools-src/calculators/embed-calculators.js",
+  "metaDescription": "Embed free ToolVerse calculators on your website. Mortgage, paycheck and tips and overtime widgets with copy and paste iframe code, no sign-up.",
+  "relatedTools": [
+    "paycheck-calculator-by-state",
+    "no-tax-on-tips-and-overtime-calculator",
+    "hourly-to-salary-after-tax-calculator"
+  ],
+  "slug": "embed-calculators",
+  "sources": "ToolVerse calculator pages. Each widget links to the full calculator with formula, sources and worked example.",
+  "title": "Embed Free Calculators on Your Website | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "Embeds are estimates for education, not tax, legal or lending advice.",
+    "Keep the Powered by ToolVerse credit visible."
+  ]
+}
