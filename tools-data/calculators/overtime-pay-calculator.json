@@ -27,7 +27,6 @@
       "q": "Do any states have daily overtime rules?"
     }
   ],
-  "sources": "Fair Labor Standards Act, 29 U.S.C. section 207, enforced by the U.S. Department of Labor Wage and Hour Division (DOL Fact Sheet 23), checked November 2026. California Labor Code section 510, checked November 2026. Exempt salary threshold of $684 per week, U.S. Department of Labor, checked November 2026.",
   "heroBadge": "Free browser tool",
   "heroSubtitle": "Work out your weekly, monthly, and annual pay with overtime at 1.5 times your hourly rate, under the federal rule.",
   "heroTitle": "Overtime Pay Calculator",
@@ -62,11 +61,13 @@
   "logicRef": "tools-src/calculators/overtime-pay-calculator.js",
   "metaDescription": "Free overtime pay calculator. Work out regular pay, overtime pay at 1.5 times your rate, and weekly, monthly, and annual pay under the federal FLSA rule.",
   "relatedTools": [
+    "no-tax-on-tips-and-overtime-calculator",
     "salary-to-hourly-calculator",
     "freelance-hourly-rate-calculator",
     "side-hustle-tax-calculator"
   ],
   "slug": "overtime-pay-calculator",
+  "sources": "Fair Labor Standards Act, 29 U.S.C. section 207, enforced by the U.S. Department of Labor Wage and Hour Division (DOL Fact Sheet 23), checked November 2026. California Labor Code section 510, checked November 2026. Exempt salary threshold of $684 per week, U.S. Department of Labor, checked November 2026.",
   "title": "Overtime Pay Calculator | ToolVerse",
   "version": "1.0.0",
   "whenNotToUse": [

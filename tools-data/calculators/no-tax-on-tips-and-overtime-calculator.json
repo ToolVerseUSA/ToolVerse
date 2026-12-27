@@ -1,0 +1,100 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "See how this deduction fits with your overall federal tax using the federal income tax estimator next.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/no-tax-on-tips-and-overtime-calculator.html",
+  "faq": [
+    {
+      "a": "For tax years 2025 to 2028, eligible workers can deduct up to $25,000 of qualified tips and up to $12,500 of qualified overtime premium, or $25,000 if married filing jointly, on IRS Schedule 1-A. It is a deduction from taxable income, not tax-free pay, and Social Security and Medicare tax still apply.",
+      "q": "What is the no tax on tips and overtime deduction?"
+    },
+    {
+      "a": "Only the extra half of time-and-a-half pay counts. If you earn $20 per hour and work an overtime hour at $30, the qualified overtime premium for that hour is $10, not the full $30.",
+      "q": "What counts as qualified overtime premium?"
+    },
+    {
+      "a": "Each deduction is reduced by $100 for each full $1,000 of modified adjusted gross income above $150,000, or $300,000 if married filing jointly. Neither deduction can go below $0.",
+      "q": "How does the income phase-out work?"
+    },
+    {
+      "a": "No. Married filing separately cannot claim either deduction. You also need a Social Security number, and tips must be in an IRS listed tipped occupation and reported on your W-2 or Form 4137.",
+      "q": "Can I claim it if I file married filing separately?"
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Tax years:",
+      "text": "2025 to 2028"
+    },
+    {
+      "label": "Source:",
+      "text": "IRS Schedule 1-A (Form 1040), Parts II and III"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate your federal deduction for qualified tips and qualified overtime premium for tax years 2025 to 2028. Every formula shown, so you can check the math. No sign-up, no paywall.",
+  "heroTitle": "No Tax on Tips and Overtime Calculator",
+  "id": "no-tax-on-tips-and-overtime-calculator",
+  "inputs": [
+    {
+      "label": "Filing status",
+      "name": "filingStatus",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Modified adjusted gross income (MAGI) ($)",
+      "name": "magi",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Qualified tips for the year ($)",
+      "name": "tips",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Qualified overtime premium ($)",
+      "name": "overtimePremium",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "no tax on tips calculator",
+    "no tax on overtime calculator",
+    "Schedule 1-A calculator",
+    "tips deduction calculator",
+    "overtime deduction calculator",
+    "qualified overtime premium"
+  ],
+  "logicRef": "tools-src/calculators/no-tax-on-tips-and-overtime-calculator.js",
+  "metaDescription": "Free no tax on tips and overtime calculator. Estimate your Schedule 1-A deduction for qualified tips and overtime premium, with caps and phase-out shown.",
+  "relatedTools": [
+    "federal-income-tax-estimator",
+    "overtime-pay-calculator",
+    "salary-to-hourly-calculator",
+    "marginal-vs-effective-tax-rate-calculator"
+  ],
+  "slug": "no-tax-on-tips-and-overtime-calculator",
+  "sources": "IRS Schedule 1-A (Form 1040), Parts II and III, for tax years 2025 to 2028, checked December 2026. Tips cap $25,000. Overtime premium cap $12,500, or $25,000 married filing jointly. Phase-out $100 per full $1,000 of MAGI above $150,000, or $300,000 joint.",
+  "title": "No Tax on Tips and Overtime Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It does not check whether your occupation is on the IRS list of tipped occupations, or whether your tips were reported correctly.",
+    "It uses only the overtime premium you enter. It does not work out the premium from your hours or your pay rate.",
+    "It is a deduction estimate only. It does not figure your total tax, refund, state tax, or payroll tax.",
+    "It is an estimate, not tax advice. Confirm with a tax professional or the IRS."
+  ]
+}

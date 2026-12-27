@@ -418,6 +418,23 @@
     "url": "/ToolVerse/tools/calculators/medicare-cost-estimator.html"
   },
   {
+    "id": "no-tax-on-tips-and-overtime-calculator",
+    "slug": "no-tax-on-tips-and-overtime-calculator",
+    "title": "No Tax on Tips and Overtime Calculator",
+    "description": "Free no tax on tips and overtime calculator. Estimate your Schedule 1-A deduction for qualified tips and overtime premium, with caps and phase-out shown.",
+    "category": "calculators",
+    "categoryLabel": "Calculators",
+    "keywords": [
+      "no tax on tips calculator",
+      "no tax on overtime calculator",
+      "Schedule 1-A calculator",
+      "tips deduction calculator",
+      "overtime deduction calculator",
+      "qualified overtime premium"
+    ],
+    "url": "/ToolVerse/tools/calculators/no-tax-on-tips-and-overtime-calculator.html"
+  },
+  {
     "id": "overtime-pay-calculator",
     "slug": "overtime-pay-calculator",
     "title": "Overtime Pay Calculator",

@@ -1,0 +1,51 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. This is a deduction, not tax-free pay. Social Security and Medicare tax still apply to tips and overtime. Estimate only, not tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Tax Calculator</p>
+<h2>Your Schedule 1-A deduction</h2>
+<p class="section-intro">Enter your filing status, modified adjusted gross income, qualified tips, and qualified overtime premium. The calculator applies the caps and the income phase-out from IRS Schedule 1-A.</p>
+<form id="no-tax-on-tips-and-overtime-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Filing status
+<select class="tv-field" id="no-tax-on-tips-and-overtime-calculator-status" name="filingStatus" aria-label="Filing status">
+<option value="single" selected>Single</option>
+<option value="joint">Married filing jointly</option>
+<option value="hoh">Head of household</option>
+<option value="mfs">Married filing separately</option>
+</select></label>
+<label>Modified adjusted gross income (MAGI) ($)
+<input class="tv-field" id="no-tax-on-tips-and-overtime-calculator-magi" name="magi" type="number" inputmode="decimal" step="any" min="0" value="65000" aria-label="Modified adjusted gross income in dollars"></label>
+<label>Qualified tips for the year ($)
+<input class="tv-field" id="no-tax-on-tips-and-overtime-calculator-tips" name="tips" type="number" inputmode="decimal" step="any" min="0" value="12000" aria-label="Qualified tips for the year in dollars"></label>
+<label>Qualified overtime premium ($)
+<input class="tv-field" id="no-tax-on-tips-and-overtime-calculator-overtime" name="overtimePremium" type="number" inputmode="decimal" step="any" min="0" value="4000" aria-label="Qualified overtime premium in dollars"></label>
+</div>
+<p class="stateless">MAGI is your adjusted gross income plus certain excluded foreign income, from Schedule 1-A Part I. Qualified tips are cash tips in an IRS listed tipped occupation, reported on your W-2 or Form 4137. Qualified overtime premium is only the extra half of time-and-a-half pay, not your full overtime pay.</p>
+<div class="tool-actions">
+<button class="button primary" type="submit">Calculate deduction</button>
+</div>
+<p class="form-error" id="no-tax-on-tips-and-overtime-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="no-tax-on-tips-and-overtime-calculator-result" aria-live="polite">
+<div class="result-total-first">
+<div class="label">Total deduction</div>
+<div class="amount" id="no-tax-on-tips-and-overtime-calculator-total">$16,000</div>
+<div class="per">off your federal taxable income</div>
+</div>
+<p class="result-lede" id="no-tax-on-tips-and-overtime-calculator-lede">With $12,000 of qualified tips and $4,000 of qualified overtime premium, your estimated deduction is $16,000.</p>
+<div class="result-grid">
+<div class="result-grid-card"><h3>Deduction breakdown</h3><dl>
+<div><dt>Tips deduction</dt><dd id="no-tax-on-tips-and-overtime-calculator-tips-out">$12,000</dd></div>
+<div><dt>Overtime deduction</dt><dd id="no-tax-on-tips-and-overtime-calculator-overtime-out">$4,000</dd></div>
+<div><dt>Phase-out reduction</dt><dd id="no-tax-on-tips-and-overtime-calculator-phase-out">$0</dd></div>
+<div><dt>Total deduction</dt><dd id="no-tax-on-tips-and-overtime-calculator-total-out">$16,000</dd></div>
+</dl></div>
+</div>
+<p><strong>Formula shown:</strong> tips deduction is the smaller of qualified tips or $25,000, minus the phase-out. Overtime deduction is the smaller of qualified overtime premium or $12,500, or $25,000 if married filing jointly, minus the phase-out. The phase-out is $100 for each full $1,000 of MAGI above $150,000, or $300,000 if married filing jointly, applied to each deduction separately. Neither deduction can go below $0.</p>
+<p><strong>Worked example:</strong> a single filer with MAGI of $65,000, qualified tips of $12,000, and qualified overtime premium of $4,000 is under both caps and under the phase-out threshold, so the deduction is $12,000 plus $4,000, which is $16,000.</p>
+<p><strong>Phase-out example:</strong> a single filer with MAGI of $170,000, tips of $30,000, and overtime premium of $20,000 hits both caps, $25,000 and $12,500. MAGI is $20,000 over the threshold, so each deduction is reduced by $2,000. The result is $23,000 plus $10,500, which is $33,500.</p>
+<p><strong>Who cannot claim:</strong> married filing separately cannot claim either deduction. You need a Social Security number, and tips must be in an IRS listed tipped occupation and reported on your W-2 or Form 4137.</p>
+<p><strong>Not tax-free pay:</strong> this deduction lowers federal taxable income for tax years 2025 to 2028. Social Security and Medicare tax still apply to tips and overtime, and state tax rules may differ.</p>
+</div>
+</section>
