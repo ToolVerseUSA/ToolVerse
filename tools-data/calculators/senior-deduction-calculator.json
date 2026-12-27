@@ -1,0 +1,81 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/senior-deduction-calculator.html",
+  "faq": [
+    {
+      "q": "Who qualifies?",
+      "a": "People age 65 or older by the end of the tax year, with a Social Security number. Married couples generally must file jointly to claim it."
+    },
+    {
+      "q": "When does it phase out fully?",
+      "a": "At MAGI of $175,000 for single filers and $250,000 for joint filers, because $6,000 divided by 6% is $100,000 above the threshold."
+    },
+    {
+      "q": "Is this the same as the age add-on to the standard deduction?",
+      "a": "No. This $6,000 deduction is separate and on top of the additional standard deduction amount for age 65 or older."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "IRS Schedule 1-A Part V, enhanced deduction for seniors, tax years 2025 to 2028, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate the extra deduction for age 65 or older for tax years 2025 to 2028, with the 6% income phase-out shown. No sign-up, no paywall.",
+  "heroTitle": "Senior $6,000 Deduction Calculator",
+  "id": "senior-deduction-calculator",
+  "inputs": [
+    {
+      "label": "Filing status",
+      "name": "status",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "People age 65 or older on the return (1 or 2)",
+      "name": "people",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Modified adjusted gross income, MAGI ($)",
+      "name": "magi",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "senior deduction calculator",
+    "6000 senior deduction",
+    "enhanced deduction for seniors"
+  ],
+  "logicRef": "tools-src/calculators/senior-deduction-calculator.js",
+  "metaDescription": "Free senior deduction calculator. Estimate the $6,000 age 65 plus deduction and 6% phase-out for 2025 to 2028, formula shown.",
+  "relatedTools": [
+    "social-security-cola-2027-calculator",
+    "federal-income-tax-estimator",
+    "tax-refund-estimator-2026"
+  ],
+  "slug": "senior-deduction-calculator",
+  "sources": "IRS Schedule 1-A Part V, enhanced deduction for seniors, tax years 2025 to 2028, checked December 2026.",
+  "title": "Senior $6,000 Deduction Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

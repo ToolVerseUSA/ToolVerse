@@ -1,0 +1,75 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/tax-brackets-2027-take-home-calculator.html",
+  "faq": [
+    {
+      "q": "What is the 2027 standard deduction?",
+      "a": "For tax year 2027 it is $16,600 single, $33,200 married filing jointly and $24,925 head of household. It applies to returns filed in 2028."
+    },
+    {
+      "q": "Did tax rates change for 2027?",
+      "a": "No. Rates stay 10% to 37%. The income thresholds where each rate starts rise with inflation."
+    },
+    {
+      "q": "Does this include payroll tax?",
+      "a": "No. It isolates federal income tax so you can see the bracket change. Social Security, Medicare and state tax are separate."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "IRS Revenue Procedure 2025-32 for 2026 and Revenue Procedure 2026-35, IR-2026-133, for 2027, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Compare federal tax and take-home pay under 2026 and 2027 brackets and standard deductions at the same income. Every formula shown. No sign-up.",
+  "heroTitle": "2027 Tax Brackets and Take-Home Calculator",
+  "id": "tax-brackets-2027-take-home-calculator",
+  "inputs": [
+    {
+      "label": "Filing status",
+      "name": "status",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Yearly income ($)",
+      "name": "income",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "2027 tax brackets calculator",
+    "2026 vs 2027 take home pay",
+    "2027 standard deduction"
+  ],
+  "logicRef": "tools-src/calculators/tax-brackets-2027-take-home-calculator.js",
+  "metaDescription": "Free 2027 tax brackets calculator. Compare 2026 vs 2027 federal tax and take-home pay at the same income, formulas shown.",
+  "relatedTools": [
+    "federal-income-tax-estimator",
+    "tax-refund-estimator-2026",
+    "hourly-to-salary-after-tax-calculator"
+  ],
+  "slug": "tax-brackets-2027-take-home-calculator",
+  "sources": "IRS Revenue Procedure 2025-32 for 2026 and Revenue Procedure 2026-35, IR-2026-133, for 2027, checked December 2026.",
+  "title": "2027 Tax Brackets and Take-Home Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

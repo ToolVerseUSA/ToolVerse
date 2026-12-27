@@ -1,0 +1,81 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/savers-match-2027-calculator.html",
+  "faq": [
+    {
+      "q": "When does Saver’s Match start?",
+      "a": "For contributions made for tax year 2027. It is claimed on the 2027 return filed in 2028 and paid into a designated retirement account."
+    },
+    {
+      "q": "Who is eligible?",
+      "a": "Generally age 18 or older, not a full-time student, not claimed as a dependent, and within the income limits."
+    },
+    {
+      "q": "Is it cash in hand?",
+      "a": "Generally no. It is paid into your retirement account. Small amounts under $100 may have a refundable credit election under IRS guidance."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "IRS Saver’s Match guidance and Notice 2026-48, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate the new federal Saver’s Match for 2027 retirement contributions, up to 50% of the first $2,000, with income phase-out shown. No sign-up.",
+  "heroTitle": "Saver’s Match 2027 Calculator",
+  "id": "savers-match-2027-calculator",
+  "inputs": [
+    {
+      "label": "Filing status",
+      "name": "status",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Modified adjusted gross income, MAGI ($)",
+      "name": "magi",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Your 2027 retirement contribution ($)",
+      "name": "contribution",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "savers match calculator 2027",
+    "savers match income limits",
+    "retirement match calculator"
+  ],
+  "logicRef": "tools-src/calculators/savers-match-2027-calculator.js",
+  "metaDescription": "Free Saver’s Match 2027 calculator. Estimate up to $1,000 federal match on retirement contributions with income limits shown.",
+  "relatedTools": [
+    "401k-contribution-calculator",
+    "roth-vs-traditional-calculator",
+    "retirement-savings-calculator"
+  ],
+  "slug": "savers-match-2027-calculator",
+  "sources": "IRS Saver’s Match guidance and Notice 2026-48, checked December 2026.",
+  "title": "Saver’s Match 2027 Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

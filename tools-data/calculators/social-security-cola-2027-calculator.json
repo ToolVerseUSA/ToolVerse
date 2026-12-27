@@ -1,0 +1,75 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/social-security-cola-2027-calculator.html",
+  "faq": [
+    {
+      "q": "When does the 2027 COLA start?",
+      "a": "Social Security benefits payable in January 2027 include the 3.6% COLA. SSI payments increase earlier, on December 31, 2026."
+    },
+    {
+      "q": "What is the 2027 Medicare Part B premium?",
+      "a": "The standard monthly Part B premium for 2027 is $209.40. Higher income can mean a higher premium through IRMAA."
+    },
+    {
+      "q": "Why is my deposit different?",
+      "a": "Tax withholding, Medicare Advantage or Part D premiums, garnishments and rounding can change the deposit. Your SSA COLA notice is the official amount."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "Social Security Administration COLA information for 2027 and SSA Red Book Part B premium, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate your January 2027 Social Security benefit after the 3.6% COLA, minus the 2027 Medicare Part B premium. Every formula shown. No sign-up, no paywall.",
+  "heroTitle": "Social Security COLA 2027 Calculator",
+  "id": "social-security-cola-2027-calculator",
+  "inputs": [
+    {
+      "label": "Your current monthly benefit before COLA ($)",
+      "name": "benefit",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Monthly Medicare Part B premium in 2027 ($)",
+      "name": "partB",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "Social Security COLA 2027 calculator",
+    "COLA 2027 increase",
+    "Medicare Part B premium 2027"
+  ],
+  "logicRef": "tools-src/calculators/social-security-cola-2027-calculator.js",
+  "metaDescription": "Free Social Security COLA 2027 calculator. Apply the 3.6% increase to your benefit and subtract the 2027 Medicare Part B premium, formula shown.",
+  "relatedTools": [
+    "social-security-benefit-estimator",
+    "medicare-cost-estimator",
+    "senior-deduction-calculator"
+  ],
+  "slug": "social-security-cola-2027-calculator",
+  "sources": "Social Security Administration COLA information for 2027 and SSA Red Book Part B premium, checked December 2026.",
+  "title": "Social Security COLA 2027 Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

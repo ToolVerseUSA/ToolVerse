@@ -1,0 +1,83 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/minimum-wage-by-state-2027-calculator.html",
+  "faq": [
+    {
+      "q": "Which states raise minimum wage on January 1, 2027?",
+      "a": "Sixteen states: Arizona, California, Colorado, Connecticut, Maine, Michigan, Minnesota, Montana, Nebraska, New Jersey, Ohio, Rhode Island, South Dakota, Vermont, Virginia and Washington. Washington is highest at $17.73 and Michigan has the largest increase, $1.27 to $15.00."
+    },
+    {
+      "q": "Does this include city minimum wages?",
+      "a": "No. Cities such as Seattle, Denver and Flagstaff can have higher local rates. Check your city and state labor agency for the rate that applies to you."
+    },
+    {
+      "q": "Is the after-tax raise exact?",
+      "a": "No. It is an estimate using the marginal tax rate you enter plus 7.65% Social Security and Medicare tax. State tax and credits can change the result."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "State labor agencies and U.S. Department of Labor state minimum wage table, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "See the January 1, 2027 minimum wage in the 16 states raising it, your weekly and yearly pay, and the after-tax value of the raise. Every formula shown. No sign-up, no paywall.",
+  "heroTitle": "Minimum Wage by State 2027 Calculator",
+  "id": "minimum-wage-by-state-2027-calculator",
+  "inputs": [
+    {
+      "label": "State raising minimum wage on Jan 1, 2027",
+      "name": "state",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Hours per week",
+      "name": "hours",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Your marginal tax rate for the raise (%)",
+      "name": "taxRate",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "minimum wage by state 2027",
+    "minimum wage 2027 calculator",
+    "Michigan minimum wage 2027",
+    "Washington minimum wage 2027"
+  ],
+  "logicRef": "tools-src/calculators/minimum-wage-by-state-2027-calculator.js",
+  "metaDescription": "Free minimum wage by state 2027 calculator. See Jan 1, 2027 rates for 16 states, weekly and yearly pay, and the after-tax raise, with formulas shown.",
+  "relatedTools": [
+    "salary-to-hourly-calculator",
+    "overtime-pay-calculator",
+    "pay-raise-calculator",
+    "no-tax-on-tips-and-overtime-calculator"
+  ],
+  "slug": "minimum-wage-by-state-2027-calculator",
+  "sources": "State labor agencies and U.S. Department of Labor state minimum wage table, checked December 2026.",
+  "title": "Minimum Wage by State 2027 Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

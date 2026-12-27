@@ -1,0 +1,99 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/tax-refund-estimator-2026.html",
+  "faq": [
+    {
+      "q": "Is this my exact refund?",
+      "a": "No. It is a simplified estimate using the standard deduction, 2026 brackets, Child Tax Credit, a simplified EITC estimate and Schedule 1-A deductions you enter. Your return can differ."
+    },
+    {
+      "q": "What is the 2026 Child Tax Credit?",
+      "a": "Up to $2,200 per qualifying child under 17, with up to $1,700 per child refundable, subject to eligibility and phase-out rules not fully modeled here."
+    },
+    {
+      "q": "When is the 2026 return due?",
+      "a": "The usual federal deadline for the 2026 return is April 15, 2027."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "IRS Revenue Procedure 2025-32 for 2026 brackets, standard deduction, Child Tax Credit and EITC maximums, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate your 2026 federal refund or amount owed, with standard deduction, Child Tax Credit, EITC estimate and Schedule 1-A deductions. Simplified and honest. No sign-up.",
+  "heroTitle": "2026 Tax Refund Estimator",
+  "id": "tax-refund-estimator-2026",
+  "inputs": [
+    {
+      "label": "Filing status",
+      "name": "status",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Wages and other income, AGI estimate ($)",
+      "name": "income",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Federal tax withheld ($)",
+      "name": "withheld",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Children under 17 for Child Tax Credit",
+      "name": "children",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Children for EITC (0 to 3 or more)",
+      "name": "eitcChildren",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Schedule 1-A deductions: tips, overtime, senior ($)",
+      "name": "schedule1a",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "2026 tax refund estimator",
+    "tax refund calculator 2026",
+    "EITC calculator 2026"
+  ],
+  "logicRef": "tools-src/calculators/tax-refund-estimator-2026.js",
+  "metaDescription": "Free 2026 tax refund estimator. Estimate refund or amount owed with Child Tax Credit, EITC and Schedule 1-A deductions, formulas shown.",
+  "relatedTools": [
+    "federal-income-tax-estimator",
+    "no-tax-on-tips-and-overtime-calculator",
+    "senior-deduction-calculator"
+  ],
+  "slug": "tax-refund-estimator-2026",
+  "sources": "IRS Revenue Procedure 2025-32 for 2026 brackets, standard deduction, Child Tax Credit and EITC maximums, checked December 2026.",
+  "title": "2026 Tax Refund Estimator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

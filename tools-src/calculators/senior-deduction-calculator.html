@@ -1,0 +1,29 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>Senior $6,000 Deduction Calculator</h2>
+<p class="section-intro">Estimate the extra deduction for age 65 or older for tax years 2025 to 2028, with the 6% income phase-out shown. No sign-up, no paywall.</p>
+<form id="senior-deduction-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Filing status
+<select class="tv-field" id="senior-deduction-calculator-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+<label>People age 65 or older on the return (1 or 2)
+<input class="tv-field" id="senior-deduction-calculator-people" name="people" type="number" inputmode="decimal" step="any" value="1" aria-label="People age 65 or older on the return (1 or 2)"></label>
+<label>Modified adjusted gross income, MAGI ($)
+<input class="tv-field" id="senior-deduction-calculator-magi" name="magi" type="number" inputmode="decimal" step="any" value="60000" aria-label="Modified adjusted gross income, MAGI ($)"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="senior-deduction-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="senior-deduction-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Total senior deduction</div><div class="amount" id="senior-deduction-calculator-total">-</div><div class="per">off federal taxable income</div></div>
+<p class="result-lede" id="senior-deduction-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>Deduction per eligible person</dt><dd id="senior-deduction-calculator-out-perPerson">-</dd></div><div><dt>Phase-out reduction per person</dt><dd id="senior-deduction-calculator-out-reduction">-</dd></div><div><dt>Total senior deduction</dt><dd id="senior-deduction-calculator-out-totalOut">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> Each eligible person age 65 or older gets up to $6,000. The deduction is reduced by 6% of MAGI above $75,000, or $150,000 if married filing jointly, applied per person and not below $0. It is on top of the standard deduction and works whether you itemize or not.</p>
+<p><strong>Worked example:</strong> Example: single, MAGI $100,000. The excess is $25,000, 6% is $1,500, so the deduction is $6,000 minus $1,500, which is $4,500.</p>
+
+</div>
+</section>
