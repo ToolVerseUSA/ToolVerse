@@ -1,0 +1,33 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>401(k) Max Per Paycheck 2027 Calculator</h2>
+<p class="section-intro">Work out how much to contribute each paycheck to max out your 401(k) in 2027, and compare Roth vs traditional tax treatment. Formula shown. No sign-up.</p>
+<form id="401k-max-per-paycheck-2027-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Yearly salary ($)
+<input class="tv-field" id="401k-max-per-paycheck-2027-calculator-salary" name="salary" type="number" inputmode="decimal" step="any" value="90000" aria-label="Yearly salary ($)"></label>
+<label>Pay frequency
+<select class="tv-field" id="401k-max-per-paycheck-2027-calculator-frequency" name="frequency" aria-label="Pay frequency"><option value="weekly">Weekly, 52 paychecks</option><option value="biweekly" selected>Every two weeks, 26 paychecks</option><option value="semimonthly">Twice a month, 24 paychecks</option><option value="monthly">Monthly, 12 paychecks</option></select></label>
+<label>Already contributed this year ($)
+<input class="tv-field" id="401k-max-per-paycheck-2027-calculator-already" name="already" type="number" inputmode="decimal" step="any" value="0" aria-label="Already contributed this year ($)"></label>
+<label>Your marginal tax rate now (%)
+<input class="tv-field" id="401k-max-per-paycheck-2027-calculator-taxRate" name="taxRate" type="number" inputmode="decimal" step="any" value="22" aria-label="Your marginal tax rate now (%)"></label>
+<label>Expected tax rate in retirement (%)
+<input class="tv-field" id="401k-max-per-paycheck-2027-calculator-retireRate" name="retireRate" type="number" inputmode="decimal" step="any" value="12" aria-label="Expected tax rate in retirement (%)"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="401k-max-per-paycheck-2027-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="401k-max-per-paycheck-2027-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Per paycheck to max out</div><div class="amount" id="401k-max-per-paycheck-2027-calculator-total">-</div><div class="per">2027 limit $25,500, before catch-up</div></div>
+<p class="result-lede" id="401k-max-per-paycheck-2027-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>Contribution per paycheck to max out</dt><dd id="401k-max-per-paycheck-2027-calculator-out-perPaycheck">-</dd></div><div><dt>Percent of gross pay per paycheck</dt><dd id="401k-max-per-paycheck-2027-calculator-out-percent">-</dd></div><div><dt>Traditional 401(k) tax saved this year</dt><dd id="401k-max-per-paycheck-2027-calculator-out-traditional">-</dd></div><div><dt>Roth vs traditional at your rates</dt><dd id="401k-max-per-paycheck-2027-calculator-out-rothNote">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> Per paycheck amount is the 2027 limit of $25,500 minus what you already contributed, divided by paychecks left, here using a full year of paychecks at your frequency. Traditional contributions reduce taxable income now, saving about your marginal rate. Roth contributions are after tax now and qualified withdrawals are tax free in retirement.</p>
+<p><strong>Worked example:</strong> Example: biweekly pay, nothing contributed yet. $25,500 divided by 26 is about $981 per paycheck.</p>
+
+</div>
+</section>

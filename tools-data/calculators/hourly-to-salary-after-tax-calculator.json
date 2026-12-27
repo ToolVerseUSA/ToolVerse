@@ -1,0 +1,87 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/hourly-to-salary-after-tax-calculator.html",
+  "faq": [
+    {
+      "q": "How much is $20 an hour a year?",
+      "a": "At 40 hours a week for 52 weeks, $20 an hour is $41,600 a year before tax."
+    },
+    {
+      "q": "How much is $25 an hour a year?",
+      "a": "At 40 hours a week, $25 an hour is $52,000 a year before tax. $30 an hour is $62,400 and $15 an hour is $31,200."
+    },
+    {
+      "q": "Why is take-home pay only an estimate?",
+      "a": "Pre-tax benefits, retirement contributions, local tax, credits and withholding choices change your paycheck."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "2026 federal standard deduction and brackets, IRS Revenue Procedure 2025-32, plus 7.65% payroll tax, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Convert an hourly wage to yearly, monthly and weekly pay, then estimate take-home pay after federal tax and payroll tax. Answer tables included. No sign-up.",
+  "heroTitle": "Hourly to Salary After Tax Calculator",
+  "id": "hourly-to-salary-after-tax-calculator",
+  "inputs": [
+    {
+      "label": "Hourly wage ($)",
+      "name": "hourly",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Hours per week",
+      "name": "hours",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Filing status",
+      "name": "status",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "State tax rate estimate (%)",
+      "name": "stateRate",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "hourly to salary after tax",
+    "20 an hour is how much a year after tax",
+    "hourly wage calculator after tax"
+  ],
+  "logicRef": "tools-src/calculators/hourly-to-salary-after-tax-calculator.js",
+  "metaDescription": "Free hourly to salary after tax calculator. Convert hourly pay to yearly salary and estimate take-home pay, with answer tables and formulas shown.",
+  "relatedTools": [
+    "salary-to-hourly-calculator",
+    "minimum-wage-by-state-2027-calculator",
+    "overtime-pay-calculator"
+  ],
+  "slug": "hourly-to-salary-after-tax-calculator",
+  "sources": "2026 federal standard deduction and brackets, IRS Revenue Procedure 2025-32, plus 7.65% payroll tax, checked December 2026.",
+  "title": "Hourly to Salary After Tax Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

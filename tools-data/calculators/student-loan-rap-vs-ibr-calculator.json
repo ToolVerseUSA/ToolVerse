@@ -1,0 +1,92 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/student-loan-rap-vs-ibr-calculator.html",
+  "faq": [
+    {
+      "q": "Who can use RAP?",
+      "a": "Most Direct Loan borrowers. For loans disbursed on or after July 1, 2026, RAP is the only income-driven plan. Parent PLUS loans are not eligible for RAP."
+    },
+    {
+      "q": "Who can use IBR?",
+      "a": "Borrowers with eligible loans made before July 1, 2026. The 10% rate is for newer borrowers, 15% for some earlier borrowers, not modeled here."
+    },
+    {
+      "q": "What happened to SAVE?",
+      "a": "The SAVE plan ended in 2026. Former SAVE borrowers generally choose between RAP, IBR and fixed plans through their servicer or StudentAid.gov."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "Federal Student Aid income-driven repayment plan descriptions, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Compare monthly payments under the Repayment Assistance Plan, Income-Based Repayment and the 10-year Standard plan. Every formula shown. No sign-up.",
+  "heroTitle": "Student Loan RAP vs IBR Calculator",
+  "id": "student-loan-rap-vs-ibr-calculator",
+  "inputs": [
+    {
+      "label": "Federal student loan balance ($)",
+      "name": "balance",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Interest rate (%)",
+      "name": "rate",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Adjusted gross income, AGI ($)",
+      "name": "agi",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Family size",
+      "name": "family",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Dependents on your tax return",
+      "name": "dependents",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "RAP vs IBR calculator",
+    "Repayment Assistance Plan calculator",
+    "student loan repayment calculator 2026"
+  ],
+  "logicRef": "tools-src/calculators/student-loan-rap-vs-ibr-calculator.js",
+  "metaDescription": "Free student loan RAP vs IBR calculator. Compare RAP, IBR and Standard monthly payments with formulas and eligibility notes shown.",
+  "relatedTools": [
+    "student-loan-payoff-calculator",
+    "debt-snowball-vs-avalanche-calculator"
+  ],
+  "slug": "student-loan-rap-vs-ibr-calculator",
+  "sources": "Federal Student Aid income-driven repayment plan descriptions, checked December 2026.",
+  "title": "Student Loan RAP vs IBR Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

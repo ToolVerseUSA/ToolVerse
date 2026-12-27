@@ -1,0 +1,29 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>SNAP Benefits Calculator FY 2027</h2>
+<p class="section-intro">Estimate monthly SNAP benefits for the 48 contiguous states and DC using FY 2027 maximum allotments and the 30% of net income formula. No sign-up.</p>
+<form id="snap-benefits-calculator-2027-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Household size
+<input class="tv-field" id="snap-benefits-calculator-2027-size" name="size" type="number" inputmode="decimal" step="any" value="4" aria-label="Household size"></label>
+<label>Net monthly income after SNAP deductions ($)
+<input class="tv-field" id="snap-benefits-calculator-2027-net" name="net" type="number" inputmode="decimal" step="any" value="1000" aria-label="Net monthly income after SNAP deductions ($)"></label>
+<label>Gross monthly income ($)
+<input class="tv-field" id="snap-benefits-calculator-2027-gross" name="gross" type="number" inputmode="decimal" step="any" value="2500" aria-label="Gross monthly income ($)"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="snap-benefits-calculator-2027-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="snap-benefits-calculator-2027-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Estimated monthly SNAP benefit</div><div class="amount" id="snap-benefits-calculator-2027-total">-</div><div class="per">48 contiguous states and DC</div></div>
+<p class="result-lede" id="snap-benefits-calculator-2027-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>Maximum allotment for household size</dt><dd id="snap-benefits-calculator-2027-out-max">-</dd></div><div><dt>Estimated monthly SNAP benefit</dt><dd id="snap-benefits-calculator-2027-out-benefit">-</dd></div><div><dt>Net income limit, 100% of poverty</dt><dd id="snap-benefits-calculator-2027-out-netLimit">-</dd></div><div><dt>Gross income limit, 130% of poverty</dt><dd id="snap-benefits-calculator-2027-out-grossLimit">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> Benefit is the maximum allotment for your household size minus 30% of net monthly income, rounded up, not below $0. FY 2027 maximums are $306 for 1, $562 for 2, $808 for 3, $1,023 for 4, $1,217 for 5, $1,463 for 6, $1,616 for 7 and $1,841 for 8, plus $225 per extra person up to the cap. Net income is after SNAP deductions, not your paycheck.</p>
+<p><strong>Worked example:</strong> Example: household of 4, net income $1,000. Thirty percent is $300, so the estimate is $1,023 minus $300, which is $723 a month.</p>
+
+</div>
+</section>

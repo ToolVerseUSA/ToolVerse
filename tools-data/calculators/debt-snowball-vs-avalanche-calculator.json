@@ -1,0 +1,104 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/debt-snowball-vs-avalanche-calculator.html",
+  "faq": [
+    {
+      "q": "Which method saves more money?",
+      "a": "Avalanche, highest APR first, usually saves the most interest because expensive debt shrinks sooner."
+    },
+    {
+      "q": "Why choose snowball then?",
+      "a": "Small wins can keep motivation high. The best plan is the one you will actually finish."
+    },
+    {
+      "q": "What if my budget does not cover minimums?",
+      "a": "Increase the budget or contact lenders about hardship options. This calculator assumes the budget covers modeled minimum payments."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "Standard amortization math, monthly interest equals balance times APR divided by 12, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Compare paying debts smallest balance first vs highest interest rate first, with total interest and payoff order shown. Every formula shown. No sign-up.",
+  "heroTitle": "Debt Snowball vs Avalanche Calculator",
+  "id": "debt-snowball-vs-avalanche-calculator",
+  "inputs": [
+    {
+      "label": "Total monthly debt budget ($)",
+      "name": "budget",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Debt 1 balance ($)",
+      "name": "b1",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Debt 1 APR (%)",
+      "name": "r1",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Debt 2 balance ($)",
+      "name": "b2",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Debt 2 APR (%)",
+      "name": "r2",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Debt 3 balance ($)",
+      "name": "b3",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Debt 3 APR (%)",
+      "name": "r3",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "debt snowball vs avalanche calculator",
+    "debt payoff calculator",
+    "snowball method calculator"
+  ],
+  "logicRef": "tools-src/calculators/debt-snowball-vs-avalanche-calculator.js",
+  "metaDescription": "Free debt snowball vs avalanche calculator. Compare payoff order, months to debt free and total interest for up to three debts.",
+  "relatedTools": [
+    "student-loan-rap-vs-ibr-calculator",
+    "bnpl-payment-tracker"
+  ],
+  "slug": "debt-snowball-vs-avalanche-calculator",
+  "sources": "Standard amortization math, monthly interest equals balance times APR divided by 12, checked December 2026.",
+  "title": "Debt Snowball vs Avalanche Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

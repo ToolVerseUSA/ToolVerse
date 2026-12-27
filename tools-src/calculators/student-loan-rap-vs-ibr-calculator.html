@@ -1,0 +1,33 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>Student Loan RAP vs IBR Calculator</h2>
+<p class="section-intro">Compare monthly payments under the Repayment Assistance Plan, Income-Based Repayment and the 10-year Standard plan. Every formula shown. No sign-up.</p>
+<form id="student-loan-rap-vs-ibr-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Federal student loan balance ($)
+<input class="tv-field" id="student-loan-rap-vs-ibr-calculator-balance" name="balance" type="number" inputmode="decimal" step="any" value="35000" aria-label="Federal student loan balance ($)"></label>
+<label>Interest rate (%)
+<input class="tv-field" id="student-loan-rap-vs-ibr-calculator-rate" name="rate" type="number" inputmode="decimal" step="any" value="5.5" aria-label="Interest rate (%)"></label>
+<label>Adjusted gross income, AGI ($)
+<input class="tv-field" id="student-loan-rap-vs-ibr-calculator-agi" name="agi" type="number" inputmode="decimal" step="any" value="48000" aria-label="Adjusted gross income, AGI ($)"></label>
+<label>Family size
+<input class="tv-field" id="student-loan-rap-vs-ibr-calculator-family" name="family" type="number" inputmode="decimal" step="any" value="1" aria-label="Family size"></label>
+<label>Dependents on your tax return
+<input class="tv-field" id="student-loan-rap-vs-ibr-calculator-dependents" name="dependents" type="number" inputmode="decimal" step="any" value="0" aria-label="Dependents on your tax return"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="student-loan-rap-vs-ibr-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="student-loan-rap-vs-ibr-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Lowest monthly payment</div><div class="amount" id="student-loan-rap-vs-ibr-calculator-total">-</div><div class="per">compare total cost and forgiveness years too</div></div>
+<p class="result-lede" id="student-loan-rap-vs-ibr-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>RAP monthly payment</dt><dd id="student-loan-rap-vs-ibr-calculator-out-rap">-</dd></div><div><dt>IBR monthly payment, 10% rate</dt><dd id="student-loan-rap-vs-ibr-calculator-out-ibr">-</dd></div><div><dt>Standard 10-year monthly payment</dt><dd id="student-loan-rap-vs-ibr-calculator-out-standard">-</dd></div><div><dt>Lowest monthly payment here</dt><dd id="student-loan-rap-vs-ibr-calculator-out-lowest">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> RAP payment is 1% to 10% of AGI depending on income band, divided by 12, minus $50 per dependent, minimum $10. IBR here uses 10% of discretionary income: AGI minus 150% of the 2026 poverty guideline ($15,960 for one person plus $5,680 per extra person), divided by 12, capped at the Standard payment. Standard is the fixed payment that pays the balance in 120 months at your interest rate.</p>
+<p><strong>Worked example:</strong> Example: AGI $48,000, family size 1, no dependents. RAP is 4% of AGI divided by 12, which is $160 a month. IBR is about $201 a month.</p>
+
+</div>
+</section>

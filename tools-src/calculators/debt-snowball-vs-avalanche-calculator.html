@@ -1,0 +1,37 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>Debt Snowball vs Avalanche Calculator</h2>
+<p class="section-intro">Compare paying debts smallest balance first vs highest interest rate first, with total interest and payoff order shown. Every formula shown. No sign-up.</p>
+<form id="debt-snowball-vs-avalanche-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Total monthly debt budget ($)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-budget" name="budget" type="number" inputmode="decimal" step="any" value="600" aria-label="Total monthly debt budget ($)"></label>
+<label>Debt 1 balance ($)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-b1" name="b1" type="number" inputmode="decimal" step="any" value="800" aria-label="Debt 1 balance ($)"></label>
+<label>Debt 1 APR (%)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-r1" name="r1" type="number" inputmode="decimal" step="any" value="8" aria-label="Debt 1 APR (%)"></label>
+<label>Debt 2 balance ($)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-b2" name="b2" type="number" inputmode="decimal" step="any" value="3500" aria-label="Debt 2 balance ($)"></label>
+<label>Debt 2 APR (%)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-r2" name="r2" type="number" inputmode="decimal" step="any" value="24" aria-label="Debt 2 APR (%)"></label>
+<label>Debt 3 balance ($)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-b3" name="b3" type="number" inputmode="decimal" step="any" value="9000" aria-label="Debt 3 balance ($)"></label>
+<label>Debt 3 APR (%)
+<input class="tv-field" id="debt-snowball-vs-avalanche-calculator-r3" name="r3" type="number" inputmode="decimal" step="any" value="18" aria-label="Debt 3 APR (%)"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="debt-snowball-vs-avalanche-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="debt-snowball-vs-avalanche-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Interest saved by avalanche</div><div class="amount" id="debt-snowball-vs-avalanche-calculator-total">-</div><div class="per">highest rate first</div></div>
+<p class="result-lede" id="debt-snowball-vs-avalanche-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>Snowball: months to debt free</dt><dd id="debt-snowball-vs-avalanche-calculator-out-snowMonths">-</dd></div><div><dt>Snowball: total interest</dt><dd id="debt-snowball-vs-avalanche-calculator-out-snowInterest">-</dd></div><div><dt>Avalanche: months to debt free</dt><dd id="debt-snowball-vs-avalanche-calculator-out-avalMonths">-</dd></div><div><dt>Avalanche: total interest</dt><dd id="debt-snowball-vs-avalanche-calculator-out-avalInterest">-</dd></div><div><dt>Interest saved by avalanche</dt><dd id="debt-snowball-vs-avalanche-calculator-out-saved">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> Each month, interest is balance times APR divided by 12. Minimum payments here are modeled as interest plus 1% of balance, at least $25, and extra budget goes to the target debt. Snowball targets the smallest balance first for quick wins. Avalanche targets the highest APR first and usually costs less interest.</p>
+<p><strong>Worked example:</strong> Example: debts of $800 at 8%, $3,500 at 24% and $9,000 at 18% with a $600 monthly budget. Avalanche saves interest, snowball clears the $800 debt first.</p>
+
+</div>
+</section>

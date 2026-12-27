@@ -1,0 +1,93 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/401k-max-per-paycheck-2027-calculator.html",
+  "faq": [
+    {
+      "q": "What is the 2027 401(k) limit?",
+      "a": "The employee elective deferral limit for 2027 is $25,500, up from $24,500 for 2026, before catch-up contributions."
+    },
+    {
+      "q": "Roth or traditional?",
+      "a": "If your tax rate now is higher than in retirement, traditional often wins. If lower now, Roth often wins. Employer match is separate and should be captured first."
+    },
+    {
+      "q": "Can I contribute 100% of a paycheck?",
+      "a": "Plans set their own percentage limits and you still owe payroll tax. Check your plan rules before setting a very high percentage."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "IRS announcement IR-2026-136, 401(k) limit $25,500 for 2027, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Work out how much to contribute each paycheck to max out your 401(k) in 2027, and compare Roth vs traditional tax treatment. Formula shown. No sign-up.",
+  "heroTitle": "401(k) Max Per Paycheck 2027 Calculator",
+  "id": "401k-max-per-paycheck-2027-calculator",
+  "inputs": [
+    {
+      "label": "Yearly salary ($)",
+      "name": "salary",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Pay frequency",
+      "name": "frequency",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Already contributed this year ($)",
+      "name": "already",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Your marginal tax rate now (%)",
+      "name": "taxRate",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Expected tax rate in retirement (%)",
+      "name": "retireRate",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "401k max per paycheck 2027",
+    "401k contribution limit 2027",
+    "Roth vs traditional 401k"
+  ],
+  "logicRef": "tools-src/calculators/401k-max-per-paycheck-2027-calculator.js",
+  "metaDescription": "Free 401(k) max per paycheck 2027 calculator. Divide the $25,500 limit by paychecks and compare Roth vs traditional, formulas shown.",
+  "relatedTools": [
+    "401k-contribution-calculator",
+    "roth-vs-traditional-calculator",
+    "savers-match-2027-calculator"
+  ],
+  "slug": "401k-max-per-paycheck-2027-calculator",
+  "sources": "IRS announcement IR-2026-136, 401(k) limit $25,500 for 2027, checked December 2026.",
+  "title": "401(k) Max Per Paycheck 2027 Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

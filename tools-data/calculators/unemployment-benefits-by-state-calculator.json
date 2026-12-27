@@ -1,0 +1,81 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/unemployment-benefits-by-state-calculator.html",
+  "faq": [
+    {
+      "q": "Which state pays the highest maximum?",
+      "a": "Washington, at $1,208 a week in the July 2026 U.S. Department of Labor summary. Florida is among the lowest at $275 a week for up to 12 weeks."
+    },
+    {
+      "q": "Are unemployment benefits taxable?",
+      "a": "Yes, unemployment benefits are generally taxable for federal income tax. You can usually choose voluntary withholding."
+    },
+    {
+      "q": "Why might my amount differ?",
+      "a": "Base period wages, dependents allowances, part-time earnings, severance, waiting weeks and state formula details can change the amount."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "U.S. Department of Labor state unemployment insurance law summary, July 2026, with Texas October 2026 update, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate weekly unemployment benefits in California, Texas, New York, Florida and Washington using highest-quarter wages and state caps. Formula shown. No sign-up.",
+  "heroTitle": "Unemployment Benefits by State Calculator",
+  "id": "unemployment-benefits-by-state-calculator",
+  "inputs": [
+    {
+      "label": "State",
+      "name": "state",
+      "required": true,
+      "type": "select"
+    },
+    {
+      "label": "Highest quarter wages in base period ($)",
+      "name": "quarter",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Weeks you expect to claim",
+      "name": "weeks",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "unemployment calculator by state",
+    "unemployment benefits calculator",
+    "weekly unemployment benefit"
+  ],
+  "logicRef": "tools-src/calculators/unemployment-benefits-by-state-calculator.js",
+  "metaDescription": "Free unemployment benefits by state calculator. Estimate weekly benefit in CA, TX, NY, FL and WA from highest-quarter wages, caps shown.",
+  "relatedTools": [
+    "snap-benefits-calculator-2027",
+    "minimum-wage-by-state-2027-calculator",
+    "hourly-to-salary-after-tax-calculator"
+  ],
+  "slug": "unemployment-benefits-by-state-calculator",
+  "sources": "U.S. Department of Labor state unemployment insurance law summary, July 2026, with Texas October 2026 update, checked December 2026.",
+  "title": "Unemployment Benefits by State Calculator | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

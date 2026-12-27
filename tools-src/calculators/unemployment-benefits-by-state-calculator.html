@@ -1,0 +1,29 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>Unemployment Benefits by State Calculator</h2>
+<p class="section-intro">Estimate weekly unemployment benefits in California, Texas, New York, Florida and Washington using highest-quarter wages and state caps. Formula shown. No sign-up.</p>
+<form id="unemployment-benefits-by-state-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>State
+<select class="tv-field" id="unemployment-benefits-by-state-calculator-state" name="state" aria-label="State"><option value="CA" selected>California</option><option value="TX">Texas</option><option value="NY">New York</option><option value="FL">Florida</option><option value="WA">Washington</option></select></label>
+<label>Highest quarter wages in base period ($)
+<input class="tv-field" id="unemployment-benefits-by-state-calculator-quarter" name="quarter" type="number" inputmode="decimal" step="any" value="10500" aria-label="Highest quarter wages in base period ($)"></label>
+<label>Weeks you expect to claim
+<input class="tv-field" id="unemployment-benefits-by-state-calculator-weeks" name="weeks" type="number" inputmode="decimal" step="any" value="26" aria-label="Weeks you expect to claim"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="unemployment-benefits-by-state-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="unemployment-benefits-by-state-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Estimated weekly benefit</div><div class="amount" id="unemployment-benefits-by-state-calculator-total">-</div><div class="per">before tax withholding</div></div>
+<p class="result-lede" id="unemployment-benefits-by-state-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>Estimated weekly benefit</dt><dd id="unemployment-benefits-by-state-calculator-out-weekly">-</dd></div><div><dt>State weekly maximum</dt><dd id="unemployment-benefits-by-state-calculator-out-cap">-</dd></div><div><dt>Maximum weeks, regular benefits</dt><dd id="unemployment-benefits-by-state-calculator-out-maxWeeks">-</dd></div><div><dt>Total for weeks entered, capped</dt><dd id="unemployment-benefits-by-state-calculator-out-totalBenefits">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> California, Florida and New York estimates divide highest-quarter wages by 26. Texas divides by 25. Washington is approximated at about 3.85% of highest-quarter wages in this simplified estimate. Each result is held between the state minimum and maximum. This is a planning estimate, not a claim decision.</p>
+<p><strong>Worked example:</strong> Example: California, highest quarter $10,500. Divided by 26 is about $404 a week, under the $450 California maximum.</p>
+
+</div>
+</section>

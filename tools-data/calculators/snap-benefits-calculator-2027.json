@@ -1,0 +1,80 @@
+{
+  "asideBadge": "No login, saved in your browser",
+  "asideLinkText": "Browse all tools",
+  "asideLinkUrl": "/ToolVerse/tools/",
+  "asideNextText": "Check a related calculator next to see the full picture.",
+  "asideNextTitle": "Your next step",
+  "asideText": "Your numbers stay in your browser, nothing is uploaded, and no account is connected.",
+  "asideTitle": "Your numbers stay private",
+  "category": "calculators",
+  "categoryLabel": "Calculators",
+  "contentRef": "tools-src/calculators/snap-benefits-calculator-2027.html",
+  "faq": [
+    {
+      "q": "What are FY 2027 SNAP maximums?",
+      "a": "For the 48 contiguous states and DC: $306 for one person, $562 for two, $808 for three and $1,023 for four, effective October 1, 2026 to September 30, 2027."
+    },
+    {
+      "q": "What is net income for SNAP?",
+      "a": "Gross income minus SNAP deductions such as 20% of earnings, a standard deduction, dependent care, some medical costs and excess shelter costs."
+    },
+    {
+      "q": "Do Alaska and Hawaii differ?",
+      "a": "Yes. Alaska, Hawaii, Guam and the U.S. Virgin Islands have higher maximum allotments. This calculator is for the 48 contiguous states and DC."
+    }
+  ],
+  "heroBadge": "Free browser tool",
+  "heroNote": [
+    {
+      "label": "Source:",
+      "text": "USDA Food and Nutrition Service SNAP FY 2027 COLA, October 1, 2026 to September 30, 2027, checked December 2026"
+    },
+    {
+      "label": "Last reviewed:",
+      "text": "December 2026"
+    }
+  ],
+  "heroSubtitle": "Estimate monthly SNAP benefits for the 48 contiguous states and DC using FY 2027 maximum allotments and the 30% of net income formula. No sign-up.",
+  "heroTitle": "SNAP Benefits Calculator FY 2027",
+  "id": "snap-benefits-calculator-2027",
+  "inputs": [
+    {
+      "label": "Household size",
+      "name": "size",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Net monthly income after SNAP deductions ($)",
+      "name": "net",
+      "required": true,
+      "type": "number"
+    },
+    {
+      "label": "Gross monthly income ($)",
+      "name": "gross",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "keywords": [
+    "SNAP calculator 2027",
+    "SNAP benefits calculator",
+    "food stamps calculator 2027"
+  ],
+  "logicRef": "tools-src/calculators/snap-benefits-calculator-2027.js",
+  "metaDescription": "Free SNAP benefits calculator FY 2027. Estimate monthly allotment by household size and net income, USDA formula shown.",
+  "relatedTools": [
+    "minimum-wage-by-state-2027-calculator",
+    "social-security-cola-2027-calculator"
+  ],
+  "slug": "snap-benefits-calculator-2027",
+  "sources": "USDA Food and Nutrition Service SNAP FY 2027 COLA, October 1, 2026 to September 30, 2027, checked December 2026.",
+  "title": "SNAP Benefits Calculator FY 2027 | ToolVerse",
+  "version": "1.0.0",
+  "whenNotToUse": [
+    "It is an estimate based on the numbers you enter. Official agencies, lenders, employers and tax software can produce different results.",
+    "It does not replace professional tax, legal or financial advice.",
+    "Check the source and last reviewed date above before relying on it for a filing or claim."
+  ]
+}

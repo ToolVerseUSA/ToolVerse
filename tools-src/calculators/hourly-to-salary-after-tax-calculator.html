@@ -1,0 +1,31 @@
+<p class="disclaimer"><strong>100% private.</strong> Your numbers stay in your browser, nothing is uploaded. Estimate only, not financial or tax advice.</p>
+<section class="tool-card calculator-card">
+<p class="section-label">Money Calculator</p>
+<h2>Hourly to Salary After Tax Calculator</h2>
+<p class="section-intro">Convert an hourly wage to yearly, monthly and weekly pay, then estimate take-home pay after federal tax and payroll tax. Answer tables included. No sign-up.</p>
+<form id="hourly-to-salary-after-tax-calculator-form" novalidate>
+<fieldset class="form-section"><legend>Your numbers</legend>
+<div class="tool-grid">
+<label>Hourly wage ($)
+<input class="tv-field" id="hourly-to-salary-after-tax-calculator-hourly" name="hourly" type="number" inputmode="decimal" step="any" value="20" aria-label="Hourly wage ($)"></label>
+<label>Hours per week
+<input class="tv-field" id="hourly-to-salary-after-tax-calculator-hours" name="hours" type="number" inputmode="decimal" step="any" value="40" aria-label="Hours per week"></label>
+<label>Filing status
+<select class="tv-field" id="hourly-to-salary-after-tax-calculator-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+<label>State tax rate estimate (%)
+<input class="tv-field" id="hourly-to-salary-after-tax-calculator-stateRate" name="stateRate" type="number" inputmode="decimal" step="any" value="0" aria-label="State tax rate estimate (%)"></label>
+</div>
+<div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
+<p class="form-error" id="hourly-to-salary-after-tax-calculator-error" hidden aria-live="polite"></p>
+</fieldset>
+</form>
+<div class="tool-result" id="hourly-to-salary-after-tax-calculator-result" aria-live="polite">
+<div class="result-total-first"><div class="label">Take-home pay per year</div><div class="amount" id="hourly-to-salary-after-tax-calculator-total">-</div><div class="per">after federal and payroll tax estimate</div></div>
+<p class="result-lede" id="hourly-to-salary-after-tax-calculator-lede"></p>
+<div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
+<div><dt>Gross yearly salary</dt><dd id="hourly-to-salary-after-tax-calculator-out-gross">-</dd></div><div><dt>Gross monthly pay</dt><dd id="hourly-to-salary-after-tax-calculator-out-monthly">-</dd></div><div><dt>Federal income tax estimate</dt><dd id="hourly-to-salary-after-tax-calculator-out-federal">-</dd></div><div><dt>Social Security and Medicare tax</dt><dd id="hourly-to-salary-after-tax-calculator-out-fica">-</dd></div><div><dt>Take-home pay per year</dt><dd id="hourly-to-salary-after-tax-calculator-out-takeHome">-</dd></div><div><dt>Take-home pay per month</dt><dd id="hourly-to-salary-after-tax-calculator-out-takeMonthly">-</dd></div></dl></div></div>
+<p><strong>Formula shown:</strong> Gross salary is hourly wage times hours per week times 52. Federal tax uses the 2026 standard deduction and brackets for a single, joint or head of household filer. Payroll tax is 7.65% in this estimate. State tax uses the rate you enter.</p>
+<p><strong>Worked example:</strong> Example: $20 an hour at 40 hours a week is $41,600 a year before tax. After federal and payroll tax for a single filer, take-home pay is about $35,000 a year before state tax.</p>
+<p><strong>Quick answer table, 40 hours a week:</strong> $15 an hour is $31,200 a year, $20 is $41,600, $25 is $52,000, $30 is $62,400, $40 is $83,200, all before tax.</p>
+</div>
+</section>
