@@ -7,11 +7,11 @@
 <fieldset class="form-section"><legend>Your numbers</legend>
 <div class="tool-grid">
 <label>Household size
-<input class="tv-field" id="snap-benefits-calculator-2027-size" name="size" type="number" inputmode="decimal" step="any" value="4" aria-label="Household size"></label>
+<input class="tv-field" id="snap-benefits-calculator-2027-size" name="size" type="number" inputmode="numeric" step="1" min="1" max="50" value="4" aria-label="Household size"></label>
 <label>Net monthly income after SNAP deductions ($)
-<input class="tv-field" id="snap-benefits-calculator-2027-net" name="net" type="number" inputmode="decimal" step="any" value="1000" aria-label="Net monthly income after SNAP deductions ($)"></label>
+<input class="tv-field" id="snap-benefits-calculator-2027-net" name="net" type="number" inputmode="decimal" step="any" min="0" value="1000" aria-label="Net monthly income after SNAP deductions ($)"></label>
 <label>Gross monthly income ($)
-<input class="tv-field" id="snap-benefits-calculator-2027-gross" name="gross" type="number" inputmode="decimal" step="any" value="2500" aria-label="Gross monthly income ($)"></label>
+<input class="tv-field" id="snap-benefits-calculator-2027-gross" name="gross" type="number" inputmode="decimal" step="any" min="0" value="2500" aria-label="Gross monthly income ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="snap-benefits-calculator-2027-error" hidden aria-live="polite"></p>
@@ -22,7 +22,7 @@
 <p class="result-lede" id="snap-benefits-calculator-2027-lede"></p>
 <div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
 <div><dt>Maximum allotment for household size</dt><dd id="snap-benefits-calculator-2027-out-max">-</dd></div><div><dt>Estimated monthly SNAP benefit</dt><dd id="snap-benefits-calculator-2027-out-benefit">-</dd></div><div><dt>Net income limit, 100% of poverty</dt><dd id="snap-benefits-calculator-2027-out-netLimit">-</dd></div><div><dt>Gross income limit, 130% of poverty</dt><dd id="snap-benefits-calculator-2027-out-grossLimit">-</dd></div></dl></div></div>
-<p><strong>Formula shown:</strong> Benefit is the maximum allotment for your household size minus 30% of net monthly income, rounded up, not below $0. FY 2027 maximums are $306 for 1, $562 for 2, $808 for 3, $1,023 for 4, $1,217 for 5, $1,463 for 6, $1,616 for 7 and $1,841 for 8, plus $225 per extra person up to the cap. Net income is after SNAP deductions, not your paycheck.</p>
+<p><strong>Formula shown:</strong> First, gross monthly income is checked against the gross income limit (130% of poverty) and net monthly income against the net income limit (100% of poverty). Over either limit, this federal estimate shows no benefit, though some states use broader eligibility rules. Within the limits, benefit is the maximum allotment for your household size minus 30% of net monthly income, rounded up, not below $0. FY 2027 maximums are $306 for 1, $562 for 2, $808 for 3, $1,023 for 4, $1,217 for 5, $1,463 for 6, $1,616 for 7 and $1,841 for 8, plus $225 per extra person up to the cap. Net income is after SNAP deductions, not your paycheck.</p>
 <p><strong>Worked example:</strong> Example: household of 4, net income $1,000. Thirty percent is $300, so the estimate is $1,023 minus $300, which is $723 a month.</p>
 
 </div>

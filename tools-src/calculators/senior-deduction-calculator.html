@@ -9,9 +9,9 @@
 <label>Filing status
 <select class="tv-field" id="senior-deduction-calculator-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
 <label>People age 65 or older on the return (1 or 2)
-<input class="tv-field" id="senior-deduction-calculator-people" name="people" type="number" inputmode="decimal" step="any" value="1" aria-label="People age 65 or older on the return (1 or 2)"></label>
+<input class="tv-field" id="senior-deduction-calculator-people" name="people" type="number" inputmode="numeric" min="1" max="2" step="1" value="1" aria-label="People age 65 or older on the return (1 or 2)"></label>
 <label>Modified adjusted gross income, MAGI ($)
-<input class="tv-field" id="senior-deduction-calculator-magi" name="magi" type="number" inputmode="decimal" step="any" value="60000" aria-label="Modified adjusted gross income, MAGI ($)"></label>
+<input class="tv-field" id="senior-deduction-calculator-magi" name="magi" type="number" inputmode="decimal" min="0" step="1000" value="60000" aria-label="Modified adjusted gross income, MAGI ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="senior-deduction-calculator-error" hidden aria-live="polite"></p>

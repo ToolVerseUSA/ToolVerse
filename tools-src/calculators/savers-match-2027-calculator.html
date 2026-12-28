@@ -9,9 +9,9 @@
 <label>Filing status
 <select class="tv-field" id="savers-match-2027-calculator-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
 <label>Modified adjusted gross income, MAGI ($)
-<input class="tv-field" id="savers-match-2027-calculator-magi" name="magi" type="number" inputmode="decimal" step="any" value="20000" aria-label="Modified adjusted gross income, MAGI ($)"></label>
+<input class="tv-field" id="savers-match-2027-calculator-magi" name="magi" type="number" inputmode="decimal" step="any" min="0" value="20000" aria-label="Modified adjusted gross income, MAGI ($)"></label>
 <label>Your 2027 retirement contribution ($)
-<input class="tv-field" id="savers-match-2027-calculator-contribution" name="contribution" type="number" inputmode="decimal" step="any" value="2000" aria-label="Your 2027 retirement contribution ($)"></label>
+<input class="tv-field" id="savers-match-2027-calculator-contribution" name="contribution" type="number" inputmode="decimal" step="any" min="0" value="2000" aria-label="Your 2027 retirement contribution ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="savers-match-2027-calculator-error" hidden aria-live="polite"></p>
@@ -22,7 +22,7 @@
 <p class="result-lede" id="savers-match-2027-calculator-lede"></p>
 <div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
 <div><dt>Match rate</dt><dd id="savers-match-2027-calculator-out-rate">-</dd></div><div><dt>Estimated Saver’s Match</dt><dd id="savers-match-2027-calculator-out-match">-</dd></div><div><dt>Contribution counted, up to $2,000</dt><dd id="savers-match-2027-calculator-out-eligible">-</dd></div></dl></div></div>
-<p><strong>Formula shown:</strong> The match is up to 50% of the first $2,000 of qualified retirement contributions, maximum $1,000 per person. Full 50% applies up to MAGI of $20,500 single, $30,750 head of household and $41,000 joint. It phases out to zero at $35,500, $53,250 and $71,000. This estimate reduces the rate in proportion to income through the phase-out range.</p>
+<p><strong>Formula shown:</strong> The match is up to 50% of the first $2,000 of qualified retirement contributions, maximum $1,000 per person. Full 50% applies up to MAGI of $20,500 single, $30,750 head of household and $41,000 joint. It phases out to zero at $35,500, $53,250 and $71,000. In the phase-out range, the reduction from 50% is 50 percentage points times the share of the range your MAGI has crossed, rounded down to a whole percentage point, per IRS Notice 2026-48. Example: single, MAGI $30,000 and a $2,000 contribution gives a 19% rate and a $380 match.</p>
 <p><strong>Worked example:</strong> Example: single, MAGI $20,000, contribution $2,000. The rate is 50%, so the match estimate is $1,000.</p>
 
 </div>

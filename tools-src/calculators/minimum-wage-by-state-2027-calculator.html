@@ -9,9 +9,9 @@
 <label>State raising minimum wage on Jan 1, 2027
 <select class="tv-field" id="minimum-wage-by-state-2027-calculator-state" name="state" aria-label="State raising minimum wage on Jan 1, 2027"><option value="AZ">Arizona</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="ME">Maine</option><option value="MI" selected>Michigan</option><option value="MN">Minnesota</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NJ">New Jersey</option><option value="OH">Ohio</option><option value="RI">Rhode Island</option><option value="SD">South Dakota</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option></select></label>
 <label>Hours per week
-<input class="tv-field" id="minimum-wage-by-state-2027-calculator-hours" name="hours" type="number" inputmode="decimal" step="any" value="40" aria-label="Hours per week"></label>
+<input class="tv-field" id="minimum-wage-by-state-2027-calculator-hours" name="hours" type="number" inputmode="decimal" min="0" max="168" step="1" value="40" aria-label="Hours per week"></label>
 <label>Your marginal tax rate for the raise (%)
-<input class="tv-field" id="minimum-wage-by-state-2027-calculator-taxRate" name="taxRate" type="number" inputmode="decimal" step="any" value="12" aria-label="Your marginal tax rate for the raise (%)"></label>
+<input class="tv-field" id="minimum-wage-by-state-2027-calculator-taxRate" name="taxRate" type="number" inputmode="decimal" min="0" max="100" step="1" value="12" aria-label="Your marginal tax rate for the raise (%)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="minimum-wage-by-state-2027-calculator-error" hidden aria-live="polite"></p>
