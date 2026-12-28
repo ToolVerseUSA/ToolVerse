@@ -50,12 +50,24 @@
     for (const input of inputs) {
       if (!input) continue;
       const raw = input.value.trim();
+      const isIncome = input.dataset.key === 'income' || input.name === 'income';
+      const isHours = input.dataset.key === 'hours' || input.name === 'hours';
+      const limit = isIncome ? calc.MAX_ANNUAL_GROSS : (isHours ? 168 : calc.MAX_MONEY);
       const number = Number(raw === '' ? 0 : raw);
-      if (!Number.isFinite(number) || number < 0 || number > calc.MAX_MONEY) {
-        return `${input.dataset.label || 'Each amount'} must be a number from $0 to $1,000,000.`;
+      if (!Number.isFinite(number) || number < 0 || number > limit) {
+        return isHours
+          ? `${input.dataset.label || 'Hours per week'} must be a number from 0 to 168.`
+          : `${input.dataset.label || 'Each amount'} must be a number from $0 to $${limit.toLocaleString('en-US')}.`;
       }
     }
     return '';
+  }
+
+  function clearResult(root) {
+    const result = root.querySelector('.tool-result') || root.closest('.calculator-card')?.querySelector('.tool-result');
+    if (!result) return;
+    result.innerHTML = '';
+    result.hidden = true;
   }
 
   function bindIncomeMode(root, modeSelector, hoursWrapSelector) {
@@ -70,8 +82,8 @@
   function scenarioFromOffer(form, offer) {
     const field = (name) => `[data-offer="${offer}"][data-key="${name}"]`;
     const mode = form.querySelector(field('income-mode')).value;
-    const annualGross = calc.annualizeIncome(value(form, field('income')), mode, value(form, field('hours')) || 40);
-    if (!Number.isFinite(annualGross)) return {error:`Enter a valid positive income and, for hourly pay, hours per week for Offer ${offer.toUpperCase()}.`};
+    const annualGross = calc.annualizeIncome(value(form, field('income')), mode, value(form, field('hours')));
+    if (!Number.isFinite(annualGross)) return {error:`Enter a valid positive income for Offer ${offer.toUpperCase()}, up to $10,000,000 a year, and hours per week from 1 to 168 for hourly pay.`};
     const scenario = calc.evaluateScenario({
       annualGross,
       state: form.querySelector(field('state')).value,
@@ -100,13 +112,21 @@
     if (!form) return;
     populateStates(form);
     ['a','b'].forEach((offer) => bindIncomeMode(form, `[data-offer="${offer}"][data-key="income-mode"]`, `[data-offer="${offer}"][data-hours-wrap]`));
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    let submitted = false;
+    const fail = (message) => { clearResult(form); return setError(form, message); };
+    const run = () => {
+      submitted = true;
+      for (const input of form.querySelectorAll('input[type="number"]')) {
+        const key = input.dataset.key;
+        if (key === 'relocation' || key === 'reserve') continue;
+        if (key === 'hours' && form.querySelector(`[data-offer="${input.dataset.offer}"][data-key="income-mode"]`).value !== 'hourly') continue;
+        if (input.value.trim() === '') return fail(`${input.dataset.label || 'Each amount'} must be entered. Enter 0 if none.`);
+      }
       const inputError = validateNumbers(form, 'input[type="number"]');
-      if (inputError) return setError(form, inputError);
+      if (inputError) return fail(inputError);
       const a = scenarioFromOffer(form, 'a');
       const b = scenarioFromOffer(form, 'b');
-      if (a.error || b.error) return setError(form, a.error || b.error);
+      if (a.error || b.error) return fail(a.error || b.error);
       setError(form, '');
       const difference = a.scenario.remaining - b.scenario.remaining;
       const winner = difference > 0 ? 'Offer A' : difference < 0 ? 'Offer B' : 'Neither scenario';
@@ -116,7 +136,9 @@
       const aBreakEven = Math.max(0, a.scenario.monthlyTakeHome - (a.scenario.debt + a.scenario.utilities + a.scenario.healthBenefits + a.scenario.transportation + a.scenario.otherExpenses));
       const bBreakEven = Math.max(0, b.scenario.monthlyTakeHome - (b.scenario.debt + b.scenario.utilities + b.scenario.healthBenefits + b.scenario.transportation + b.scenario.otherExpenses));
       setResult(form, `<h2>Monthly scenario comparison</h2><p class="result-lede">${comparison}</p><div class="result-grid">${scenarioCard('A', a)}${scenarioCard('B', b)}</div><div class="result-summary"><strong>Cash-flow break-even rent before a monthly deficit</strong><span>Offer A: ${money(aBreakEven)} · Offer B: ${money(bBreakEven)}</span></div><p class="result-note">This compares the costs and assumptions you entered. It does not decide which job to accept, price benefits, model local taxes, or guarantee a lease or employer outcome.</p>`, difference === 0 ? 'warning' : 'positive');
-    });
+    };
+    form.addEventListener('submit', (event) => { event.preventDefault(); run(); });
+    window.addEventListener('pageshow', () => { if (submitted) run(); });
   }
 
   function initFirstApartment() {

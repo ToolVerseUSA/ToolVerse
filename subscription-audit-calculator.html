@@ -68,6 +68,14 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
 .winner-box{border:1px solid rgba(134,239,172,.4);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(22,101,52,.15)}
 .warn-box{border:1px solid rgba(252,211,77,.45);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(120,84,5,.18)}
 .result table.compare{width:100%}
+#sub-result table.compare{table-layout:fixed;border-collapse:collapse}
+#sub-result table.compare th,#sub-result table.compare td{overflow-wrap:anywhere;vertical-align:top}
+@media(max-width:560px){#sub-result table.compare{font-size:.8rem}#sub-result table.compare th,#sub-result table.compare td{padding:6px 4px}
+#sub-result table.compare th:nth-child(1),#sub-result table.compare td:nth-child(1){width:28%}
+#sub-result table.compare th:nth-child(2),#sub-result table.compare td:nth-child(2){width:20%}
+#sub-result table.compare th:nth-child(3),#sub-result table.compare td:nth-child(3){width:17%}
+#sub-result table.compare th:nth-child(4),#sub-result table.compare td:nth-child(4){width:17%}
+#sub-result table.compare th:nth-child(5),#sub-result table.compare td:nth-child(5){width:18%}}
 </style></head>
 <body>
   <div class="wrap">
@@ -164,13 +172,14 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
   var resultEl = document.getElementById('sub-result');
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function money2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function addRow(name, cost, freq, used) {
     var wrap = document.createElement('div');
     wrap.className = 'dyn-row';
     wrap.innerHTML =
       '<div class="tool-grid">' +
       '<label>Subscription name<input type="text" class="s-name" placeholder="Streaming service" value="' + (name || '') + '"></label>' +
-      '<label>Cost ($)<input type="number" class="s-cost" inputmode="decimal" min="0" step="any" value="' + (cost == null ? '' : cost) + '"></label>' +
+      '<label>Cost ($)<input type="number" class="s-cost" inputmode="decimal" min="0" step="0.01" value="' + (cost == null ? '' : cost) + '"></label>' +
       '<label>Billing<select class="s-freq"><option value="monthly"' + (freq === 'monthly' ? ' selected' : '') + '>Monthly</option><option value="yearly"' + (freq === 'yearly' ? ' selected' : '') + '>Yearly</option></select></label>' +
       '<label>Last used<select class="s-used">' +
       '<option value="week"' + (used === 'week' ? ' selected' : '') + '>This week</option>' +
@@ -188,16 +197,21 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
 
   document.getElementById('sub-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var subs = [];
+    var subs = [], problem = '';
     rowsEl.querySelectorAll('.dyn-row').forEach(function (row, i) {
-      var cost = parseFloat(row.querySelector('.s-cost').value) || 0;
-      if (cost <= 0) return;
+      if (problem) return;
+      var rawCost = row.querySelector('.s-cost').value.trim();
+      var rowName = row.querySelector('.s-name').value.trim();
+      if (rawCost === '' && rowName === '') return;
+      var cost = Number(rawCost);
+      if (rawCost === '' || !isFinite(cost) || cost <= 0) { problem = 'Enter a cost above $0 for ' + esc(rowName || ('Subscription ' + (i + 1))) + ', or remove that row.'; return; }
       var freq = row.querySelector('.s-freq').value;
       var used = row.querySelector('.s-used').value;
       var name = row.querySelector('.s-name').value.trim() || ('Subscription ' + (i + 1));
       var yearly = freq === 'monthly' ? cost * 12 : cost;
       subs.push({ name: name, freq: freq, cost: cost, used: used, yearly: yearly, monthly: yearly / 12, waste: (used === 'rarely' || used === 'forgot') });
     });
+    if (problem) { resultEl.hidden = false; resultEl.innerHTML = '<p>' + problem + '</p>'; return; }
     if (!subs.length) {
       resultEl.hidden = false;
       resultEl.innerHTML = '<p>Add at least one subscription with a cost above $0 to run the audit.</p>';
@@ -209,11 +223,11 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
     var waste = subs.filter(function (x) { return x.waste; });
     var wasteYearly = waste.reduce(function (s, x) { return s + x.yearly; }, 0);
     var rowsHtml = subs.map(function (x) {
-      return '<tr><td>' + x.name + '</td><td>' + (x.freq === 'monthly' ? money2(x.cost) + '/mo' : money2(x.cost) + '/yr') + '</td><td>' + money2(x.monthly) + '</td><td>' + money2(x.yearly) + '</td><td>' + (x.waste ? 'Likely waste' : 'In use') + '</td></tr>';
+      return '<tr><td>' + esc(x.name) + '</td><td>' + (x.freq === 'monthly' ? money2(x.cost) + '/mo' : money2(x.cost) + '/yr') + '</td><td>' + money2(x.monthly) + '</td><td>' + money2(x.yearly) + '</td><td>' + (x.waste ? 'Likely waste' : 'In use') + '</td></tr>';
     }).join('');
     var wasteHtml = waste.length
       ? '<div class="warn-box"><strong>Potential yearly savings: ' + money(wasteYearly) + '.</strong> These look like money leaks, you marked them rarely used or forgotten:<ul>' +
-        waste.map(function (x) { return '<li>' + x.name + ', ' + money2(x.yearly) + ' per year</li>'; }).join('') + '</ul><p>Cancelling is your call, check for annual contracts or content you would lose first.</p></div>'
+        waste.map(function (x) { return '<li>' + esc(x.name) + ', ' + money2(x.yearly) + ' per year</li>'; }).join('') + '</ul><p>Cancelling is your call, check for annual contracts or content you would lose first.</p></div>'
       : '<div class="winner-box"><strong>No obvious money leaks.</strong> Everything on your list is something you report using this week or this month.</div>';
     resultEl.hidden = false;
     resultEl.innerHTML =
@@ -224,6 +238,9 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
       wasteHtml +
       '<table class="compare"><thead><tr><th>Subscription</th><th>Billing</th><th>Monthly cost</th><th>Yearly cost</th><th>Status</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
       '<p>Yearly billing is divided by 12 to compare everything monthly. Estimates use the prices you entered, check each provider for your actual current price.</p>';
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !resultEl.hidden) document.getElementById('sub-form').requestSubmit();
   });
 })();
 

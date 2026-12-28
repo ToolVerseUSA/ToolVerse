@@ -75,7 +75,7 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
     <section class="hero"><div class="breadcrumbs"><a href="index.html">ToolVerse</a><span>›</span>Savings Challenge Tracker</div><div class="eyebrow">Savings habit tool</div><h1>Savings Challenge Tracker: 100-Envelope & 52-Week</h1><p class="lede">Pick a challenge and tap each envelope or week as you deposit it. Your totals, progress bar, and projected finish date update as you go, and your progress is saved in this browser.</p></section>
     <div class="grid"><main class="main-card prose"><div class="disclaimer"><strong>Planning information only.</strong> Totals and projections are planning estimates based on the deposits you mark, not financial advice, tax advice, or a guarantee that a challenge pace will fit your budget. Only deposit money you can afford to set aside.</div>
 
-      <section class="tool-card" aria-labelledby="sav-tool-title"><h2 id="sav-tool-title">Track your challenge</h2><p class="stateless">Pick a challenge, set your start date, then tap each envelope or week as you deposit it. Progress saves automatically in this browser.</p><form id="sav-form" novalidate><div class="tool-grid"><label for="sav-type">Challenge<select id="sav-type"><option value="env">100-Envelope Challenge (save $5,050)</option><option value="w52">52-Week Challenge, classic (save $1,378)</option><option value="w52r">52-Week Challenge, reversed (save $1,378)</option></select></label><label for="sav-start">Start date<input id="sav-start" type="date"></label></div><div class="tool-actions"><button class="button secondary" type="button" id="sav-reset">Reset this challenge</button></div></form><div id="sav-grid" class="challenge-grid" aria-label="Challenge tracker grid"></div><div class="result" id="sav-stats" hidden aria-live="polite"></div></section>
+      <section class="tool-card" aria-labelledby="sav-tool-title"><h2 id="sav-tool-title">Track your challenge</h2><p class="stateless">Pick a challenge, set your start date, then tap each envelope or week as you deposit it. Progress saves automatically in this browser.</p><form id="sav-form" novalidate><div class="tool-grid"><label for="sav-type">Challenge<select id="sav-type"><option value="env">100-Envelope Challenge (save $5,050)</option><option value="w52">52-Week Challenge, classic (save $1,378)</option><option value="w52r">52-Week Challenge, reversed (save $1,378)</option></select></label><label for="sav-start">Start date<input id="sav-start" type="date"></label></div><div class="tool-actions"><button class="button secondary" type="button" id="sav-reset">Reset this challenge</button></div></form><p class="result-note">Keyboard: Tab to the grid, use arrow keys to move between cells, Enter or Space to mark one saved.</p><div id="sav-grid" class="challenge-grid" role="group" aria-label="Challenge tracker grid"></div><div class="result" id="sav-stats" hidden aria-live="polite"></div></section>
 
 
       <h2>How the challenges work</h2><p>In the <strong>100-envelope challenge</strong>, you label 100 envelopes 1 to 100, draw one at a time, and deposit the amount on it. Because 1 + 2 + … + 100 = 5,050, finishing every envelope saves exactly $5,050. In the <strong>52-week challenge</strong>, you deposit $1 in week 1, $2 in week 2, and so on up to $52, a total of $1,378. The reversed version starts at $52 and steps down, which suits people whose income is stronger at the start of the year.</p>
@@ -189,12 +189,33 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
         b.innerHTML = ch.cell(i);
         b.setAttribute('aria-pressed', marked[i] ? 'true' : 'false');
         b.setAttribute('aria-label', ch.label + ' item ' + (i + 1) + ', ' + money(ch.amount(i)) + (marked[i] ? ', saved' : ', not saved yet'));
+        b.tabIndex = i === 0 ? 0 : -1;
+        b.addEventListener('keydown', function (e) {
+          var cols = Math.max(1, Math.round(grid.clientWidth / (b.offsetWidth + 8)));
+          var next = null;
+          if (e.key === 'ArrowRight') next = i + 1;
+          else if (e.key === 'ArrowLeft') next = i - 1;
+          else if (e.key === 'ArrowDown') next = i + cols;
+          else if (e.key === 'ArrowUp') next = i - cols;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = ch.count - 1;
+          if (next === null) return;
+          e.preventDefault();
+          next = Math.max(0, Math.min(ch.count - 1, next));
+          var cells = grid.querySelectorAll('.challenge-cell');
+          cells.forEach(function (c) { c.tabIndex = -1; });
+          cells[next].tabIndex = 0;
+          cells[next].focus();
+        });
         b.addEventListener('click', function () {
           var cur = load(type);
           var idx = cur.marked.indexOf(i);
           if (idx >= 0) cur.marked.splice(idx, 1); else cur.marked.push(i);
           save(type, cur);
           render();
+          var cells = grid.querySelectorAll('.challenge-cell');
+          cells.forEach(function (c) { c.tabIndex = -1; });
+          if (cells[i]) { cells[i].tabIndex = 0; cells[i].focus({ preventScroll: true }); }
         });
         grid.appendChild(b);
       })(i);
@@ -235,6 +256,7 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
       render();
     }
   });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) render(); });
   render();
 })();
 

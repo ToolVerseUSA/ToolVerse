@@ -19,11 +19,11 @@
 <label>Payment per installment ($)
 <input class="tv-field" id="bnpl-installment" name="installment" type="number" inputmode="decimal" step="any" min="0" aria-label="Payment per installment in dollars"></label>
 <label>Installments left
-<input class="tv-field" id="bnpl-count" name="count" type="number" inputmode="numeric" step="1" min="1" value="4" aria-label="Installments left"></label>
+<input class="tv-field" id="bnpl-count" name="count" type="number" inputmode="numeric" step="1" min="1" max="520" value="4" aria-label="Installments left"></label>
 <label>How often?
 <select class="tv-field" id="bnpl-frequency" aria-label="Payment frequency">
 <option value="14">Every 2 weeks</option>
-<option value="30">Every month</option>
+<option value="30">Every month, same calendar day</option>
 </select></label>
 <label>Next due date
 <input class="tv-field" id="bnpl-due" name="due" type="date" aria-label="Next due date"></label>
@@ -52,7 +52,9 @@
 </dl></div>
 </div>
 <p class="result-lede" id="bnpl-warning" hidden><strong>Heads up:</strong> two or more payments land within 3 days of each other. Plan for that week now.</p>
+<p class="result-lede" id="bnpl-amount-warning" hidden></p>
 <h3>Upcoming payments</h3>
+<p id="bnpl-schedule-count"></p>
 <ul id="bnpl-schedule"></ul>
 <h3>Your loans</h3>
 <ul id="bnpl-list"></ul>

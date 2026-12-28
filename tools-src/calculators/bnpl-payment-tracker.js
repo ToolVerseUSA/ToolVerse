@@ -1,6 +1,11 @@
 /* BNPL Payment Tracker, ToolVerse.
    Loans are stored only in this browser (localStorage). Nothing is
-   uploaded. Schedule math is date-based; no random numbers are used. */
+   uploaded. Schedule math is date-based; no random numbers are used.
+   Monthly payments fall on the same calendar day each month, clamped
+   to the last day of a shorter month (Jan 31, then Feb 28, then Mar 31).
+   The schedule always totals the amount left: when the installments do
+   not add up to the balance, the final payment is adjusted and a
+   warning is shown. */
 (function () {
   'use strict';
   var form = document.getElementById('bnpl-form');
@@ -8,6 +13,7 @@
 
   var STORE_KEY = 'tv-bnpl-loans-v1';
   var DAY = 24 * 60 * 60 * 1000;
+  var MAX_COUNT = 520;
 
   var providerEl = document.getElementById('bnpl-provider');
   var amountEl = document.getElementById('bnpl-amount');
@@ -26,6 +32,8 @@
   var nextProviderEl = document.getElementById('bnpl-next-provider');
   var nextAmountEl = document.getElementById('bnpl-next-amount');
   var warnEl = document.getElementById('bnpl-warning');
+  var amountWarnEl = document.getElementById('bnpl-amount-warning');
+  var scheduleCountEl = document.getElementById('bnpl-schedule-count');
   var scheduleEl = document.getElementById('bnpl-schedule');
   var listEl = document.getElementById('bnpl-list');
   var tracked = false;
@@ -44,12 +52,30 @@
   function dateStr(d) {
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
   }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function parseDate(s) {
-    var parts = s.split('-');
-    return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    var parts = String(s || '').split('-');
+    if (parts.length !== 3) return null;
+    var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    return isNaN(d.getTime()) ? null : d;
   }
   function addDays(d, n) {
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  // Same calendar day, `months` months after `d`. The day is clamped to
+  // the last day of a shorter month, and because each date is worked out
+  // from the original due date, Jan 31 gives Feb 28 then Mar 31 again.
+  function addMonthsClamped(d, months) {
+    var target = new Date(d.getFullYear(), d.getMonth() + months, 1);
+    var lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    return new Date(target.getFullYear(), target.getMonth(), Math.min(d.getDate(), lastDay));
+  }
+  function roundCents(n) {
+    return Math.round(n * 100) / 100;
   }
 
   function load() {
@@ -63,20 +89,49 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(loans)); } catch (e) { /* storage full/blocked, tracker still works for this visit */ }
   }
 
+  // All installments for one loan, starting at its next due date.
+  // Frequency 30 is the stored value for monthly (kept so saved loans
+  // still work); monthly now means the same calendar day, not 30 days.
+  // The final payment is adjusted so the schedule totals the amount
+  // left, even when count times installment does not match it.
   function loanSchedule(loan) {
-    // All installments for one loan, starting at its next due date.
     var out = [];
-    var d = parseDate(loan.due);
-    var step = loan.frequency === 30 ? 30 : 14;
-    var remaining = loan.amount;
-    for (var i = 0; i < loan.count; i++) {
-      var amt = Math.min(loan.installment, remaining);
+    var start = parseDate(loan.due);
+    if (!start) return out;
+    var monthly = loan.frequency === 30;
+    var remaining = roundCents(loan.amount);
+    var count = Math.min(MAX_COUNT, Math.max(1, Math.round(loan.count) || 1));
+    for (var i = 0; i < count && remaining > 0; i++) {
+      var isLast = i === count - 1;
+      var amt = isLast ? remaining : Math.min(loan.installment, remaining);
+      amt = roundCents(amt);
       if (amt <= 0) break;
-      out.push({ date: new Date(d.getTime()), amount: amt, provider: loan.provider });
-      remaining = Math.round((remaining - amt) * 100) / 100;
-      d = addDays(d, step);
+      out.push({
+        date: monthly ? addMonthsClamped(start, i) : addDays(start, 14 * i),
+        amount: amt,
+        provider: loan.provider
+      });
+      remaining = roundCents(remaining - amt);
     }
     return out;
+  }
+
+  // Warning text when installments do not add up to the balance, else ''.
+  function amountWarning(loan, schedule) {
+    var planned = roundCents(loan.installment * loan.count);
+    if (Math.abs(planned - loan.amount) < 0.01) return '';
+    var last = schedule.length ? schedule[schedule.length - 1].amount : 0;
+    if (planned < loan.amount) {
+      return 'Check the amounts for ' + loan.provider + ': ' + loan.count + ' payments of ' +
+        money(loan.installment) + ' add up to ' + money(planned) + ', but the amount left is ' +
+        money(loan.amount) + '. The final payment has been adjusted to ' + money(last) +
+        ' so the schedule totals ' + money(loan.amount) + '.';
+    }
+    return 'Check the amounts for ' + loan.provider + ': ' + loan.count + ' payments of ' +
+      money(loan.installment) + ' add up to ' + money(planned) + ', more than the ' +
+      money(loan.amount) + ' left. The schedule ends after ' + schedule.length +
+      ' payment' + (schedule.length === 1 ? '' : 's') + ' with a final payment of ' +
+      money(last) + ', totaling ' + money(loan.amount) + '.';
   }
 
   function render() {
@@ -90,9 +145,13 @@
     var due7 = 0;
     var due30 = 0;
     var all = [];
+    var warnings = [];
     loans.forEach(function (loan) {
       total += loan.amount;
-      loanSchedule(loan).forEach(function (p) {
+      var schedule = loanSchedule(loan);
+      var warning = amountWarning(loan, schedule);
+      if (warning) warnings.push(warning);
+      schedule.forEach(function (p) {
         all.push(p);
         if (p.date <= in7) due7 += p.amount;
         if (p.date <= in30) due30 += p.amount;
@@ -100,12 +159,18 @@
     });
     all.sort(function (a, b) { return a.date - b.date; });
 
+    if (amountWarnEl) {
+      amountWarnEl.textContent = warnings.join(' ');
+      amountWarnEl.hidden = warnings.length === 0;
+    }
+
     if (loans.length === 0) {
       ledeEl.textContent = 'No loans added yet. Add your first loan above.';
       totalEl.textContent = '-'; weekEl.textContent = '-'; monthEl.textContent = '-';
       loansEl.textContent = '0';
       nextDateEl.textContent = '-'; nextProviderEl.textContent = '-'; nextAmountEl.textContent = '-';
       warnEl.hidden = true;
+      if (scheduleCountEl) scheduleCountEl.textContent = '';
       scheduleEl.innerHTML = '';
       listEl.innerHTML = '';
       return;
@@ -129,16 +194,22 @@
     }
     warnEl.hidden = !crowded;
 
+    // Show every upcoming payment, not just the first few.
+    if (scheduleCountEl) {
+      scheduleCountEl.textContent = 'Showing all ' + all.length + ' upcoming payment' +
+        (all.length === 1 ? '' : 's') + ', totaling ' + money(total) + '.';
+    }
     var schedHtml = '';
-    all.slice(0, 12).forEach(function (p) {
-      schedHtml += '<li>' + dateStr(p.date) + ', ' + p.provider + ', ' + money(p.amount) + '</li>';
+    all.forEach(function (p) {
+      schedHtml += '<li>' + dateStr(p.date) + ', ' + escapeHtml(p.provider) + ', ' + money(p.amount) + '</li>';
     });
     scheduleEl.innerHTML = schedHtml;
 
     var listHtml = '';
     loans.forEach(function (loan) {
-      listHtml += '<li>' + loan.provider + ', ' + money(loan.amount) + ' left, ' + money(loan.installment) + ' x ' + loan.count + ', next due ' + dateStr(parseDate(loan.due)) +
-        ' <button type="button" data-remove="' + loan.id + '">Remove</button></li>';
+      var due = parseDate(loan.due);
+      listHtml += '<li>' + escapeHtml(loan.provider) + ', ' + money(loan.amount) + ' left, ' + money(loan.installment) + ' x ' + loan.count + ', next due ' + (due ? dateStr(due) : 'date not set') +
+        ' <button type="button" data-remove="' + escapeHtml(loan.id) + '">Remove</button></li>';
     });
     listEl.innerHTML = listHtml;
   }
@@ -157,24 +228,24 @@
     var installment = parseFloat(installmentEl.value);
     var count = parseInt(countEl.value, 10);
     var due = dueEl.value;
-    if (isNaN(amount) || amount <= 0) {
-      errorEl.textContent = 'Enter the amount left to pay (more than $0).';
+    function fail(message) {
+      errorEl.textContent = message;
       errorEl.hidden = false;
+    }
+    if (!isFinite(amount) || amount <= 0) {
+      fail('Enter the amount left to pay (more than $0).');
       return;
     }
-    if (isNaN(installment) || installment <= 0) {
-      errorEl.textContent = 'Enter the payment per installment (more than $0).';
-      errorEl.hidden = false;
+    if (!isFinite(installment) || installment <= 0) {
+      fail('Enter the payment per installment (more than $0).');
       return;
     }
-    if (isNaN(count) || count < 1) {
-      errorEl.textContent = 'Enter at least 1 installment left.';
-      errorEl.hidden = false;
+    if (!isFinite(count) || count < 1 || count > MAX_COUNT) {
+      fail('Enter installments left, from 1 to ' + MAX_COUNT + '.');
       return;
     }
-    if (!due) {
-      errorEl.textContent = 'Pick the next due date.';
-      errorEl.hidden = false;
+    if (!due || !parseDate(due)) {
+      fail('Pick the next due date.');
       return;
     }
     errorEl.hidden = true;
@@ -184,8 +255,8 @@
     loans.push({
       id: 'loan-' + Date.now() + '-' + idCounter,
       provider: providerEl.value,
-      amount: Math.round(amount * 100) / 100,
-      installment: Math.round(installment * 100) / 100,
+      amount: roundCents(amount),
+      installment: roundCents(installment),
       count: count,
       frequency: parseInt(freqEl.value, 10),
       due: due
@@ -201,5 +272,8 @@
     render();
   });
 
+  // Back button and bfcache restore: re-render from saved loans so the
+  // schedule on screen always matches the stored data.
+  window.addEventListener('pageshow', render);
   render();
 })();

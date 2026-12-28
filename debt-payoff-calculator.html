@@ -75,7 +75,7 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
     <section class="hero"><div class="breadcrumbs"><a href="index.html">ToolVerse</a><span>›</span>Debt Payoff Calculator</div><div class="eyebrow">Debt planning tool</div><h1>Debt Payoff Calculator: Snowball vs Avalanche</h1><p class="lede">Enter your balances, APRs, and minimum payments once, then compare a snowball plan against an avalanche plan month by month, with payoff dates and total interest for each.</p></section>
     <div class="grid"><main class="main-card prose"><div class="disclaimer"><strong>Planning information only.</strong> Payoff dates and interest totals are planning estimates from the balances, APRs, and payments you enter, not financial advice, tax advice, or a guarantee of any result. Creditors calculate interest and post payments in different ways, so real outcomes will differ.</div>
 
-      <section class="tool-card" aria-labelledby="debt-tool-title"><h2 id="debt-tool-title">Compare snowball vs avalanche with your debts</h2><p class="stateless">Add each debt with its balance, APR, and minimum payment. Everything runs in your browser, no account, nothing uploaded.</p><form id="debt-form" novalidate><div id="debt-rows"></div><div class="tool-actions"><button class="button secondary" type="button" id="debt-add">+ Add another debt</button></div><div class="tool-grid"><label for="debt-extra">Extra payment toward payoff ($/month)<input id="debt-extra" inputmode="decimal" min="0" step="any" type="number" value="150"></label></div><div class="tool-actions"><button class="button" type="submit">Compare payoff plans</button></div></form><div class="result" id="debt-result" hidden aria-live="polite"></div></section>
+      <section class="tool-card" aria-labelledby="debt-tool-title"><h2 id="debt-tool-title">Compare snowball vs avalanche with your debts</h2><p class="stateless">Add each debt with its balance, APR, and minimum payment. Everything runs in your browser, no account, nothing uploaded.</p><form id="debt-form" novalidate><div id="debt-rows"></div><div class="tool-actions"><button class="button secondary" type="button" id="debt-add">+ Add another debt</button></div><div class="tool-grid"><label for="debt-extra">Extra payment toward payoff ($/month)<input id="debt-extra" inputmode="decimal" min="0" step="10" type="number" value="150"></label></div><div class="tool-actions"><button class="button" type="submit">Compare payoff plans</button></div></form><div class="result" id="debt-result" hidden aria-live="polite"></div></section>
 
 
       <h2>How the two methods work</h2><p>Both methods pay the minimum on every debt and aim every spare dollar at one target debt. They only differ in how the target is chosen. The <strong>snowball</strong> method targets the smallest balance first, so early wins arrive quickly and freed payments roll into the next debt. The <strong>avalanche</strong> method targets the highest APR first, which usually lowers total interest because the most expensive balance shrinks first.</p>
@@ -164,15 +164,17 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
   var rowsEl = document.getElementById('debt-rows');
   var resultEl = document.getElementById('debt-result');
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fail(msg) { resultEl.hidden = false; resultEl.innerHTML = '<p>' + msg + '</p>'; }
   function addRow(name, bal, apr, min) {
     var wrap = document.createElement('div');
     wrap.className = 'dyn-row';
     wrap.innerHTML =
       '<div class="tool-grid">' +
       '<label>Debt name<input type="text" class="d-name" placeholder="Credit card" value="' + (name || '') + '"></label>' +
-      '<label>Balance ($)<input type="number" class="d-bal" inputmode="decimal" min="0" step="any" value="' + (bal == null ? '' : bal) + '"></label>' +
-      '<label>APR (%)<input type="number" class="d-apr" inputmode="decimal" min="0" step="any" value="' + (apr == null ? '' : apr) + '"></label>' +
-      '<label>Minimum payment ($/mo)<input type="number" class="d-min" inputmode="decimal" min="0" step="any" value="' + (min == null ? '' : min) + '"></label>' +
+      '<label>Balance ($)<input type="number" class="d-bal" inputmode="decimal" min="0" step="10" value="' + (bal == null ? '' : bal) + '"></label>' +
+      '<label>APR (%)<input type="number" class="d-apr" inputmode="decimal" min="0" max="100" step="0.1" value="' + (apr == null ? '' : apr) + '"></label>' +
+      '<label>Minimum payment ($/mo)<input type="number" class="d-min" inputmode="decimal" min="0" step="5" value="' + (min == null ? '' : min) + '"></label>' +
       '</div><button type="button" class="button secondary row-remove">Remove this debt</button>';
     wrap.querySelector('.row-remove').addEventListener('click', function () { wrap.remove(); });
     rowsEl.appendChild(wrap);
@@ -217,7 +219,7 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
       return '<div class="warn-box"><strong>' + title + ': does not pay off.</strong> At these payments the balance does not clear within 50 years. A minimum payment may be at or below the monthly interest. Consider a higher extra payment or check the never-payoff note below.</div>';
     }
     var pct = Math.max(4, Math.round(r.totalInterest / maxInterest * 100));
-    var lis = r.order.map(function (o) { return '<li>' + o.name + ', clear in month ' + o.month + '</li>'; }).join('');
+    var lis = r.order.map(function (o) { return '<li>' + esc(o.name) + ', clear in month ' + o.month + '</li>'; }).join('');
     return '<h3>' + title + '</h3>' +
       '<div class="tv-stat-grid">' +
       '<div class="tv-stat"><b>' + r.months + ' months</b><span>until debt-free</span></div>' +
@@ -229,20 +231,25 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
 
   document.getElementById('debt-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var debts = [];
+    var debts = [], problem = '';
     rowsEl.querySelectorAll('.dyn-row').forEach(function (row, i) {
-      var bal = parseFloat(row.querySelector('.d-bal').value) || 0;
-      var apr = parseFloat(row.querySelector('.d-apr').value) || 0;
-      var min = parseFloat(row.querySelector('.d-min').value) || 0;
+      if (problem) return;
+      var rawBal = row.querySelector('.d-bal').value.trim();
+      var rawApr = row.querySelector('.d-apr').value.trim();
+      var rawMin = row.querySelector('.d-min').value.trim();
       var name = row.querySelector('.d-name').value.trim() || ('Debt ' + (i + 1));
-      if (bal > 0) debts.push({ name: name, balance: bal, apr: apr, min: min });
+      if (rawBal === '' && rawApr === '' && rawMin === '') return;
+      var bal = Number(rawBal), apr = Number(rawApr), min = Number(rawMin);
+      if (rawBal === '' || !isFinite(bal) || bal <= 0) problem = 'Enter a balance above $0 for ' + esc(name) + ', or remove that debt row.';
+      else if (rawApr === '' || !isFinite(apr) || apr < 0 || apr > 100) problem = 'APR for ' + esc(name) + ' must be from 0% to 100%.';
+      else if (rawMin === '' || !isFinite(min) || min < 0) problem = 'Minimum payment for ' + esc(name) + ' must be $0 or more.';
+      else debts.push({ name: name, balance: bal, apr: apr, min: min });
     });
-    var extra = parseFloat(document.getElementById('debt-extra').value) || 0;
-    if (!debts.length) {
-      resultEl.hidden = false;
-      resultEl.innerHTML = '<p>Add at least one debt with a balance above $0 to run the comparison.</p>';
-      return;
-    }
+    if (problem) { fail(problem); return; }
+    var rawExtra = document.getElementById('debt-extra').value.trim();
+    var extra = Number(rawExtra);
+    if (rawExtra === '' || !isFinite(extra) || extra < 0) { fail('Extra payment must be $0 or more. Enter 0 if you cannot pay extra.'); return; }
+    if (!debts.length) { fail('Add at least one debt with a balance above $0 to run the comparison.'); return; }
     var snow = simulate(debts, extra, 'snowball');
     var aval = simulate(debts, extra, 'avalanche');
     var clearedInts = [snow, aval].filter(function (r) { return r.cleared; }).map(function (r) { return r.totalInterest; });
@@ -264,6 +271,9 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
     resultEl.hidden = false;
     resultEl.innerHTML = winner + methodCard('Snowball (smallest balance first)', snow, maxI) + methodCard('Avalanche (highest APR first)', aval, maxI) +
       '<p>Simulation: interest accrues monthly at APR ÷ 12, minimums are paid on every debt, then your extra payment and any freed minimums roll into the target debt. Estimates only, your creditors’ posting dates and fees can change real results.</p>';
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !resultEl.hidden) document.getElementById('debt-form').requestSubmit();
   });
 })();
 

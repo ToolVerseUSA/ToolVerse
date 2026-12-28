@@ -31,6 +31,10 @@
     if (!error) return;
     error.textContent = message || '';
     error.hidden = !message;
+    if (message) {
+      const result = root.querySelector('.tool-result') || root.closest('.calculator-card')?.querySelector('.tool-result');
+      if (result) { result.innerHTML = ''; result.hidden = true; }
+    }
   }
 
   function setResult(root, html, tone) {
@@ -45,11 +49,21 @@
   function validateNumbers(root, selector = 'input[type="number"]') {
     for (const input of root.querySelectorAll(selector)) {
       const raw = input.value.trim();
-      const numeric = Number(raw === '' ? 0 : raw);
+      const label = input.dataset.label || 'Each amount';
+      if (raw === '') return `${label} is required. Enter a value.`;
+      const numeric = Number(raw);
       const limit = Number(input.max || calc.MAX_MONEY);
       const min = Number(input.min || 0);
+      const name = input.name || '';
+      const range = /rate|percent/.test(name) ? `${min}% to ${limit}%`
+        : /term|years/.test(name) ? `${min} to ${limit} years`
+        : /months/.test(name) ? `${min} to ${limit} months`
+        : `${money(min)} to ${money(limit)}`;
       if (!Number.isFinite(numeric) || numeric < min || numeric > limit) {
-        return `${input.dataset.label || 'Each amount'} must be a number from ${money(min)} to ${money(limit)}.`;
+        return `${label} must be a number from ${range}.`;
+      }
+      if (input.step === '1' && !Number.isInteger(numeric)) {
+        return `${label} must be a whole number from ${range}.`;
       }
     }
     return '';
@@ -103,6 +117,11 @@
   function initMortgagePayment() {
     const form = byId('mortgage-payment-form');
     if (!form) return;
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      const result = form.closest('.calculator-card')?.querySelector('.tool-result');
+      if (result && !result.hidden) form.requestSubmit();
+    });
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const error = validateNumbers(form);
@@ -197,8 +216,7 @@
   function initRentVsBuy() {
     const form = byId('rent-vs-buy-form');
     if (!form) return;
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    function calculate() {
       const error = validateNumbers(form);
       if (error) return setError(form, error);
       const price = value(form, '[name="home-price"]');
@@ -207,23 +225,45 @@
       if (down > price) return setError(form, 'Down payment cannot be greater than the home price.');
       const yearsHeld = Math.max(1, Math.min(30, Math.round(value(form, '[name="years-held"]'))));
       const months = yearsHeld * 12;
-      const owner = allInPayment({price, downPayment:down, rate:value(form, '[name="interest-rate"]'), years:value(form, '[name="loan-term"]'), propertyTax:value(form, '[name="property-tax"]'), insurance:value(form, '[name="insurance"]'), hoa:value(form, '[name="hoa"]'), maintenance:value(form, '[name="maintenance"]'), mortgageInsurance:value(form, '[name="mortgage-insurance"]')});
+      const loanTermYears = Math.max(1, Math.min(50, Math.round(value(form, '[name="loan-term"]'))));
+      const loanMonths = loanTermYears * 12;
+      const owner = allInPayment({price, downPayment:down, rate:value(form, '[name="interest-rate"]'), years:loanTermYears, propertyTax:value(form, '[name="property-tax"]'), insurance:value(form, '[name="insurance"]'), hoa:value(form, '[name="hoa"]'), maintenance:value(form, '[name="maintenance"]'), mortgageInsurance:value(form, '[name="mortgage-insurance"]')});
       const closing = value(form, '[name="closing-costs"]');
       const rent = value(form, '[name="rent"]');
       const renterInsurance = value(form, '[name="renter-insurance"]');
       const rentIncrease = Math.max(0, Math.min(20, value(form, '[name="rent-increase"]'))) / 100;
       const ownershipIncrease = Math.max(0, Math.min(20, value(form, '[name="ownership-increase"]'))) / 100;
+      // Principal, interest and mortgage insurance are fixed loan payments.
+      // They stop once the loan term ends, even when the comparison period
+      // runs longer. Taxes, insurance, HOA dues and maintenance continue
+      // for the whole period and rise with the ownership-cost assumption.
+      const loanPayment = owner.principalInterest + owner.mortgageInsurance;
+      const recurringOwnerCost = owner.total - loanPayment;
       let rentingCash = value(form, '[name="rental-move-in"]');
       let ownerCash = down + closing;
       for (let year = 0; year < yearsHeld; year += 1) {
         rentingCash += (rent + renterInsurance) * 12 * Math.pow(1 + rentIncrease, year);
-        ownerCash += owner.total * 12 * Math.pow(1 + ownershipIncrease, year);
+        const loanMonthsThisYear = Math.max(0, Math.min(12, loanMonths - year * 12));
+        ownerCash += recurringOwnerCost * 12 * Math.pow(1 + ownershipIncrease, year);
+        ownerCash += loanPayment * loanMonthsThisYear;
       }
-      const amortized = amortization(owner.loan, value(form, '[name="interest-rate"]'), value(form, '[name="loan-term"]'), months);
+      const amortized = amortization(owner.loan, value(form, '[name="interest-rate"]'), loanTermYears, months);
       const difference = ownerCash - rentingCash;
       setError(form, '');
       const yearWord = yearsHeld === 1 ? 'year' : 'years';
-      setResult(form, `<h2>${yearsHeld}-year cash-flow comparison</h2><p class="result-lede">Based only on the assumptions entered, buying has ${difference > 0 ? 'a higher' : difference < 0 ? 'a lower' : 'the same'} estimated cash outlay by ${money(Math.abs(difference))} over ${yearsHeld} ${yearWord}.</p><div class="result-grid">${card('Buying scenario', [['Up-front down payment',money(down)],['Entered closing costs',money(closing)],['Initial all-in monthly cost',money(owner.total)],['Cumulative cash paid',money(ownerCash)],['Mortgage principal paid',money(amortized.principalPaid)],['Estimated loan balance',money(amortized.balance)]])}${card('Renting scenario', [['Initial move-in cash',money(value(form, '[name="rental-move-in"]'))],['Initial rent + renter insurance',money(rent + renterInsurance)],['Annual rent increase entered',pct(rentIncrease * 100)],['Cumulative cash paid',money(rentingCash)],['Difference versus buying',signedMoney(rentingCash - ownerCash)]])}</div><p class="result-note">This is a cash-flow comparison, not an investment return. It excludes property value changes, resale costs, tax effects, investment returns, loan approval, maintenance surprises, landlord responsibilities, and non-financial reasons to rent or buy.</p>`, 'warning');
+      const loanNote = yearsHeld > loanTermYears
+        ? ` Mortgage principal, interest and mortgage insurance stop after the ${loanTermYears}-year loan term. Property taxes, homeowners insurance, HOA dues and maintenance continue for all ${yearsHeld} ${yearWord}.`
+        : '';
+      setResult(form, `<h2>${yearsHeld}-year cash-flow comparison</h2><p class="result-lede">Based only on the assumptions entered, buying has ${difference > 0 ? 'a higher' : difference < 0 ? 'a lower' : 'the same'} estimated cash outlay by ${money(Math.abs(difference))} over ${yearsHeld} ${yearWord}.</p><div class="result-grid">${card('Buying scenario', [['Up-front down payment',money(down)],['Entered closing costs',money(closing)],['Initial all-in monthly cost',money(owner.total)],['Cumulative cash paid',money(ownerCash)],['Mortgage principal paid',money(amortized.principalPaid)],['Estimated loan balance',money(amortized.balance)]])}${card('Renting scenario', [['Initial move-in cash',money(value(form, '[name="rental-move-in"]'))],['Initial rent + renter insurance',money(rent + renterInsurance)],['Annual rent increase entered',pct(rentIncrease * 100)],['Cumulative cash paid',money(rentingCash)],['Difference versus buying',signedMoney(rentingCash - ownerCash)]])}</div><p class="result-note">This is a cash-flow comparison, not an investment return. It excludes property value changes, resale costs, tax effects, investment returns, loan approval, maintenance surprises, landlord responsibilities, and non-financial reasons to rent or buy.${loanNote}</p>`, 'warning');
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      calculate();
+    });
+    // Back button and bfcache restore can bring back edited inputs with a
+    // stale result. Recalculate from the inputs now on screen.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) calculate();
     });
   }
 
