@@ -15,9 +15,9 @@
   // Planning estimates, not state tax liabilities. Zero values reflect states without a broad individual income tax.
   const stateRates = {AL:.05,AK:0,AZ:.025,AR:.044,CA:.093,CO:.044,CT:.0699,DE:.066,DC:.085,FL:0,GA:.055,HI:.08,ID:.058,IL:.0495,IN:.03,IA:.057,KS:.057,KY:.04,LA:.0425,ME:.0715,MD:.0575,MA:.05,MI:.0425,MN:.079,MS:.05,MO:.048,MT:.0675,NE:.055,NV:0,NH:0,NJ:.0637,NM:.059,NY:.0685,NC:.0425,ND:.02,OH:.04,OK:.0475,OR:.08,PA:.0307,RI:.0599,SC:.07,SD:0,TN:0,TX:0,UT:.0465,VT:.066,VA:.0575,WA:0,WV:.055,WI:.0765,WY:0};
   const brackets = {
-    single:[[12400,.10],[50400,.12],[105700,.22],[197700,.24],[252700,.32],[640600,.35],[Infinity,.37]],
-    mfj:[[24800,.10],[100800,.12],[211400,.22],[395400,.24],[505400,.32],[768700,.35],[Infinity,.37]],
-    hoh:[[17700,.10],[67450,.12],[105700,.22],[197750,.24],[252700,.32],[640600,.35],[Infinity,.37]]
+    single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+    mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+    hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]
   };
   const deductions = {single:16100,mfj:32200,hoh:24150};
 
@@ -50,6 +50,44 @@
     return tax;
   }
 
+  // 2026 graduated state tax for CA and NY and the 2026 GA flat rate, matching the paycheck calculators.
+  // Other states keep the simplified planning rates above.
+  function bracketTax(taxable, table) {
+    let tax = 0;
+    let lower = 0;
+    for (const [upper, rate] of table) {
+      if (taxable <= lower) break;
+      tax += (Math.min(taxable, upper) - lower) * rate;
+      lower = upper;
+    }
+    return tax;
+  }
+
+  function stateTax2026(gross, status, state) {
+    if (state === 'GA') return Math.max(0, gross - (status === 'mfj' ? 30000 : 15000)) * 0.0499;
+    if (state === 'CA') {
+      const ca = {
+        single:[5900,[[11456,.01],[27157,.02],[42861,.04],[59498,.06],[75197,.08],[384109,.093],[460927,.103],[768213,.113],[Infinity,.123]]],
+        mfj:[11800,[[22912,.01],[54314,.02],[85722,.04],[118996,.06],[150394,.08],[768218,.093],[921854,.103],[1536426,.113],[Infinity,.123]]],
+        hoh:[11800,[[22927,.01],[54316,.02],[70018,.04],[86654,.06],[102356,.08],[522385,.093],[626864,.103],[1044771,.113],[Infinity,.123]]]
+      }[status];
+      const taxable = Math.max(0, gross - ca[0]);
+      return bracketTax(taxable, ca[1]) + Math.max(0, taxable - 1000000) * 0.01;
+    }
+    if (state === 'NY') {
+      const ny = {
+        single:[8000,[8500,11700,13900,80650,215400,1077550,5000000,25000000]],
+        mfj:[16050,[17150,23600,27900,161550,323200,2155350,5000000,25000000]],
+        hoh:[11200,[12800,17650,20900,107650,269300,1616450,5000000,25000000]]
+      }[status];
+      const rates = [.039,.044,.0515,.054,.059,.0685,.0965,.103,.109];
+      const table = ny[1].map((cap, i) => [cap, rates[i]]);
+      table.push([Infinity, rates[8]]);
+      return bracketTax(Math.max(0, gross - ny[0]), table);
+    }
+    return gross * (stateRates[state] || 0);
+  }
+
   function estimateTax(annualGross, filingStatus, state) {
     const gross = nonNegative(annualGross, MAX_ANNUAL_GROSS);
     const status = brackets[filingStatus] ? filingStatus : 'single';
@@ -57,7 +95,7 @@
     const social = Math.min(gross, 184500) * 0.062;
     const medicare = gross * 0.0145;
     const additional = Math.max(0, gross - (status === 'mfj' ? 250000 : 200000)) * 0.009;
-    const stateTax = gross * (stateRates[state] || 0);
+    const stateTax = stateTax2026(gross, status, state);
     const total = federal + social + medicare + additional + stateTax;
     return {federal, social, medicare, additional, stateTax, total};
   }
@@ -66,14 +104,15 @@
     const income = number(amount, NaN);
     const hours = number(hoursPerWeek, 40);
     if (!Number.isFinite(income) || income <= 0 || income > MAX_ANNUAL_GROSS) return NaN;
-    if (mode === 'monthly') return income * 12;
-    if (mode === 'biweekly') return income * 26;
-    if (mode === 'weekly') return income * 52;
-    if (mode === 'hourly') {
+    let annual = income;
+    if (mode === 'monthly') annual = income * 12;
+    else if (mode === 'biweekly') annual = income * 26;
+    else if (mode === 'weekly') annual = income * 52;
+    else if (mode === 'hourly') {
       if (!Number.isFinite(hours) || hours <= 0 || hours > 168) return NaN;
-      return income * hours * 52;
+      annual = income * hours * 52;
     }
-    return income;
+    return annual > MAX_ANNUAL_GROSS ? NaN : annual;
   }
 
   function evaluateScenario(input) {

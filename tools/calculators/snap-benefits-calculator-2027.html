@@ -130,11 +130,11 @@
 <fieldset class="form-section"><legend>Your numbers</legend>
 <div class="tool-grid">
 <label>Household size
-<input class="tv-field" id="snap-benefits-calculator-2027-size" name="size" type="number" inputmode="decimal" step="any" value="4" aria-label="Household size"></label>
+<input class="tv-field" id="snap-benefits-calculator-2027-size" name="size" type="number" inputmode="numeric" step="1" min="1" max="50" value="4" aria-label="Household size"></label>
 <label>Net monthly income after SNAP deductions ($)
-<input class="tv-field" id="snap-benefits-calculator-2027-net" name="net" type="number" inputmode="decimal" step="any" value="1000" aria-label="Net monthly income after SNAP deductions ($)"></label>
+<input class="tv-field" id="snap-benefits-calculator-2027-net" name="net" type="number" inputmode="decimal" step="any" min="0" value="1000" aria-label="Net monthly income after SNAP deductions ($)"></label>
 <label>Gross monthly income ($)
-<input class="tv-field" id="snap-benefits-calculator-2027-gross" name="gross" type="number" inputmode="decimal" step="any" value="2500" aria-label="Gross monthly income ($)"></label>
+<input class="tv-field" id="snap-benefits-calculator-2027-gross" name="gross" type="number" inputmode="decimal" step="any" min="0" value="2500" aria-label="Gross monthly income ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="snap-benefits-calculator-2027-error" hidden aria-live="polite"></p>
@@ -145,7 +145,7 @@
 <p class="result-lede" id="snap-benefits-calculator-2027-lede"></p>
 <div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
 <div><dt>Maximum allotment for household size</dt><dd id="snap-benefits-calculator-2027-out-max">-</dd></div><div><dt>Estimated monthly SNAP benefit</dt><dd id="snap-benefits-calculator-2027-out-benefit">-</dd></div><div><dt>Net income limit, 100% of poverty</dt><dd id="snap-benefits-calculator-2027-out-netLimit">-</dd></div><div><dt>Gross income limit, 130% of poverty</dt><dd id="snap-benefits-calculator-2027-out-grossLimit">-</dd></div></dl></div></div>
-<p><strong>Formula shown:</strong> Benefit is the maximum allotment for your household size minus 30% of net monthly income, rounded up, not below $0. FY 2027 maximums are $306 for 1, $562 for 2, $808 for 3, $1,023 for 4, $1,217 for 5, $1,463 for 6, $1,616 for 7 and $1,841 for 8, plus $225 per extra person up to the cap. Net income is after SNAP deductions, not your paycheck.</p>
+<p><strong>Formula shown:</strong> First, gross monthly income is checked against the gross income limit (130% of poverty) and net monthly income against the net income limit (100% of poverty). Over either limit, this federal estimate shows no benefit, though some states use broader eligibility rules. Within the limits, benefit is the maximum allotment for your household size minus 30% of net monthly income, rounded up, not below $0. FY 2027 maximums are $306 for 1, $562 for 2, $808 for 3, $1,023 for 4, $1,217 for 5, $1,463 for 6, $1,616 for 7 and $1,841 for 8, plus $225 per extra person up to the cap. Net income is after SNAP deductions, not your paycheck.</p>
 <p><strong>Worked example:</strong> Example: household of 4, net income $1,000. Thirty percent is $300, so the estimate is $1,023 minus $300, which is $723 a month.</p>
 
 </div>
@@ -253,26 +253,119 @@
 <script>
 /* snap-benefits-calculator-2027 v1.0.0 - generated, do not hand-edit */
 /* SNAP Benefits Calculator FY 2027. */
-(function(){'use strict';var form=document.getElementById('snap-benefits-calculator-2027-form');if(!form)return;
-function fmt(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}function fmt2(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});}
-var tracked=false;
-function calculate(){var v={},out={};v.size=parseFloat(document.getElementById('snap-benefits-calculator-2027-size').value);v.net=parseFloat(document.getElementById('snap-benefits-calculator-2027-net').value);v.gross=parseFloat(document.getElementById('snap-benefits-calculator-2027-gross').value);
-try{
-var maxTable=[0,306,562,808,1023,1217,1463,1616,1841];var size=Math.max(1,Math.round(v.size));
-var max=size<=8?maxTable[size]:Math.min(3887,1841+225*(size-8));
-var netTable=[0,1330,1804,2277,2750,3224,3697,4170,4644];var netLimit=size<=8?netTable[size]:4644+474*(size-8);
-var benefit=Math.max(0,max-Math.ceil(v.net*0.30));if(size<=2&&benefit>0&&benefit<25)benefit=25;
-out.total=fmt(benefit);out.max=fmt(max);out.benefit=fmt(benefit);out.netLimit=fmt(netLimit);out.grossLimit=fmt(Math.round(netLimit*1.3));
-out.lede=(v.net>netLimit?'Your net income is above the federal net limit for this household size, though some states use broader eligibility. ':'')+'Estimate only. Your state agency decides eligibility and the final amount.';
-}catch(e){return;}
-document.getElementById('snap-benefits-calculator-2027-total').textContent=out.total;
-document.getElementById('snap-benefits-calculator-2027-lede').textContent=out.lede||'';
-document.getElementById('snap-benefits-calculator-2027-out-max').textContent=out.max;document.getElementById('snap-benefits-calculator-2027-out-benefit').textContent=out.benefit;document.getElementById('snap-benefits-calculator-2027-out-netLimit').textContent=out.netLimit;document.getElementById('snap-benefits-calculator-2027-out-grossLimit').textContent=out.grossLimit;
-if(!tracked&&window.ToolVerseTools&&typeof window.ToolVerseTools.track==='function'){tracked=true;window.ToolVerseTools.track('snap-benefits-calculator-2027','calculators','tool_use');}
-}
-form.addEventListener('submit',function(e){e.preventDefault();calculate();});
-[document.getElementById('snap-benefits-calculator-2027-size'),document.getElementById('snap-benefits-calculator-2027-net'),document.getElementById('snap-benefits-calculator-2027-gross')].forEach(function(el){el.addEventListener('input',calculate);el.addEventListener('change',calculate);});
-calculate();})();
+(function () {
+  'use strict';
+  var form = document.getElementById('snap-benefits-calculator-2027-form');
+  if (!form) return;
+
+  var prefix = 'snap-benefits-calculator-2027-';
+  var sizeEl = document.getElementById(prefix + 'size');
+  var netEl = document.getElementById(prefix + 'net');
+  var grossEl = document.getElementById(prefix + 'gross');
+  var errorEl = document.getElementById(prefix + 'error');
+  var tracked = false;
+
+  function fmt(v) {
+    return v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  }
+  function setText(id, text) {
+    document.getElementById(prefix + id).textContent = text;
+  }
+  function clearOutputs() {
+    setText('total', '-');
+    setText('lede', '');
+    setText('out-max', '-');
+    setText('out-benefit', '-');
+    setText('out-netLimit', '-');
+    setText('out-grossLimit', '-');
+  }
+  function showError(message) {
+    clearOutputs();
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+    }
+  }
+  // Returns a number, or null when the field is empty, negative or not a number.
+  function readAmount(el) {
+    var raw = String(el.value || '').trim();
+    if (raw === '') return null;
+    var n = Number(raw);
+    if (!isFinite(n) || n < 0) return null;
+    return n;
+  }
+
+  function calculate() {
+    var size = readAmount(sizeEl);
+    var net = readAmount(netEl);
+    var gross = readAmount(grossEl);
+
+    if (size === null || Math.round(size) !== size || size < 1 || size > 50) {
+      showError('Enter a household size from 1 to 50.');
+      return;
+    }
+    if (net === null || net > 1000000) {
+      showError('Enter net monthly income of $0 or more.');
+      return;
+    }
+    if (gross === null || gross > 1000000) {
+      showError('Enter gross monthly income of $0 or more.');
+      return;
+    }
+    if (errorEl) { errorEl.textContent = ''; errorEl.hidden = true; }
+
+    var maxTable = [0, 306, 562, 808, 1023, 1217, 1463, 1616, 1841];
+    var max = size <= 8 ? maxTable[size] : Math.min(3887, 1841 + 225 * (size - 8));
+    var netTable = [0, 1330, 1804, 2277, 2750, 3224, 3697, 4170, 4644];
+    var netLimit = size <= 8 ? netTable[size] : 4644 + 474 * (size - 8);
+    var grossLimit = Math.round(netLimit * 1.3);
+
+    var overGross = gross > grossLimit;
+    var overNet = net > netLimit;
+    var benefit = Math.max(0, max - Math.ceil(net * 0.30));
+    if (overGross || overNet) {
+      // Over an income limit, the federal estimate is no benefit.
+      benefit = 0;
+    } else if (size <= 2 && benefit > 0 && benefit < 25) {
+      benefit = 25;
+    }
+
+    var lede;
+    if (overGross) {
+      lede = 'Your gross monthly income of ' + fmt(gross) + ' is above the federal gross income limit of ' +
+        fmt(grossLimit) + ' for a household of ' + size + ', so this estimate shows no benefit. ' +
+        'Some states use broader eligibility rules, so check with your state agency. Estimate only.';
+    } else if (overNet) {
+      lede = 'Your net monthly income of ' + fmt(net) + ' is above the federal net income limit of ' +
+        fmt(netLimit) + ' for a household of ' + size + ', so this estimate shows no benefit. ' +
+        'Some states use broader eligibility rules, so check with your state agency. Estimate only.';
+    } else {
+      lede = 'Estimate only. Your state agency decides eligibility and the final amount.';
+    }
+
+    setText('total', fmt(benefit));
+    setText('lede', lede);
+    setText('out-max', fmt(max));
+    setText('out-benefit', fmt(benefit));
+    setText('out-netLimit', fmt(netLimit));
+    setText('out-grossLimit', fmt(grossLimit));
+
+    if (!tracked && window.ToolVerseTools && typeof window.ToolVerseTools.track === 'function') {
+      tracked = true;
+      window.ToolVerseTools.track('snap-benefits-calculator-2027', 'calculators', 'tool_use');
+    }
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
+  [sizeEl, netEl, grossEl].forEach(function (el) {
+    el.addEventListener('input', calculate);
+    el.addEventListener('change', calculate);
+  });
+  // Back button and bfcache restore can bring back edited inputs with a
+  // stale result. Recalculate from the inputs now on screen.
+  window.addEventListener('pageshow', calculate);
+  calculate();
+})();
 
 </script>
 </body>

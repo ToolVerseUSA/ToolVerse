@@ -132,15 +132,15 @@
 <label>Filing status
 <select class="tv-field" id="tax-refund-estimator-2026-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
 <label>Wages and other income, AGI estimate ($)
-<input class="tv-field" id="tax-refund-estimator-2026-income" name="income" type="number" inputmode="decimal" step="any" value="60000" aria-label="Wages and other income, AGI estimate ($)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-income" name="income" type="number" inputmode="decimal" step="any" min="0" value="60000" aria-label="Wages and other income, AGI estimate ($)"></label>
 <label>Federal tax withheld ($)
-<input class="tv-field" id="tax-refund-estimator-2026-withheld" name="withheld" type="number" inputmode="decimal" step="any" value="5000" aria-label="Federal tax withheld ($)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-withheld" name="withheld" type="number" inputmode="decimal" step="any" min="0" value="5000" aria-label="Federal tax withheld ($)"></label>
 <label>Children under 17 for Child Tax Credit
-<input class="tv-field" id="tax-refund-estimator-2026-children" name="children" type="number" inputmode="decimal" step="any" value="2" aria-label="Children under 17 for Child Tax Credit"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-children" name="children" type="number" inputmode="numeric" step="1" min="0" value="2" aria-label="Children under 17 for Child Tax Credit"></label>
 <label>Children for EITC (0 to 3 or more)
-<input class="tv-field" id="tax-refund-estimator-2026-eitcChildren" name="eitcChildren" type="number" inputmode="decimal" step="any" value="2" aria-label="Children for EITC (0 to 3 or more)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-eitcChildren" name="eitcChildren" type="number" inputmode="numeric" step="1" min="0" value="2" aria-label="Children for EITC (0 to 3 or more)"></label>
 <label>Schedule 1-A deductions: tips, overtime, senior ($)
-<input class="tv-field" id="tax-refund-estimator-2026-schedule1a" name="schedule1a" type="number" inputmode="decimal" step="any" value="0" aria-label="Schedule 1-A deductions: tips, overtime, senior ($)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-schedule1a" name="schedule1a" type="number" inputmode="decimal" step="any" min="0" value="0" aria-label="Schedule 1-A deductions: tips, overtime, senior ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="tax-refund-estimator-2026-error" hidden aria-live="polite"></p>
@@ -151,7 +151,7 @@
 <p class="result-lede" id="tax-refund-estimator-2026-lede"></p>
 <div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
 <div><dt>Taxable income after standard deduction</dt><dd id="tax-refund-estimator-2026-out-taxable">-</dd></div><div><dt>Federal tax before credits</dt><dd id="tax-refund-estimator-2026-out-tax">-</dd></div><div><dt>Child Tax Credit used</dt><dd id="tax-refund-estimator-2026-out-ctc">-</dd></div><div><dt>EITC estimate</dt><dd id="tax-refund-estimator-2026-out-eitc">-</dd></div><div><dt>Refund or amount owed</dt><dd id="tax-refund-estimator-2026-out-result">-</dd></div></dl></div></div>
-<p><strong>Formula shown:</strong> Taxable income is income minus the 2026 standard deduction ($16,100 single, $32,200 joint, $24,150 head of household) minus Schedule 1-A deductions, floor $0. Tax uses 2026 brackets. Child Tax Credit is $2,200 per child under 17, applied against tax, with up to $1,700 per child refundable in this simplified estimate. EITC is a simplified phase-in and phase-out estimate using 2026 maximums $664, $4,427, $7,316 and $8,231. Refund is withholding plus refundable credits minus tax.</p>
+<p><strong>Formula shown:</strong> Taxable income is income minus the 2026 standard deduction ($16,100 single, $32,200 joint, $24,150 head of household) minus Schedule 1-A deductions, floor $0. Tax uses 2026 brackets. The 2026 Child Tax Credit is $2,200 per child under 17, reduced by $50 for each $1,000 or part of $1,000 of income above $200,000 ($400,000 joint). It is applied against tax first. The refundable part is the smallest of the unused credit, $1,700 per child, and 15% of earned income above $2,500. EITC uses 2026 maximums of $664, $4,427, $7,316 and $8,231, with phase-out starting at $10,860 with no children ($18,140 joint) and $23,890 with children ($31,160 joint). Refund is withholding plus refundable credits minus tax after credits. For 2027, IRS Revenue Procedure 2026-35 sets the Child Tax Credit at $2,300 per child with up to $1,800 refundable. This page uses 2026 amounts.</p>
 <p><strong>Worked example:</strong> Example: single, $60,000 income, $5,000 withheld, no children. Taxable income is $43,900 and tax is about $5,020, so the estimate is about $20 owed before other credits.</p>
 
 </div>
@@ -260,28 +260,39 @@
 /* tax-refund-estimator-2026 v1.0.0 - generated, do not hand-edit */
 /* 2026 Tax Refund Estimator. */
 (function(){'use strict';var form=document.getElementById('tax-refund-estimator-2026-form');if(!form)return;
-function fmt(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}function fmt2(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmt(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}
 var tracked=false;
-function calculate(){var v={},out={};v.status=document.getElementById('tax-refund-estimator-2026-status').value;v.income=parseFloat(document.getElementById('tax-refund-estimator-2026-income').value);v.withheld=parseFloat(document.getElementById('tax-refund-estimator-2026-withheld').value);v.children=parseFloat(document.getElementById('tax-refund-estimator-2026-children').value);v.eitcChildren=parseFloat(document.getElementById('tax-refund-estimator-2026-eitcChildren').value);v.schedule1a=parseFloat(document.getElementById('tax-refund-estimator-2026-schedule1a').value);
-try{
-var std=v.status==='joint'?32200:(v.status==='hoh'?24150:16100);
-var taxable=Math.max(0,v.income-std-v.schedule1a);
-var B={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[1e12,.37]],joint:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[1e12,.37]],hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[1e12,.37]]}[v.status];
-var tax=0,prev=0;for(var i=0;i<B.length;i++){if(taxable>prev){tax+=(Math.min(taxable,B[i][0])-prev)*B[i][1];prev=B[i][0];}}
-var ctcTotal=v.children*2200,ctcUsed=Math.min(tax,ctcTotal),ctcRefund=Math.min(Math.max(0,ctcTotal-ctcUsed),v.children*1700);
-var maxE=[664,4427,7316,8231][Math.min(3,v.eitcChildren)],endE=(v.status==='joint'?[26820,58863,65899,70244]:[19540,51593,58629,62974])[Math.min(3,v.eitcChildren)];
-var eitc=0;if(v.income>0&&v.income<endE){var phaseIn=[0.0765,0.34,0.40,0.45][Math.min(3,v.eitcChildren)];eitc=Math.min(maxE,v.income*phaseIn);var start=[8680,23890,23890,23890][Math.min(3,v.eitcChildren)];if(v.status==='joint')start+=7280;if(v.income>start){var rate=[0.0765,0.1598,0.2106,0.2106][Math.min(3,v.eitcChildren)];eitc=Math.max(0,maxE-(v.income-start)*rate);}}
-var result=v.withheld+ctcRefund+eitc-(tax-ctcUsed);
-out.total=(result>=0?fmt(result)+' refund':fmt(-result)+' owed');out.taxable=fmt(taxable);out.tax=fmt(tax);out.ctc=fmt(ctcUsed+ctcRefund);out.eitc=fmt(eitc);out.result=out.total;
-out.lede='Simplified estimate only. Itemized deductions, other credits, investment income and state tax are not included.';
-}catch(e){return;}
-document.getElementById('tax-refund-estimator-2026-total').textContent=out.total;
-document.getElementById('tax-refund-estimator-2026-lede').textContent=out.lede||'';
-document.getElementById('tax-refund-estimator-2026-out-taxable').textContent=out.taxable;document.getElementById('tax-refund-estimator-2026-out-tax').textContent=out.tax;document.getElementById('tax-refund-estimator-2026-out-ctc').textContent=out.ctc;document.getElementById('tax-refund-estimator-2026-out-eitc').textContent=out.eitc;document.getElementById('tax-refund-estimator-2026-out-result').textContent=out.result;
-if(!tracked&&window.ToolVerseTools&&typeof window.ToolVerseTools.track==='function'){tracked=true;window.ToolVerseTools.track('tax-refund-estimator-2026','calculators','tool_use');}
+function set(id,v){document.getElementById('tax-refund-estimator-2026-'+id).textContent=v;}
+function fail(msg){var e=document.getElementById('tax-refund-estimator-2026-error');e.textContent=msg;e.hidden=false;set('total','-');set('lede','');['out-taxable','out-tax','out-ctc','out-eitc','out-result'].forEach(function(id){set(id,'-');});}
+function calculate(){
+ var fields=[['income','wages and other income'],['withheld','federal tax withheld'],['children','children under 17'],['eitcChildren','children for EITC'],['schedule1a','Schedule 1-A deductions']];
+ var v={status:document.getElementById('tax-refund-estimator-2026-status').value};
+ for(var f=0;f<fields.length;f++){var raw=document.getElementById('tax-refund-estimator-2026-'+fields[f][0]).value.trim();var n=Number(raw);
+  if(raw===''||!Number.isFinite(n)||n<0){fail('Enter a number of 0 or more for '+fields[f][1]+'.');return;}
+  if((fields[f][0]==='children'||fields[f][0]==='eitcChildren')&&!Number.isInteger(n)){fail('Enter a whole number of 0 or more for '+fields[f][1]+'.');return;}
+  v[fields[f][0]]=n;}
+ var err=document.getElementById('tax-refund-estimator-2026-error');err.textContent='';err.hidden=true;
+ var std=v.status==='joint'?32200:(v.status==='hoh'?24150:16100);
+ var taxable=Math.max(0,v.income-std-v.schedule1a);
+ var B={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[1e12,.37]],joint:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[1e12,.37]],hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[1e12,.37]]}[v.status];
+ var tax=0,prev=0;for(var i=0;i<B.length;i++){if(taxable>prev){tax+=(Math.min(taxable,B[i][0])-prev)*B[i][1];prev=B[i][0];}}
+ var ctcPhaseout=Math.ceil(Math.max(0,v.income-(v.status==='joint'?400000:200000))/1000)*50;
+ var ctcTotal=Math.max(0,v.children*2200-ctcPhaseout),ctcUsed=Math.min(tax,ctcTotal);
+ var ctcRefund=Math.min(Math.max(0,ctcTotal-ctcUsed),v.children*1700,0.15*Math.max(0,v.income-2500));
+ var ek=Math.min(3,v.eitcChildren);
+ var maxE=[664,4427,7316,8231][ek],endE=(v.status==='joint'?[26820,58863,65899,70244]:[19540,51593,58629,62974])[ek];
+ var eitc=0;if(v.income>0&&v.income<endE){var phaseIn=[0.0765,0.34,0.40,0.45][ek];eitc=Math.min(maxE,v.income*phaseIn);
+  var start=(v.status==='joint'?[18140,31160,31160,31160]:[10860,23890,23890,23890])[ek];
+  if(v.income>start){var rate=[0.0765,0.1598,0.2106,0.2106][ek];eitc=Math.max(0,maxE-(v.income-start)*rate);}}
+ var result=v.withheld+ctcRefund+eitc-(tax-ctcUsed);
+ var total=(result>=0?fmt(result)+' refund':fmt(-result)+' owed');
+ set('total',total);set('lede','Simplified estimate only. Itemized deductions, other credits, investment income and state tax are not included.');
+ set('out-taxable',fmt(taxable));set('out-tax',fmt(tax));set('out-ctc',fmt(ctcUsed+ctcRefund));set('out-eitc',fmt(eitc));set('out-result',total);
+ if(!tracked&&window.ToolVerseTools&&typeof window.ToolVerseTools.track==='function'){tracked=true;window.ToolVerseTools.track('tax-refund-estimator-2026','calculators','tool_use');}
 }
 form.addEventListener('submit',function(e){e.preventDefault();calculate();});
-[document.getElementById('tax-refund-estimator-2026-status'),document.getElementById('tax-refund-estimator-2026-income'),document.getElementById('tax-refund-estimator-2026-withheld'),document.getElementById('tax-refund-estimator-2026-children'),document.getElementById('tax-refund-estimator-2026-eitcChildren'),document.getElementById('tax-refund-estimator-2026-schedule1a')].forEach(function(el){el.addEventListener('input',calculate);el.addEventListener('change',calculate);});
+window.addEventListener('pageshow',calculate);
+['status','income','withheld','children','eitcChildren','schedule1a'].forEach(function(n){var el=document.getElementById('tax-refund-estimator-2026-'+n);el.addEventListener('input',calculate);el.addEventListener('change',calculate);});
 calculate();})();
 
 </script>
