@@ -18,4 +18,14 @@
       /* analytics must never break tools */
     }
   };
+  /* Back button (bfcache) restore: browser may restore old input values
+   * beside a stale result. Re-fire input/change on form fields so each
+   * tool recalculates from the values actually shown. */
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    document.querySelectorAll('form input, form select, form textarea').forEach(function (field) {
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
 })();

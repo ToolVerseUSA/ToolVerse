@@ -2,7 +2,11 @@
 (function(){'use strict';var form=document.getElementById('unemployment-benefits-by-state-calculator-form');if(!form)return;
 function fmt(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}function fmt2(v){return v.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});}
 var tracked=false;
+var OUTS=['unemployment-benefits-by-state-calculator-total','unemployment-benefits-by-state-calculator-out-weekly','unemployment-benefits-by-state-calculator-out-cap','unemployment-benefits-by-state-calculator-out-maxWeeks','unemployment-benefits-by-state-calculator-out-totalBenefits'];
+function fail(msg){var e=document.getElementById('unemployment-benefits-by-state-calculator-error');e.textContent=msg;e.hidden=false;OUTS.forEach(function(id){document.getElementById(id).textContent='-';});document.getElementById('unemployment-benefits-by-state-calculator-lede').textContent='';}
+function check(specs){for(var i=0;i<specs.length;i++){var s=specs[i];if(!isFinite(s[0])){fail('Enter a value for '+s[1].toLowerCase()+'.');return false;}if(s[4]&&Math.floor(s[0])!==s[0]){fail(s[1]+' must be '+s[5]+'.');return false;}if(s[0]<s[2]||(s[3]!==null&&s[0]>s[3])){fail(s[1]+' must be '+s[5]+'.');return false;}}var e=document.getElementById('unemployment-benefits-by-state-calculator-error');e.textContent='';e.hidden=true;return true;}
 function calculate(){var v={},out={};v.state=document.getElementById('unemployment-benefits-by-state-calculator-state').value;v.quarter=parseFloat(document.getElementById('unemployment-benefits-by-state-calculator-quarter').value);v.weeks=parseFloat(document.getElementById('unemployment-benefits-by-state-calculator-weeks').value);
+if(!check([[v.quarter,'Highest quarter wages',0.01,null,false,'more than $0'],[v.weeks,'Weeks you expect to claim',1,52,true,'a whole number from 1 to 52 weeks']]))return;
 try{
 var S={CA:{div:26,min:40,max:450,weeks:26},TX:{div:25,min:76,max:619,weeks:26},NY:{div:26,min:140,max:869,weeks:26},FL:{div:26,min:32,max:275,weeks:12},WA:{div:26,min:383,max:1208,weeks:26}}[v.state];
 var weekly=Math.round(v.quarter/S.div);weekly=Math.max(S.min,Math.min(S.max,weekly));
@@ -17,4 +21,5 @@ if(!tracked&&window.ToolVerseTools&&typeof window.ToolVerseTools.track==='functi
 }
 form.addEventListener('submit',function(e){e.preventDefault();calculate();});
 [document.getElementById('unemployment-benefits-by-state-calculator-state'),document.getElementById('unemployment-benefits-by-state-calculator-quarter'),document.getElementById('unemployment-benefits-by-state-calculator-weeks')].forEach(function(el){el.addEventListener('input',calculate);el.addEventListener('change',calculate);});
+window.addEventListener('pageshow',function(e){if(e.persisted)calculate();});
 calculate();})();

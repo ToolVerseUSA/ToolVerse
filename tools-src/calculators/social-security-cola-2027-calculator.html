@@ -7,9 +7,9 @@
 <fieldset class="form-section"><legend>Your numbers</legend>
 <div class="tool-grid">
 <label>Your current monthly benefit before COLA ($)
-<input class="tv-field" id="social-security-cola-2027-calculator-benefit" name="benefit" type="number" inputmode="decimal" step="any" value="2000" aria-label="Your current monthly benefit before COLA ($)"></label>
+<input class="tv-field" id="social-security-cola-2027-calculator-benefit" name="benefit" type="number" inputmode="decimal" min="0" step="10" value="2000" aria-label="Your current monthly benefit before COLA ($)"></label>
 <label>Monthly Medicare Part B premium in 2027 ($)
-<input class="tv-field" id="social-security-cola-2027-calculator-partB" name="partB" type="number" inputmode="decimal" step="any" value="209.4" aria-label="Monthly Medicare Part B premium in 2027 ($)"></label>
+<input class="tv-field" id="social-security-cola-2027-calculator-partB" name="partB" type="number" inputmode="decimal" min="0" step="1" value="209.4" aria-label="Monthly Medicare Part B premium in 2027 ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="social-security-cola-2027-calculator-error" hidden aria-live="polite"></p>

@@ -9,15 +9,15 @@
 <label>Filing status
 <select class="tv-field" id="tax-refund-estimator-2026-status" name="status" aria-label="Filing status"><option value="single" selected>Single</option><option value="joint">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
 <label>Wages and other income, AGI estimate ($)
-<input class="tv-field" id="tax-refund-estimator-2026-income" name="income" type="number" inputmode="decimal" step="any" value="60000" aria-label="Wages and other income, AGI estimate ($)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-income" name="income" type="number" inputmode="decimal" step="any" min="0" value="60000" aria-label="Wages and other income, AGI estimate ($)"></label>
 <label>Federal tax withheld ($)
-<input class="tv-field" id="tax-refund-estimator-2026-withheld" name="withheld" type="number" inputmode="decimal" step="any" value="5000" aria-label="Federal tax withheld ($)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-withheld" name="withheld" type="number" inputmode="decimal" step="any" min="0" value="5000" aria-label="Federal tax withheld ($)"></label>
 <label>Children under 17 for Child Tax Credit
-<input class="tv-field" id="tax-refund-estimator-2026-children" name="children" type="number" inputmode="decimal" step="any" value="2" aria-label="Children under 17 for Child Tax Credit"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-children" name="children" type="number" inputmode="numeric" step="1" min="0" value="2" aria-label="Children under 17 for Child Tax Credit"></label>
 <label>Children for EITC (0 to 3 or more)
-<input class="tv-field" id="tax-refund-estimator-2026-eitcChildren" name="eitcChildren" type="number" inputmode="decimal" step="any" value="2" aria-label="Children for EITC (0 to 3 or more)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-eitcChildren" name="eitcChildren" type="number" inputmode="numeric" step="1" min="0" value="2" aria-label="Children for EITC (0 to 3 or more)"></label>
 <label>Schedule 1-A deductions: tips, overtime, senior ($)
-<input class="tv-field" id="tax-refund-estimator-2026-schedule1a" name="schedule1a" type="number" inputmode="decimal" step="any" value="0" aria-label="Schedule 1-A deductions: tips, overtime, senior ($)"></label>
+<input class="tv-field" id="tax-refund-estimator-2026-schedule1a" name="schedule1a" type="number" inputmode="decimal" step="any" min="0" value="0" aria-label="Schedule 1-A deductions: tips, overtime, senior ($)"></label>
 </div>
 <div class="tool-actions"><button class="button primary" type="submit">Calculate</button></div>
 <p class="form-error" id="tax-refund-estimator-2026-error" hidden aria-live="polite"></p>
@@ -28,7 +28,7 @@
 <p class="result-lede" id="tax-refund-estimator-2026-lede"></p>
 <div class="result-grid"><div class="result-grid-card"><h3>Breakdown</h3><dl>
 <div><dt>Taxable income after standard deduction</dt><dd id="tax-refund-estimator-2026-out-taxable">-</dd></div><div><dt>Federal tax before credits</dt><dd id="tax-refund-estimator-2026-out-tax">-</dd></div><div><dt>Child Tax Credit used</dt><dd id="tax-refund-estimator-2026-out-ctc">-</dd></div><div><dt>EITC estimate</dt><dd id="tax-refund-estimator-2026-out-eitc">-</dd></div><div><dt>Refund or amount owed</dt><dd id="tax-refund-estimator-2026-out-result">-</dd></div></dl></div></div>
-<p><strong>Formula shown:</strong> Taxable income is income minus the 2026 standard deduction ($16,100 single, $32,200 joint, $24,150 head of household) minus Schedule 1-A deductions, floor $0. Tax uses 2026 brackets. Child Tax Credit is $2,200 per child under 17, applied against tax, with up to $1,700 per child refundable in this simplified estimate. EITC is a simplified phase-in and phase-out estimate using 2026 maximums $664, $4,427, $7,316 and $8,231. Refund is withholding plus refundable credits minus tax.</p>
+<p><strong>Formula shown:</strong> Taxable income is income minus the 2026 standard deduction ($16,100 single, $32,200 joint, $24,150 head of household) minus Schedule 1-A deductions, floor $0. Tax uses 2026 brackets. The 2026 Child Tax Credit is $2,200 per child under 17, reduced by $50 for each $1,000 or part of $1,000 of income above $200,000 ($400,000 joint). It is applied against tax first. The refundable part is the smallest of the unused credit, $1,700 per child, and 15% of earned income above $2,500. EITC uses 2026 maximums of $664, $4,427, $7,316 and $8,231, with phase-out starting at $10,860 with no children ($18,140 joint) and $23,890 with children ($31,160 joint). Refund is withholding plus refundable credits minus tax after credits. For 2027, IRS Revenue Procedure 2026-35 sets the Child Tax Credit at $2,300 per child with up to $1,800 refundable. This page uses 2026 amounts.</p>
 <p><strong>Worked example:</strong> Example: single, $60,000 income, $5,000 withheld, no children. Taxable income is $43,900 and tax is about $5,020, so the estimate is about $20 owed before other credits.</p>
 
 </div>

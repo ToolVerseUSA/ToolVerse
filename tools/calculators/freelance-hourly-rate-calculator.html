@@ -138,15 +138,15 @@
 <fieldset class="form-section"><legend>Your numbers</legend>
 <div class="tool-grid">
 <label>Target annual income ($)
-<input class="tv-field" id="freelance-hourly-rate-calculator-income" name="income" type="number" inputmode="decimal" step="any" min="0" value="80000" aria-label="Target annual income in dollars"></label>
+<input class="tv-field" id="freelance-hourly-rate-calculator-income" name="income" type="number" inputmode="decimal" step="1000" min="0" value="80000" aria-label="Target annual income in dollars"></label>
 <label>Billable hours per week
-<input class="tv-field" id="freelance-hourly-rate-calculator-hours" name="hours" type="number" inputmode="decimal" step="any" min="1" max="80" step="0.5" value="30" aria-label="Billable hours per week"></label>
+<input class="tv-field" id="freelance-hourly-rate-calculator-hours" name="hours" type="number" inputmode="decimal" min="1" max="80" step="0.5" value="30" aria-label="Billable hours per week"></label>
 <label>Working weeks per year
-<input class="tv-field" id="freelance-hourly-rate-calculator-weeks" name="weeks" type="number" inputmode="decimal" step="any" min="1" max="52" step="1" value="40" aria-label="Working weeks per year"></label>
+<input class="tv-field" id="freelance-hourly-rate-calculator-weeks" name="weeks" type="number" inputmode="decimal" min="1" max="52" step="1" value="40" aria-label="Working weeks per year"></label>
 <label>Annual business expenses ($)
 <input class="tv-field" id="freelance-hourly-rate-calculator-expenses" name="expenses" type="number" inputmode="decimal" step="any" min="0" value="5000" aria-label="Annual business expenses in dollars"></label>
 <label>Tax set-aside (%)
-<input class="tv-field" id="freelance-hourly-rate-calculator-tax" name="tax" type="number" inputmode="decimal" step="any" min="0" max="50" step="0.5" value="25" aria-label="Tax set-aside in percent"></label>
+<input class="tv-field" id="freelance-hourly-rate-calculator-tax" name="tax" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="25" aria-label="Tax set-aside in percent"></label>
 </div>
 <div class="tool-actions">
 <button class="button primary" type="submit">Calculate</button>
