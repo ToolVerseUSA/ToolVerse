@@ -68,14 +68,12 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
 .winner-box{border:1px solid rgba(134,239,172,.4);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(22,101,52,.15)}
 .warn-box{border:1px solid rgba(252,211,77,.45);border-radius:12px;padding:12px 14px;margin:12px 0;background:rgba(120,84,5,.18)}
 .result table.compare{width:100%}
-#sub-result table.compare{table-layout:fixed;border-collapse:collapse}
-#sub-result table.compare th,#sub-result table.compare td{overflow-wrap:anywhere;vertical-align:top}
-@media(max-width:560px){#sub-result table.compare{font-size:.8rem}#sub-result table.compare th,#sub-result table.compare td{padding:6px 4px}
-#sub-result table.compare th:nth-child(1),#sub-result table.compare td:nth-child(1){width:28%}
-#sub-result table.compare th:nth-child(2),#sub-result table.compare td:nth-child(2){width:20%}
-#sub-result table.compare th:nth-child(3),#sub-result table.compare td:nth-child(3){width:17%}
-#sub-result table.compare th:nth-child(4),#sub-result table.compare td:nth-child(4){width:17%}
-#sub-result table.compare th:nth-child(5),#sub-result table.compare td:nth-child(5){width:18%}}
+.sub-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+#sub-result table.compare{table-layout:auto;border-collapse:collapse;min-width:560px;margin:0}
+#sub-result table.compare th{white-space:nowrap}
+#sub-result table.compare th,#sub-result table.compare td{overflow-wrap:normal;word-break:normal;hyphens:none;vertical-align:top}
+#sub-result table.compare td:nth-child(2),#sub-result table.compare td:nth-child(3),#sub-result table.compare td:nth-child(4){white-space:nowrap}
+@media(max-width:560px){#sub-result table.compare{font-size:.85rem}}
 </style></head>
 <body>
   <div class="wrap">
@@ -236,7 +234,7 @@ input[type="range"]{width:100%;accent-color:#67e8f9}
       '<div class="tv-stat"><b>' + money(totalYearly) + '</b><span>per year, all subscriptions</span></div>' +
       '<div class="tv-stat"><b>' + subs.length + '</b><span>subscriptions tracked</span></div></div>' +
       wasteHtml +
-      '<table class="compare"><thead><tr><th>Subscription</th><th>Billing</th><th>Monthly cost</th><th>Yearly cost</th><th>Status</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+      '<div class="sub-table-wrap"><table class="compare"><thead><tr><th>Subscription</th><th>Billing</th><th>Monthly cost</th><th>Yearly cost</th><th>Status</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
       '<p>Yearly billing is divided by 12 to compare everything monthly. Estimates use the prices you entered, check each provider for your actual current price.</p>';
   });
   window.addEventListener('pageshow', function (e) {
