@@ -44,6 +44,7 @@
     result.innerHTML = html;
     result.hidden = false;
     result.focus({preventScroll:true});
+    if (root.id === 'mortgage-payment-form') result.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
   function validateNumbers(root, selector = 'input[type="number"]') {
